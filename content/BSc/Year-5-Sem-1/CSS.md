@@ -3,6 +3,7 @@ title: Computer System Security
 teacher: Muleta Taye
 e-mail: muleta.taye@aastu.edu.et
 ---
+ (G) - means it is from `getinet's` PPT and wasn't on `Muleta's` 
 # CH 1: Introduction
 **System** is a conceptual framework to interrelate elements.
 - a set of interrelated elements that operate collectively to accomplish some common purpose or goal.
@@ -73,7 +74,7 @@ The cycle:
 3. Monitor and Review
 4. Adapt and Improve
 
-### Risks Involved in Computing - not in muleta's
+### Risks Involved in Computing (G)
 A primary risk to computing is **Malware** - any program designed to harm, exploit, or perform unauthorized actions on a computer system.
 What malwares do:
 - Gain unauthorized access to a system
@@ -154,7 +155,7 @@ Responsibility of Security professionals is Protecting their environments as eff
 - Alteration, and
 - Denial
 
-### Protecting Data in All Its States
+### Protecting Data in All Its States (G)
 Security must be applied wherever data exists. 
 - **Data at Rest** 
 	- Where?: DB, data warehouse, file servers, drives, mobile devices
@@ -313,7 +314,7 @@ RFC 4949, describes four diﬀerent type of threats
 	- The insider is authorized to access system resources but uses them in a way not approved by those who granted the authorization.
 2. *Outside attack*: Initiated from outside the perimeter, by an unauthorized or illegitimate user of the system (an “outsider”).
 
-#### Attack Vectors
+#### Attack Vectors (G)
 An attack vector is the path or method a threat actor uses to breach a system.
 Three Primary Categories: with their common examples:
 - **Network-Based** - target network protocols, services and infrastructure.
@@ -334,7 +335,7 @@ Three Primary Categories: with their common examples:
 	- Baiting: Offering something enticing (e.g. A free USB drive) that contains malware.
 	- Tailgating: unauthorized physical entry by following an employee.
 
-#### Attack Examples
+#### Attack Examples (G)
 - **DoS and Distributed Denial of Service (DDoS) attacks** - impact availability by flooding the target system with traffic or requests by exploiting a system or software flaw.
 	- Can choose to overload CPU, disk, subsystem, memory or network(most common)
 - **Ping Flood** - attacker sends ICMP packets at an overwhelming rate, consuming targets incoming network bandwidth.
@@ -467,16 +468,7 @@ Attacks in network are two
 		3. *Modiﬁcation*: a legitimate message is altered, delayed or reordered.
 		4. *DoS*: prevents or inhibits the normal use or management of communications facilities, or the disruption of an entire network.
 
-**Threats: Consequence & Actions** (from `Getnet's` PPT)
-
-| Threat Consequence                                                                                                                | Threat Action (attack)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Unauthorized Disclosure** - A circumstance whereby an entity gains access to data for which the entity is not authorized.       | **Exposure**: Sensitive data are directly released to an unauthorized entity.<br>**Interception**: An unauthorized entity directly accesses sensitive data traveling between authorized sources and destinations.<br>**Inference**: A threat action whereby an unauthorized entity indirectly accesses sensitive data (but not necessarily the data contained in the communication) by reasoning from characteristics or byproducts of communications.<br>**Intrusion**: An unauthorized entity gains access to sensitive data by circumventing a system's security protections. |
-| **Deception** - A circumstance or event that may result in an authorized entity receiving false data and believing it to be true. | **Masquerade**: An unauthorized entity gains access to a system or performs a malicious act by posing as an authorized entity.<br>**Falsification**: False data deceive an authorized entity.<br>**Repudiation**: An entity deceives another by falsely denying responsibility for an act.                                                                                                                                                                                                                                                                                       |
-| **Disruption** - A circumstance or event that interrupts or prevents the correct operation of system services and functions.      | **Incapacitation**: Prevents or interrupts system operation by disabling a system component.<br>**Corruption**: Undesirably alters system operation by adversely modifying system functions or data.<br>**Obstruction**: A threat action that interrupts delivery of system services by hindering system operation.                                                                                                                                                                                                                                                              |
-| **Usurpation** - A circumstance or event that results in control of system services or functions by an unauthorized entity.       | **Misappropriation**: An entity assumes unauthorized logical or physical control of a system resource.<br>**Misuse**: Causes a system component to perform a function or service that is detrimental to system security.                                                                                                                                                                                                                                                                                                                                                         |
-
-# CH-2 PT-2?: Authentication & Access Control (`Getinet`) (AI Summary)
+# CH 2 PT-2?: Authentication & Access Control (G) (AI Summary)
 ### Core Fundamentals and Terminology
 Access control is the process of granting or denying resources or services on a computer system or network.
 
@@ -546,7 +538,7 @@ Permissions are bound directly to job functions (roles), and users are assigned 
 
 # CH 3: Cryptography
 **Cryptography** - is the science of writing or reading a coded message.
-- it is the basic building block on which security principles such as the CIA are built on.
+- it is the basic building block on which security principles such as the **CIA** are built on.
 - coined from two terms - Crypto (Secret) & `Graphia` (Writing)
 
 - The goal: to achieve security goals: CIA + Non-Repudiation (The 4 security goals)
@@ -562,36 +554,65 @@ Permissions are bound directly to job functions (roles), and users are assigned 
 2. Decryption algorithm → `D(c)` 
 3. Secret key → `K` 
 
+**Keys**
+- With modern technology, security of encryption lies in the secrecy of the keys, not the algorithm. Two terms that are used to describe keys are:
+	- *Key length* - Also called the key size, this is measured in bits. 
+	- *Keyspace* - The number of possibilities that can be generated by a specific key length. For example, a key length of $n$ bits results in $2^n$ possible keys.
+- As key length increases, the keyspace increases exponentially.
+
 ### Cryptography Vs Cryptanalysis
-**Cryptanalysis** is the flip side of cryptography. It is the science of cracking codes, decoding secrets, and in general, breaking cryptographic protocols.
+**Cryptography** - The art and science of creating codes to secure private communication. 
+- It focuses on developing and using techniques to protect information from unauthorized access.
+**Cryptanalysis** is the flip side of cryptography. It is the science of cracking codes, decoding secrets, and in general, break Ing cryptographic protocols.
 - We use cryptanalysis to find and correct any weaknesses.
 - The various techniques in cryptanalysis that attempt to compromise cryptosystems are called *attacks*.
 
 2 general approaches to attacking 
-1. **Cryptanalysis**: rely on 
-	- The nature of the algorithm 
+1. **Cryptanalysis**: rely on
+	- The nature of the algorithm
 	- Some Knowledge of the general characteristics of the plaintext or 
 	- Sample plaintext-ciphertext pairs.
 
 2. **Brute-force attack** 
 	- Trial-and-Error Approach - trying every possible key on a piece of ciphertext until an intelligible translation into plaintext is obtained.
 
-| Attack Type       | Known to Cryptanalyst                                                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ciphertext only   | Encryption algorithm and ciphertext                                                                                                                                                                                                                    |
-| Known plaintext   | Encryption algorithm; ciphertext, one or more plaintext-ciphertext pairs formed with the secret key                                                                                                                                                    |
-| Chosen plaintext  | Encryption algorithm, ciphertext, plaintext message chosen by cryptanalyst, together with its corresponding ciphertext generated with the secret key                                                                                                   |
-| Chosen ciphertext | Encryption algorithm, ciphertext, purported ciphertext chosen by cryptanalyst, together with its corresponding decrypted plaintext generated with the secret key                                                                                       |
-| Chosen text       | Encryption algorithm; ciphertext, plaintext message chosen by cryptanalyst, together with its corresponding ciphertext generated with the secret key, purported ciphertext chosen by cryptanalyst, together with its corresponding decrypted plaintext |
+**Cryptanalytic attack models** 
 
-Cryptographic systems are characterized along three independent dimensions:
-1. The *type of operations* used for transforming plaintext to ciphertext. -> two general principles substitution and/or transposition, 
-2. The *number of keys* used. -> Single key or Multiple-keys 
-3. The way in which the *plaintext is processed* → Block Cipher and/or Stream Cipher
+| Attack model      | Known to Cryptanalyst (in all cases encryption algorithm is known)                                                                                                                                                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ciphertext only   | Ciphertext of several encrypted messages but no knowledge of the underlying plaintext. (Find the plain text by exploiting statistical patterns (frequency analysis, etc.))                                                                                                                |
+| Known plaintext   | Ciphertext of several messages and knows some pairs of the plaintext and its corresponding ciphertext. (e.g. We know the just the header of an encrypted document)                                                                                                                        |
+| Chosen plaintext  | Plaintext message chosen by cryptanalyst, together with its corresponding generated ciphertext, (we choose inputs that expose the cipher's internal structure (e.g. related keys, differential patterns, bits flipped in a block), deduce the key or distinguish the cipher from random.) |
+| Chosen ciphertext | Ciphertext chosen by cryptanalyst, together with its corresponding decrypted plaintext, (by observing how decryption behaves (e.g. error messages, padding behavior), leak the key or decrypt a target ciphertext. `Padding oracle` attacks are the textbook example.)                    |
+| Chosen text       | Plaintext message chosen by cryptanalyst, together with its corresponding generated ciphertext, plus ciphertext chosen by cryptanalyst together with its corresponding decrypted plaintext; same as the 2 above but more powerful.                                                        |
 
-**Unconditionally Secured**: refers to a Cryptographic scheme that remains secure even when an attacker has unlimited computational power or resources.
-- The cost of breaking the cipher exceeds the value of the encrypted information. 
-- The time required to break the cipher exceeds the useful lifetime of the information.
+In Cryptanalysis, several techniques can be used to deduce the algorithm:
+- *Attempt to recognize patterns* in encrypted messages, to be able to break subsequent ones by applying a straightforward decryption algorithm.
+- *Attempt to infer some meaning* without even breaking the encryption, such as noticing an unusual frequency of communication or determining something by whether the communication was short or long.
+- *Attempt to deduce the key*, in order to break subsequent messages easily.
+- *Attempt to find weaknesses* in the implementation or environment of use of encryption.
+- *Attempt to find general weaknesses* in an encryption algorithm, without necessarily having intercepted any messages.
+
+#### Levels of Security
+1. **Unconditionally Secured**: refers to a Cryptographic scheme that remains secure even when an attacker has unlimited computational power or resources.
+	-  Mathematically proven security 
+	- No amount of computing resources can break it
+	- Example: One-Time Pad 
+		- Requirements for security: 
+			- Truly random key 
+			- Key length $\geq$ message length 
+			- Key used only once 
+		- Result: Mathematically unbreakable
+		- While perfectly secure, the OTP is highly impractical for modern use. 
+			- *Key Distribution*: The key must be securely shared in advance, Sending a 1GB file requires a 1GB key 
+			- *Key Management*: You must never, ever reuse a key. 
+			- *True Randomness*: Generating truly random keys on the scale required is very difficult.
+
+2. **Computationally Secure**: secure against practical attacks with current computational resources.
+	- The cost of breaking the cipher exceeds the value of the encrypted information. 
+	- The time required to break the cipher exceeds the useful lifetime of the information.
+	- Security measured by the time/cost required to break it
+	- e.g. modern cryptographic algorithms, such as RSA, AES, and ECC (Elliptic Curve Cryptography), are computationally secure.
 
 #### History of Cryptography
 **Oldest system** - as back as 1900 B.C - Egypt
@@ -619,31 +640,38 @@ Why do we use these?
 
 ###  Codes vs Ciphers
 Cryptography is split into two ways of changing the message systematically!
-- Code = words/phrases via codebook (semantic); 
-- Cipher = characters/bits via algorithm+key (syntactic). Modern crypto uses ciphers.
+- Code = words/phrases via codebook (semantic);
+- Cipher = characters/bits via algorithm + key (syntactic). Modern crypto uses ciphers.
 
-| Aspect              | Code                                                                   | Cipher                                                      |
-| ------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Level of operation  | Words, phrases, or symbols (meaning/*semantic* level)                  | Individual characters or bits (*syntactic* level)           |
-| Mechanism           | Codebook — a lookup table mapping plaintext words/phrases to codewords | Algorithm + key applied to transform characters/bits/blocks |
-| What is transformed | Meaning of a message                                                   | Form/representation of a message                            |
-| Example             | "The eagle has landed" → "Operation successful"; Morse code mapping    | Caesar shift (each letter shifted by N); AES block cipher   |
-| Security basis      | Secrecy of the codebook                                                | Mathematical complexity of the algorithm and key space      |
-| Modern use          | Mostly historical (diplomatic/military codes); compression             | Foundation of modern cryptography (stream & block ciphers)  |
+| Aspect              | Code                                                                            | Cipher                                                      |
+| ------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Level of operation  | Words, phrases, or symbols (meaning/*semantic* level)                           | Individual characters or bits (*syntactic* level)           |
+| Mechanism           | Codebook - a lookup table mapping plaintext words/phrases to codewords          | Algorithm + key applied to transform characters/bits/blocks |
+| What is transformed | Meaning of a message                                                            | Form/representation of a message                            |
+| Example             | "The eagle has landed" $\rightarrow$ "Operation successful"; Morse code mapping | Caesar shift (each letter shifted by N); AES block cipher   |
+| Security basis      | Secrecy of the codebook                                                         | Mathematical complexity of the algorithm and key space      |
+| Modern use          | Mostly historical (diplomatic/military codes); compression                      | Foundation of modern cryptography (stream & block ciphers)  |
 
 - In modern cryptography, we almost exclusively use **ciphers** (e.g., AES, RSA), not codes. The term "code" today is often used loosely/incorrectly to mean "cipher."
+
+## Types of  Encryption Algorithms
+Cryptographic systems are characterized along three independent dimensions:
+1. The *type of operations* used for transforming plaintext to ciphertext. -> two general principles substitution and/or transposition, 
+2. The *number of keys* used. -> Single key or Multiple-keys 
+3. The way in which the *plaintext is processed* → Block Cipher and/or Stream Cipher
 
 ### Substitution Ciphers
 Use the encryption algorithm to replace each character or bit of the plaintext message with a different character depending on a key.
 
-- *Homophonic Substitution Cipher*: a single plaintext letters can be replaced by any of several different ciphertext letters. 
-	- Generally much more difficult to break than standard substitution ciphers.
-	- relies on letter frequency to map more frequent characters to multiple letters, while less frequent characters can be married to just 1
-
 -  *Monoalphabetic Substitution Ciphers*: Relies on a fixed replacement structure. i.e., the substitution is fixed for each letter of the alphabet.
 	- e.g. Caesar Cipher, Atbash Cipher, ROT13, Affine, Baconian, Polybius Square, Simple Substitution, Codes and Nomenclators Cipher 
 
-- *Polyalphabetic Substitution Ciphers*: Make use of multiple alphabets in the same message to hinder decryption efforts.
+- *Homophonic Substitution Cipher*: a single plaintext letters can be replaced by any of several different ciphertext letters. (one alphabet, many synonyms)
+	- Generally much more difficult to break than standard monoalphabetic ciphers.
+	- relies on letter frequency to map more frequent characters to multiple letters, while less frequent characters can be married to just 1
+	- homophonic encryption of the same letter is random (since one of the synonym is selected by random, you can't reverse it without recording which substitute was used, so it needs a decoding table of all synonyms).
+
+- *Polyalphabetic Substitution Ciphers*: Make use of multiple alphabets in the same message to hinder decryption efforts. (It is like cycling through several monoalphabetic ciphers position-by-position at each letter of the plaintext)
 	- e.g. Vigenère Cipher, Beaufort Cipher, Porta Cipher, Running Key Cipher, Autokey and `Gronsfeld` Cipher, Enigma Cipher
 
 - *Polygraphic Substitution Ciphers*: This divide the plaintext into groups of letters. ⇒ Blocks 
@@ -670,12 +698,12 @@ aka Rotational Cipher, a type of monoalphabetic cipher
 	- $x$ - is the character we are encrypting and k is the shifting key.
 
 #### Polyalphabetic Ciphers
-##### Vigenère Cipher, [Vigenère]( https://crypto.interactive-maths.com/vigenegravere-cipher.html)
-- uses a single encryption/decryption chart. - an example of Polyalphabetic cipher
+##### [Vigenère Cipher]( https://crypto.interactive-maths.com/vigenegravere-cipher.html) 
+- Uses a single encryption/decryption chart. 
 - Encryption function $E(x)$ is mathematically expressed as: $E(x) = (x_i + k_i) \mod 26$
 - Decryption function $D(x)$ is mathematically expressed as: $D(x)=(c_i-k_i) \mod 26$ 
 
-Follow the steps for encryption 
+Encryption steps:
 1. Put the plaintext followed by the key. 
 2. Repeat the key as many times as needed to establish a line of text that is the same length as the plaintext.
 3. Convert each letter position from plaintext to ciphertext. 
@@ -720,9 +748,8 @@ Follow the steps for encryption
   - R (row E) → R is in column N → N
 
 #### Polygraphic Ciphers
-##### Playfair Cipher
-* **Source Link:** [Playfair Cipher — Crypto Corner](https://crypto.interactive-maths.com/playfair-cipher.html)
-* **Type:** Symmetric Polygraphic (Digraph) Substitution Cipher
+##### [Playfair Cipher](https://crypto.interactive-maths.com/playfair-cipher.html) 
+* **Type:** Symmetric Poly-graphic (Digraph) Substitution Cipher
 * **History:** Invented in 1854 by Charles Wheatstone, but popularized by Lord Playfair. Used historically by British military forces up through WWII.
 
 **Key Structure & Setup** 
@@ -749,7 +776,7 @@ Follow the steps for encryption
 * Strip out placeholder padding letters (`x`) where contextually appropriate.
 
 **Walkthrough Example** 
-* **Keyphrase:** `example`
+* **Key phrase:** `example` 
   * Unique key sequence: `e, x, a, m, p, l` $\to$ grid filled with remaining alphabet ($I/J$ shared):
 
 $$
@@ -757,16 +784,30 @@ $$
 $$
 
 * **Plaintext:** `"we will meet at the exit"`
-	* Digraph separation with padding: `we`, `wi`, `lx`, `lm`, `ee` $\to$ `ex`, `et`, `at`, `th`, `ex`, `it`
-	* Example pair `th`:
-		* `t` is at Row 4, Col 5; `h` is at Row 3, Col 2.		
-		* They define a rectangle. `t` becomes the letter on Row 4, Col 2 (`q`), and `h` becomes the letter on Row 3, Col 5 (`n`).
-		* Digraph `th` $\to$ `QN`.
 
-##### Four-Square Cipher
-* **Source Link:** [Four-Square Cipher — Crypto Corner](https://crypto.interactive-maths.com/four-square-cipher.html)
-* **Type:** Symmetric Polygraphic (Digraph) Substitution Cipher
-* **Designer:** Invented by French cryptographer Félix Delastelle (1902).
+- Plaintext Digraph Separation
+	1. **w, e** $\to$ $\text{WE}$
+	2. **w, i** $\to$ $\text{WI}$
+	3. Next letters are **l, l** (duplicate). Insert $\text{X}$ $\to$ $\text{LX}$
+	4. Remaining **l** pairs with **m** from "meet" $\to$ $\text{LM}$
+	5. Next letters are **e, e** (duplicate). Insert $\text{X}$ $\to$ $\text{EX}$
+	6. Remaining **e** pairs with **t** $\to$ $\text{ET}$
+	7. Next letters are **a, t** $\to$ $\text{AT}$
+	8. Next letters are **t, h** $\to$ $\text{TH}$
+	9. Next letters are the **e** from "the" and the **e** from "exit" (**e, e**, duplicate). Insert $\text{X}$ $\to$ $\text{EX}$
+	10. The remaining text from "exit" begins with the second **e**, pairing with **x** $\to$ $\text{EX}$
+	11. The final letters are **i, t** $\to$ $\text{IT}$
+	
+	- The full sequence requires **11 pairs (22 letters)**:
+$$\text{WE, WI, LX, LM, EX, ET, AT, TH, EX, EX, IT}$$
+* Digraph Encryption for "th":
+	* `t` is at Row 4, Col 5; `h` is at Row 3, Col 2.		
+	* They define a rectangle. `t` becomes the letter on Row 4, Col 2 (`q`), and `h` becomes the letter on Row 3, Col 5 (`n`).
+	* Digraph `th` $\to$ `QN`.
+
+##### [Four-Square Cipher](https://crypto.interactive-maths.com/four-square-cipher.html) 
+* **Type:** Symmetric Poly-graphic (Digraph) Substitution Cipher
+* **Designer:** Invented by French cryptographer Félix `Delastelle` (1902).
 
 **Key Structure & Setup** 
 Arranges four $5 \times 5$ grids into a $2 \times 2$ block of squares, combining **I and J** into a single cell across all four matrices:
@@ -836,9 +877,8 @@ Unlike Playfair, this architecture removes edge cases (no "same row" or "same co
 
 	* Total ciphertext result: `TW SP GN MR NT EX TW`.
 
-##### Hill Cipher
-* **Source Link:** [Hill Cipher — Crypto Corner](https://crypto.interactive-maths.com/hill-cipher.html)
-* **Type:** Polygraphic Substitution Cipher based on Modular Linear Algebra
+##### [Hill Cipher](https://crypto.interactive-maths.com/hill-cipher.html) 
+* **Type:** Poly-graphic Substitution Cipher based on Modular Linear Algebra
 * **Inventor:** Lester S. Hill (1929). First practical cipher operating simultaneously over more than two symbols algebraically.
 
 **Mathematical Framework** 
@@ -853,12 +893,12 @@ $$
 $$
 \mathbf{C} \equiv \mathbf{K} \cdot \mathbf{P} \pmod{26}
 $$
+- Where $K$ is an $n \times n$ key matrix, $P$ is an $n \times 1$ plaintext column vector, $C$ is the ciphertext.
 **Decryption Formula** 
 $$
 \mathbf{P} \equiv \mathbf{K}^{-1} \cdot \mathbf{C} \pmod{26}
 $$
 Where the modular inverse matrix $\mathbf{K}^{-1}$ is given by:
-
 $$
 \mathbf{K}^{-1} \equiv (\det(\mathbf{K}))^{-1} \cdot \operatorname{adj}(\mathbf{K}) \pmod{26}
 $$
@@ -875,31 +915,69 @@ $$
 \mathbf{K} = \begin{pmatrix} 7 & 8 \\ 11 & 11 \end{pmatrix}
 $$
 * **Check Determinant:** 
- $$
-  \det(\mathbf{K}) = (7 \cdot 11) - (8 \cdot 11) = 77 - 88 = -11 \equiv 15 \pmod{26}
-  $$
- $$
-  \gcd(15, 26) = 1 \implies \text{Invertible!}
-  $$
-  * Multiplicative inverse of $15 \pmod{26}$:
 $$
-    15 \cdot 7 = 105 = (4 \cdot 26) + 1 \implies 15^{-1} \equiv 7 \pmod{26}
-    $$
-* **Encrypting Plaintext Digraph `"sh"` from `"short example"`:** 
-  * Vector: $\text{s} = 18, \text{h} = 7 \implies \mathbf{P} = \begin{pmatrix} 18 \\ 7 \end{pmatrix}$
-  * Matrix multiplication:
-$$
-\mathbf{C} \equiv \begin{pmatrix} 7 & 8 \\ 11 & 11 \end{pmatrix} \begin{pmatrix} 18 \\ 7 \end{pmatrix} \pmod{26}
+\det(\mathbf{K}) = (7 \cdot 11) - (8 \cdot 11) = 77 - 88 = -11
 $$
 $$
-C_1 = (7 \cdot 18) + (8 \cdot 7) = 126 + 56 = 182 \equiv 0 \pmod{26} \implies \text{'A'}
-$$
-$$
-C_2 = (11 \cdot 18) + (11 \cdot 7) = 198 + 77 = 275 \equiv 15 \pmod{26} \implies \text{'P'}
-$$
-* Resulting Ciphertext digraph: **`"AP"`**.
+-11 \equiv 15 \pmod{26}$$
+- Since $\gcd(15, 26) = 1$, the matrix is invertible.
 
-#### Transposition Cipher
+* **Multiplicative inverse** of $15 \pmod{26}$:
+We find an integer $d$ such that:
+$$15 \cdot d \equiv 1 \pmod{26}$$
+Testing multiples: 
+$$15 \times 7 = 105 = (4 \times 26) + 1 \equiv 1 \pmod{26}$$
+$$\det(K)^{-1} \equiv 7 \pmod{26}$$
+
+**Encryption** 
+* **Plaintext:** `"short example"`
+* **Formatted:** `SHORTEXAMPLE` (12 letters, exactly 6 pairs—no padding required)
+
+| Digraph | Letter Values | Matrix Multiplication ($K \cdot P$) | Modulo 26 | Ciphertext Digraph |
+| --- | --- | --- | --- | --- |
+| **SH** | $\begin{pmatrix} 18 \\ 7 \end{pmatrix}$ | $\begin{pmatrix} 7(18) + 8(7) \\ 11(18) + 11(7) \end{pmatrix} = \begin{pmatrix} 182 \\ 275 \end{pmatrix}$ | $\begin{pmatrix} 0 \\ 15 \end{pmatrix}$ | **AP** |
+| **OR** | $\begin{pmatrix} 14 \\ 17 \end{pmatrix}$ | $\begin{pmatrix} 7(14) + 8(17) \\ 11(14) + 11(17) \end{pmatrix} = \begin{pmatrix} 234 \\ 341 \end{pmatrix}$ | $\begin{pmatrix} 0 \\ 3 \end{pmatrix}$ | **AD** |
+| **TE** | $\begin{pmatrix} 19 \\ 4 \end{pmatrix}$ | $\begin{pmatrix} 7(19) + 8(4) \\ 11(19) + 11(4) \end{pmatrix} = \begin{pmatrix} 165 \\ 253 \end{pmatrix}$ | $\begin{pmatrix} 9 \\ 19 \end{pmatrix}$ | **JT** |
+| **XA** | $\begin{pmatrix} 23 \\ 0 \end{pmatrix}$ | $\begin{pmatrix} 7(23) + 8(0) \\ 11(23) + 11(0) \end{pmatrix} = \begin{pmatrix} 161 \\ 253 \end{pmatrix}$ | $\begin{pmatrix} 5 \\ 19 \end{pmatrix}$ | **FT** |
+| **MP** | $\begin{pmatrix} 12 \\ 15 \end{pmatrix}$ | $\begin{pmatrix} 7(12) + 8(15) \\ 11(12) + 11(15) \end{pmatrix} = \begin{pmatrix} 204 \\ 297 \end{pmatrix}$ | $\begin{pmatrix} 22 \\ 11 \end{pmatrix}$ | **WL** |
+| **LE** | $\begin{pmatrix} 11 \\ 4 \end{pmatrix}$ | $\begin{pmatrix} 7(11) + 8(4) \\ 11(11) + 11(4) \end{pmatrix} = \begin{pmatrix} 109 \\ 165 \end{pmatrix}$ | $\begin{pmatrix} 5 \\ 9 \end{pmatrix}$ | **FJ** |
+
+**Ciphertext:** `APADJTFTWLFJ`
+
+
+**Decryption steps** 
+**Computing the Adjugate Matrix** 
+For a $2 \times 2$ matrix $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the adjugate is $\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$:
+$$\operatorname{adj}(K) = \begin{pmatrix} 11 & -8 \\ -11 & 7 \end{pmatrix} \equiv \begin{pmatrix} 11 & 18 \\ 15 & 7 \end{pmatrix} \pmod{26}$$
+
+**Computing the Decryption Key $K^{-1}$** 
+$$K^{-1} \equiv \det(K)^{-1} \cdot \operatorname{adj}(K) \pmod{26}$$
+$$K^{-1} \equiv 7 \begin{pmatrix} 11 & 18 \\ 15 & 7 \end{pmatrix} = \begin{pmatrix} 77 & 126 \\ 105 & 49 \end{pmatrix} \pmod{26}$$
+
+Reducing modulo 26:
+* $77 \pmod{26} = 25$ 
+* $126 \pmod{26} = 22$ 
+* $105 \pmod{26} = 1$ 
+* $49 \pmod{26} = 23$ 
+$$K^{-1} = \begin{pmatrix} 25 & 22 \\ 1 & 23 \end{pmatrix}$$
+
+*(Verification: $K \cdot K^{-1} = \begin{pmatrix} 7 & 8 \\ 11 & 11 \end{pmatrix} \begin{pmatrix} 25 & 22 \\ 1 & 23 \end{pmatrix} = \begin{pmatrix} 183 & 338 \\ 286 & 495 \end{pmatrix} \equiv \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \pmod{26}$)*
+
+* **Ciphertext:** `APADJTFTWLFJ` 
+* **Decryption Matrix:** $K^{-1} = \begin{pmatrix} 25 & 22 \\ 1 & 23 \end{pmatrix}$ 
+
+| Cipher Digraph | Numerical Vector | Matrix Multiplication ($K^{-1} \cdot C$) | Modulo 26 | Plaintext Digraph |
+| --- | --- | --- | --- | --- |
+| **AP** | $\begin{pmatrix} 0 \\ 15 \end{pmatrix}$ | $\begin{pmatrix} 25(0) + 22(15) \\ 1(0) + 23(15) \end{pmatrix} = \begin{pmatrix} 330 \\ 345 \end{pmatrix}$ | $\begin{pmatrix} 18 \\ 7 \end{pmatrix}$ | **SH** |
+| **AD** | $\begin{pmatrix} 0 \\ 3 \end{pmatrix}$ | $\begin{pmatrix} 25(0) + 22(3) \\ 1(0) + 23(3) \end{pmatrix} = \begin{pmatrix} 66 \\ 69 \end{pmatrix}$ | $\begin{pmatrix} 14 \\ 17 \end{pmatrix}$ | **OR** |
+| **JT** | $\begin{pmatrix} 9 \\ 19 \end{pmatrix}$ | $\begin{pmatrix} 25(9) + 22(19) \\ 1(9) + 23(19) \end{pmatrix} = \begin{pmatrix} 643 \\ 446 \end{pmatrix}$ | $\begin{pmatrix} 19 \\ 4 \end{pmatrix}$ | **TE** |
+| **FT** | $\begin{pmatrix} 5 \\ 19 \end{pmatrix}$ | $\begin{pmatrix} 25(5) + 22(19) \\ 1(5) + 23(19) \end{pmatrix} = \begin{pmatrix} 543 \\ 442 \end{pmatrix}$ | $\begin{pmatrix} 23 \\ 0 \end{pmatrix}$ | **XA** |
+| **WL** | $\begin{pmatrix} 22 \\ 11 \end{pmatrix}$ | $\begin{pmatrix} 25(22) + 22(11) \\ 1(22) + 23(11) \end{pmatrix} = \begin{pmatrix} 792 \\ 275 \end{pmatrix}$ | $\begin{pmatrix} 12 \\ 15 \end{pmatrix}$ | **MP** |
+| **FJ** | $\begin{pmatrix} 5 \\ 9 \end{pmatrix}$ | $\begin{pmatrix} 25(5) + 22(9) \\ 1(5) + 23(9) \end{pmatrix} = \begin{pmatrix} 323 \\ 212 \end{pmatrix}$ | $\begin{pmatrix} 11 \\ 4 \end{pmatrix}$ | **LE** |
+
+**Decrypted Plaintext:** `SHORTEXAMPLE`
+
+### Transposition Cipher
 - Uses an encryption algorithm to rearrange the letters of a plaintext message, forming the ciphertext message.
 - The letters or words of the plaintext are reordered in some way, fixed by a given rule (the key).
 
@@ -912,11 +990,13 @@ Two kind of Transposition cipher
 2. **Columnar Transpositional** Cipher 
 	- Referred as *Scytale* transposition
 
-**Columnar Transpositional Cipher** 
+##### Columnar Transpositional Cipher
 First step is to take the letters of the keyword and number them in alphabetical order.
 - The first appearance of the letter A receives the value 1; 
 - The second appearance is numbered 2. and so on. 
-Ex: P = ”Computer Security and Information System” with a key ”section
+
+Ex: P = ”Computer Security and Information System” with a key "section" 
+From "SECTION" ->
 - C takes value 1
 - E takes value 2
 - I takes value 3
@@ -940,7 +1020,6 @@ Plaintext: `Computer_Security_and_Information_System`
 |         | y   | s   | t   | e   | m   | _   | _   |
 
 Read columns in numbered order (1 → 7): column 3, 2, 5, 7, 6, 1, 4:
-
 - Col 3 (value 1): `mSynit` 
 - Col 2 (value 2): `o_tIts` 
 - Col 5 (value 3): `ucaonm` 
