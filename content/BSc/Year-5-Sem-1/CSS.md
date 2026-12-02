@@ -388,9 +388,19 @@ Three Primary Categories: with their common examples:
 	- Attacker takes over the session and cuts off the original source.
 	- The TCP/IP session is maintained so that the attacker is able to insert alternate packets into the communication system.
 	- Attack Methodology:
-	1. Blind session hijacking - attacker can not see server responses, - predicts sequence numbers and injects commands. TOOLS: Hunt, Juggernaut
-	2. Man-in-the-middle session Hijacking: - attacker positioned between server and client. Can observe both side of communication. Tools: Ettercap, Cain & Abel
-	3. RST Hijacking: sends forged RST(reset) packet to terminate legitimate s
+		1. Blind session hijacking - attacker can not see server responses, - predicts sequence numbers and injects commands. TOOLS: Hunt, Juggernaut
+		2. Man-in-the-middle session Hijacking: - attacker positioned between server and client. Can observe both side of communication. Tools: Ettercap, Cain & Abel
+		3. RST Hijacking: sends forged RST(reset) packet to terminate legitimate session and the attacker establishes a new session during disruption.
+- HTTP (session) hijacking: stealing or manipulating a user's unauthorized access to web applications.
+	- Common Session ID Locations:
+		- Cookies
+		- URL params
+		- Hidden Form Fields
+		- Local Storage (JS accessible)
+	- Primary attack vectors: 
+		- Session ID interception: - network Eavesdropping, packet sniffing, MITM attacks
+		- Client-Side attacks: - XSS, Malware, Browser vulnerabilities.
+
 ### Responses
 **Countermeasure** - an action or method, applied to prevent or reduce potential threats to assets.
 - devised to prevent a particular type of attack from succeeding.
@@ -403,7 +413,7 @@ A countermeasure may itself introduce new vulnerabilities.
 **Attack Surface** - is the number of all possible points, or attack vectors, where an unauthorized user can access a system and extract data.
 - e.g. open ports, services available on the inside of a firewall, snippets of code systematically processing incoming data, interfaces, forms, an employee with access to sensitive info.
 - an attack surface may be 
-	- *Digital* - any computing asset (i.e. HW and SW) that connects to an org's network. e.g. code, ports, servers, websites
+	- *Digital* - any computing asset (i.e. HW and SW) that connects to an org's network. e.g. code, ports, servers, websites.
 	- *Physical* - any endpoint device an attacker can gain access to. e.g.  a computer, HDD, phones.
 
 **Attack surface analysis** - measure scale and severity of threats.
@@ -415,9 +425,9 @@ A countermeasure may itself introduce new vulnerabilities.
 What Components to Secure? any resource that makes computer system.
 1. *Hardware* - threat to availability.
 2. *Software* - OS, utilities and programs. - careful configuration and modification (virus and worms can be integrated into a change).
-3. *Data* - secrecy(confidentiality), availability and integrity. CIA
-4. *Communication lines*
-5. *Network*
+3. *Data* - secrecy(confidentiality), availability and integrity (CIA)
+4. *Communication lines* 
+5. *Network* 
 
 Countermeasures seen as security functional requirements:
 1. Access Control
@@ -446,16 +456,93 @@ Network admins have to make the following determinations:
 Attacks in network are two
 1. **Passive attacks**: goal of the attacker is to obtain information that is being transmitted.
 	- *Release of message contents*: opponent learns contents of sensitive transmissions.
-	- *Traﬃc analysis*. is Subtle because the message is Encrypted. 
-		- Intruders could determine the location and identity of communicating hosts and could observe the frequency and length of messages being exchange
+	- *Traﬃc analysis* - passive attack is subtle because usually the message is Encrypted. 
+		- Intruders could determine the location and identity of communicating hosts and could observe the frequency and length of messages being exchange.
 	- Diﬃcult to detect
 
 2. **Active attacks**: involve modiﬁcation of data stream or creation of false data:
 	- Subdivided into four categories:
-		1. *Masquerade* - when one entity pretends to be another.
+		1. *Masquerade*: when one entity pretends to be another.
 		2. *Replay*: passive capture of data and subsequent retransmission.
 		3. *Modiﬁcation*: a legitimate message is altered, delayed or reordered.
 		4. *DoS*: prevents or inhibits the normal use or management of communications facilities, or the disruption of an entire network.
+
+**Threats: Consequence & Actions** (from `Getnet's` PPT)
+
+| Threat Consequence                                                                                                                | Threat Action (attack)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Unauthorized Disclosure** - A circumstance whereby an entity gains access to data for which the entity is not authorized.       | **Exposure**: Sensitive data are directly released to an unauthorized entity.<br>**Interception**: An unauthorized entity directly accesses sensitive data traveling between authorized sources and destinations.<br>**Inference**: A threat action whereby an unauthorized entity indirectly accesses sensitive data (but not necessarily the data contained in the communication) by reasoning from characteristics or byproducts of communications.<br>**Intrusion**: An unauthorized entity gains access to sensitive data by circumventing a system's security protections. |
+| **Deception** - A circumstance or event that may result in an authorized entity receiving false data and believing it to be true. | **Masquerade**: An unauthorized entity gains access to a system or performs a malicious act by posing as an authorized entity.<br>**Falsification**: False data deceive an authorized entity.<br>**Repudiation**: An entity deceives another by falsely denying responsibility for an act.                                                                                                                                                                                                                                                                                       |
+| **Disruption** - A circumstance or event that interrupts or prevents the correct operation of system services and functions.      | **Incapacitation**: Prevents or interrupts system operation by disabling a system component.<br>**Corruption**: Undesirably alters system operation by adversely modifying system functions or data.<br>**Obstruction**: A threat action that interrupts delivery of system services by hindering system operation.                                                                                                                                                                                                                                                              |
+| **Usurpation** - A circumstance or event that results in control of system services or functions by an unauthorized entity.       | **Misappropriation**: An entity assumes unauthorized logical or physical control of a system resource.<br>**Misuse**: Causes a system component to perform a function or service that is detrimental to system security.                                                                                                                                                                                                                                                                                                                                                         |
+
+# CH-2 PT-2?: Authentication & Access Control (`Getinet`) (AI Summary)
+### Core Fundamentals and Terminology
+Access control is the process of granting or denying resources or services on a computer system or network.
+
+* **Access Control Process Steps**
+	* **Identification:** User claims an identity (e.g., entering a username).
+	* **Authentication:** System validates the credential to verify identity (e.g., checking a password).
+	* **Authorization:** System grants permission to take specific actions or log in.
+	* **Access:** Control is transferred, allowing the user to interact with specific permitted resources.
+
+* **Core Components**
+	* **Subject:** The entity requesting access (user, process).
+	* **Object:** The resource being protected (file, database, device).
+	* **Operation:** The specific action attempted (read, write, execute).
+
+* **Access Control Roles**
+	* **Owner:** Person responsible for data classification, determining security levels, and delegating administrative duties.
+	* **Custodian:** Administrator tasked with day-to-day security maintenance, assigning settings, and reviewing access records.
+	* **End User:** Person accessing data to perform job duties; must adhere to organizational policies.
+
+### Authentication Factors and Biometrics
+Authentication relies on three primary factors:
+* **Something you know:** Passwords, PINs.
+* **Something you have:** Smart cards, physical hardware tokens.
+* **Something you are:** Biometrics such as fingerprint, iris/retina scan, voice, or hand geometry.
+
+Biometric performance is measured using three key metrics:
+* **False Acceptance Rate (FAR):** Percentage of unauthorized users incorrectly granted access.
+* **False Rejection Rate (FRR):** Percentage of legitimate users incorrectly denied access.
+* **Crossover Error Rate (CER):** The point where FAR and FRR are equal; a lower CER indicates a more accurate biometric system.
+
+### Access Control Models
+##### 1. Mandatory Access Control (MAC)
+Access is enforced by a central authority using predefined system policies and security labels rather than individual owner preference. Subjects are assigned clearances and objects are assigned classifications (e.g., Unclassified < Confidential < Secret < Top Secret).
+* **Bell-LaPadula Model (Confidentiality):**
+	* *Simple Security Property:* No Read Up (a subject cannot read data at a higher classification).
+	* *Property (Star Property):* No Write Down (a subject cannot write data to a lower classification, preventing high-clearance data leaks).
+* **Biba Model (Integrity):**
+	* *Simple Integrity Property:* No Read Down (prevents reading lower-integrity data that could corrupt high-integrity processing).
+	* *Integrity Property:* No Write Up (prevents low-integrity subjects from modifying higher-integrity objects).
+* **Chinese Wall Model:** Prevents conflicts of interest by dynamically isolating access across competing domains.
+* **Lattice-Based Access Control (LBAC):** Uses mathematical lattice structures to handle complex combinations of labels and compartments.
+* **Real-world implementation:** SELinux uses labels and contexts to enforce MAC policies.
+##### 2. Discretionary Access Control (DAC)
+The owner of the resource has full discretion to grant, deny, or delegate access privileges.
+* **Mechanisms:** Uses Access Control Lists (ACLs) to map users/groups to specific privileges (e.g., Windows NTFS, Linux `chmod`/`chown`, Google Drive file sharing).
+* **Vulnerabilities:** Susceptible to Trojan horses (malicious software inheriting user permissions), privilege creep, excessive permission propagation, and lack of centralized governance.
+
+##### 3. Role-Based Access Control (RBAC)
+Permissions are bound directly to job functions (roles), and users are assigned to roles.
+* **NIST RBAC Reference Model:**
+* *Core RBAC:* Foundational mappings between users, roles, permissions, and active sessions.
+* *Hierarchical RBAC:* Adds role inheritance (e.g., Senior Analyst automatically inherits permissions of Junior Analyst).
+* *Constrained RBAC:* Implements Separation of Duties (SoD)—both Static (mutually exclusive role assignments) and Dynamic (cannot activate both roles simultaneously in one session).
+* *Symmetric RBAC:* Enables bidirectional inheritance between users and roles.
+
+##### 4. Rule-Based (RuBAC) and Attribute-Based (ABAC) Access Control
+* **RuBAC:** System-wide rules determine access based on conditions set by administrators (e.g., restricting logins strictly between 08:00 and 18:00).
+* **ABAC:** Evaluates granular attributes across four dimensions: **Subject** (user department, clearance), **Resource** (file type, sensitivity), **Action** (read, modify), and **Environment** (time of day, network subnet, device health).
+
+### Best Practices for Access Control
+* **Principle of Least Privilege (PoLP):** Grant users the bare minimum access rights required to execute their job duties, paired with regular permission audits and just-in-time access.
+* **Separation of Duties (SoD):** Split critical operations across multiple individuals (e.g., one person requests payment, another approves it) to reduce fraud and administrative overreach.
+* **Job Rotation:** Move individuals through different roles periodically to uncover unauthorized behavior and eliminate single points of failure.
+* **Implicit Deny:** Any access attempt that is not explicitly permitted is automatically denied.
+* **Zero Trust Architecture (ZTA):** Assumes breach; enforces continuous identity verification, device validation, and strict micro-segmentation.
+* **Network Segmentation & ACLs:** Use firewalls, VLANs, and ACLs to isolate critical systems (e.g., blocking direct web-server connections to core database layers).
 
 # CH 3: Cryptography
 **Cryptography** - is the science of writing or reading a coded message.
