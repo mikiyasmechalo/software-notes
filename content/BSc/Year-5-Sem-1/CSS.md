@@ -11,10 +11,11 @@ e-mail: muleta.taye@aastu.edu.et
 	2. **physical**: an arrangement of physically existed entity. e.g. a computer system
 
 **Security** - measures and controls that ensure confidentiality, integrity, and availability of information system assets.
-- ”is the protection as well as maintenance of the level of acceptable risk”
+- ”is the protection as well as maintenance of the **level of acceptable risk**”
+- The goal of security is not to *eliminate all threats*, but to reduce risk to acceptable levels.
 
 **Terminologies** 
-- *Computer Security*: can focus on ensuring the availability and correct operation of a computer system without concern for the information stored or processed by the computer.
+- *Computer Security*: focus on ensuring the availability and correct operation of a computer system without concern for the information stored or processed by the computer.
 - *Information Security*: is concerned with the *confidentiality*, *integrity* and *availability* of data regardless of the form the data may take: electronic, print, or other forms.
 	- about protecting data attributes., Preventing unauthorized access or modification.
 - *Information assurance*: assuring information and managing risks related to its use, processing, storage, and transmission of information or data and the systems and processes used for those purposes. - building trust and managing risk. (Managing the lifecycle of information)
@@ -31,35 +32,121 @@ e-mail: muleta.taye@aastu.edu.et
 1. *Trust* - It is the likelihood that people will act the way you expect them to act.
 	- in computer sec. - ”the level of confidence that we have in a computer system or its components to behave as expected”
 	- Trust may be
-	1. Most Trusted: internal servers, domain controllers, and storage devices attached to the network. why?
+	1. Most Trusted: internal servers, domain controllers, and storage devices attached to the network.
 	2. Less trusted (not most trusted)
 		- include internal users and remote, authenticated users.
-		- why users less trusted then? Minority that abuses its privileges.
+		- why are users less trusted? There are a minority that abuses their privileges.
 	3. Least trusted (un-trusted):
 		- Internet servers and remote, unauthenticated users.
-		- Can you trust Internet Server ? NEVER
 
 2. *Weaknesses and Vulnerabilities*	- Any flaws or gaps in a system’s security that could be exploited by attackers.
 	- *External Weakness* → malware, spyware, hackers, crackers, and script kiddies.
 	- *Internal Weakness* → not all attacks come from outside. e.g. Authenticated Users, Unauthorized Programs, Un-patched Software
 	- *Vulnerabilities* 
 
-### Security Objectives
+**The Fundamental Components of Risk** - To manage risk, we must first understand its building blocks:
+- *Asset*: Something of value that needs protection.
+	- Examples: Customer data, intellectual property, financial records, server availability, company reputation.
+- *Threat*: Any potential event or action that could cause harm to an asset.
+	- Examples: A hacker, malware, a disgruntled employee, a natural disaster.
+- *Vulnerability*: A weakness or gap in our defenses that a threat could exploit.
+	- Examples: Unpatched software, a weak password, a misconfigured firewall, a lack of employee training.
+
+**Managing risk** 
+We manage risk by implementing *Security Controls* - measures taken to reduce risk.
+Controls are categorized by function: 
+- **Preventive**: Designed to stop an incident from occurring. 
+	- Example: A firewall, access control passwords. 
+- **Detective**: Designed to identify and alert during an incident. 
+	- Example: An intrusion detection system (IDS), security cameras. 
+- **Corrective**: Designed to recover from and fix the damage after an incident. 
+	- Example: Data backups, incident response procedures.
+
+**Achieving an Acceptable Level of Risk** 
+- *Risk Mitigation* is the process of selecting and implementing controls to reduce risk.
+- We should balance cost of a control against the potential impact of a loss.
+- The outcome of that is *Residual Risk*, risk that remains after controls are applied.
+**Security** is this ongoing cycle of risk management.
+The cycle:
+1. Identify Assets and Risks
+2. Implement controls
+3. Monitor and Review
+4. Adapt and Improve
+
+### Risks Involved in Computing - not in muleta's
+A primary risk to computing is **Malware** - any program designed to harm, exploit, or perform unauthorized actions on a computer system.
+What malwares do:
+- Gain unauthorized access to a system
+- Steal, delete or encrypt sensitive data
+- Disrupt normal operations
+- Use our system as a tool to attack others.
+
+Types of Malware:
+##### Virus
+A piece of self-replicating code that attaches itself to a legitimate host program or file.
+- *Propagation* - inserts itself into healthy executables.
+- *Payload* - the malicious payload activates upon execution, which can delete & corrupt files or display messages.
+
+**Lifecycle of a virus** 
+1. Infection - of a host program.
+2. Execution - of the new infected program by the user.
+3. Replication - virus finds new target files and infects them.
+4. Payload - the virus executes its malicious function (e.g. Data deletion)
+5. Continuation - the original host program runs normally.
+
+##### Worm
+A standalone, self -replicating malware that actively spreads across a network by itself.
+- *Autonomous propagation* - doesn't need to attach itself to a host program, instead it exploits vulnerabilities in OSs and apps to spread automatically.
+- *Payload* - for data deletion, installing backdoors, or creating botnets.
+
+**Lifecycle of a Worm** 
+- Probing - scans network for vulnerable target systems.
+- Exploitation - exploits the found vulnerability(security flaw) to copy itself to the target.
+- Replication - the new copy runs and begins the cycle again with probing.
+- Payload - activates its malicious function. e.g. data theft, launch DDoS attacks.
+
+##### Trojan Horse
+A malicious software disguised as a legitimate software, tricking users into installing it.
+- *Social engineering* - relies on user deception and not technical exploit to gain access.
+- *No self-replication* 
+- *Privilege Exploitation* - exploits the user's previllage to perform malicious actions.
+
+**Lifecycle of a Trojan Horse** 
+1. Delivery and Entry - Masquerades as a useful program, via email, download or USB.
+2. Execution & activation - the program appears to function normally
+3. Payload - creates a backdoor for remote access to steal sensitive data.
+
+##### More Malware Types
+- **Ransomware**: Encrypts victims files and demands a ransom for decryption key. - Threat: Denial of data access and financial extortion. 
+- **Spyware**: secretly monitors user activity (keystrokes, browsing history etc..) - Threat: privacy invasion, credential theft.
+- **Logic Bomb** - Dormant code that activates only when specific conditions are met (e.g. A specific date) - Threat: sudden data destruction
+- **Hoax**: a deceptive message that relies on social engineering to trick trick users into performing unnecessary or harmful actions. Threat: time wasted, unnecessary panic, mislead users to disable legitimate security controls.
+
+### Security Objectives/ Goals
 Responsibility of Security professionals is Protecting their environments as effectively as possible.
 
 **CIA** 
-1. *Confidentiality*: Ensure that no data is disclosed intentionally or unintentionally.
+1. *Confidentiality*: Ensure that no data is disclosed intentionally or unintentionally to an unauthorized entity.
 	- Covers two related concepts 
 		- *Data confidentiality* - Assures that private or confidential information is not made available or disclosed to unauthorized individuals.
 		- *Privacy* - its a way of controlling individual information.
+	- Methods to ensure confidentiality: Encryption, authentication, access control through authorization.
+
 2. *Integrity*: Ensure that data is not modified by an unauthorized personnel.
 	- The data remains consistent, both internally and externally.
 	- overs two related concepts:
 		- *Data integrity*: Assures that information and programs are changed only in a specified and authorized manner.
 		- *System integrity*: Assures that a system performs as intended in an unimpaired manner, free from deliberate or inadvertent unauthorized manipulation of the system.
-3. *Availability*: Assures that systems work promptly and service is not denied to authorized users.
+	- Methods to ensure data integrity: hashing, validation checks, consistency checks, access control.
 
-	additionally no.4
+3. *Availability*: Assures that systems work promptly and service is not denied to authorized users.
+	- Methods to ensure availability: Redundancy, backups, increased resiliency, maintenance, recovery plans.
+	- ***Principles*** for high availability systems:
+		- No single point of failure
+		- Provide for reliable crossover (or failover) switch
+		- Detect failures as they occur
+	
+			additionally no.4
 4. *Non-Repudiation*: To ensure that the sender cannot deny having created and sent the message (typically achieved via mechanisms like digital signatures).
 
 *Contradicting Goals (Opposite of CIA)* 
@@ -67,20 +154,36 @@ Responsibility of Security professionals is Protecting their environments as eff
 - Alteration, and
 - Denial
 
+### Protecting Data in All Its States
+Security must be applied wherever data exists. 
+- **Data at Rest** 
+	- Where?: DB, data warehouse, file servers, drives, mobile devices
+	- Threats?: theft of physical devices, unauthorized network access, malware
+	- Protection: full-disk encryption(e.g. BitLocker), File encryption, Strict access control list, physical security.
+
+- **Data in Transit** 
+	- Where?: web(HTTP/S), email(SMTP, IMAP), file transfer(FTP, SFTP), VPN, API calls
+	- Threats?: Eavesdropping, Man-in-the-Middle attack, session hijacking (taking over a user's authenticated session)
+	- Protection: TLS for Web, VPNs over public networks, secure protocols like SFTP & SSH, digital certificates(used by TLS to authenticate the identity of a website).
+
+- **Data in Process** 
+	- Where?: RAM, CPU register & cache
+	- Why it is critical?: data is decrypted and its most raw form. This is where sensitive operations like password verification and credit card processing happen.
+	- Threats?: Memory scraping Malware, buffer overflow attacks, other process interfering with the memory of another.
+	- Protection?: Secure coding practices(input validation, bound checks), Operating system memory management(Address Space Layout Randomization (ASLR) and Data Execution Prevention (DEP)), Access control, confidential computing(emerging tech that encrypts data even when being processed)
+
 **Terminologies** 
 - *Adversary* (threat agent) - An entity that attacks, or is a threat to, a system.
 - *Attack*: Any kind of malicious activity that attempts to collect, disrupt, deny, degrade, or destroy information system resources or the information itself.
-	- 2 kind
-		- *Active attack*: attempts to alter system resources or affect their operation.
-		- *Passive attack*: attempts to learn or make use of information from the system but does not affect system resources
-	- Based on the Origin
-		- Inside attack:
-		- Outside attack:
+	- 2 kind - *Active attack*  &  *Passive attack* 
+	- Based on the Origin - Inside attack &  Outside attack
 - *Countermeasure* - An action, device, procedure, or technique that reduces a threat, a vulnerability, or an attack. (before an attack)
 - *Risk* - An expectation of loss expressed as the probability that a particular threat will exploit a particular vulnerability with a particular harmful result.
 - *Security Policy* - A set of rules and practices that specify how a system or org provides security services to protect sensitive and critical system resources.
-- *System Resource* - Any Computing infrastructure/Assets. Threat - A potential aspects for violation of security.
+- *System Resource* - Any Computing infrastructure/Assets. 
+- *Threat* - A potential aspects for violation of security.
 - *Vulnerability* - Flaw or weakness in a system’s design, implementation, or operation and management that could be exploited to violate the system’s security policy.
+- *Exploit*: The specific technique, tool, or action used to take advantage of a vulnerability.
 
 # CH 2: Threats and Responses
 ### Threats
@@ -93,6 +196,44 @@ There are three major types of threats:
 - *Intentional*: deliberately to Compromise the entire computing system. (e.g. Crackers)
 - *Unintentional*: Accidental or Unintended, oftentimes be attributed to human error.
 
+There are three major types of threats: (`Getnet's` but also includes the above)
+1. **Man-made Threats** 
+	- *Motivated Attackers*: Hackers, terrorists, corporate spies.
+	- *Unmotivated Causes*: Employee errors, accidental data deletions.
+	- *Physical & Social*: Strikes, riots, vandalism, fires, theft.
+2. **Natural Threats** 
+	- *Meteorological*: Hurricanes, tornadoes, floods.
+	- *Geological*: Earthquakes, landslides, tsunamis.
+	- *Other*: Wildfires, widespread power outages.
+3. **Technical Threats** 
+	- *System Failures*: Hardware malfunction, device failure, software bugs.
+	- *Service Outages*: Power failure, device failure, loss of internet connectivity.
+
+**The Threat Relationship Diagram** 
+1. **Assets** ← *Protected by* → **Security Controls**
+	↓
+2. **Vulnerabilities** ← *Exploited by* → **Threats**
+	↓
+3. **Threat Actors** ← *Use* → **Attack Vectors**
+	↓
+4. **Security Incidents** → *Cause* → **Impact**
+
+**Threat Intent and Capability Matrix**
+
+| | Low Intent | High Intent |
+| --- | --- | --- |
+| **High Capability** | Security Researchers, Ethical Hackers, IT Administrators | Advanced Persistent Threats (APTs), Nation-State Actors, Organized Cybercrime |
+| **Low Capability** | Accidental Insiders, General Public, Unskilled Attackers | Script Kiddies, Disgruntled Employees, Hacktivists |
+
+**Threat Agents** 
+- Employee - can be overlooked, but have greater access than anyone trying to break from outside. They are 'internal threats.
+- Spying(corporate espionage) - spies employed in espionage to obtain information(intellectual property) about competitors.
+- Hacker: based on intent and skill level:-
+	- Script Kiddies: low capability but high intent, motivated by notoriety, fun etc.
+	- Cybercriminals: medium to high capability and high intent, financially motivated.
+	- Hacktivists: variable capability but high intent, political or ideological motivation (e.g. DDoS attacks to protest company policies.)
+
+### Attacks
 **Attack** is a threat that is being carried out.
 - if successful it leads to an undesirable violation of security.
 
@@ -104,6 +245,12 @@ There are three major types of threats:
 1. *Inside attack*: Initiated by an entity inside the security perimeter (an “insider”).
 	- The insider is authorized to access system resources but uses them in a way not approved by those who granted the authorization.
 2. *Outside attack*: Initiated from outside the perimeter, by an unauthorized or illegitimate user of the system (an “outsider”).
+
+
+
+
+
+
 
 RFC 4949, describes four diﬀerent type of threats
 1. ***Unauthorized disclosure*** - an intruder gains access to data for which they are not authorized.
@@ -132,7 +279,7 @@ RFC 4949, describes four diﬀerent type of threats
 		- *Misuse*: occur by means of either malicious logic or a hacker that has gained unauthorized access to a system. (use of resource)
 
 
-**TOP CYBER THREATS** 
+#### TOP CYBER THREATS
 1. **Malware**
 	1. *Ransomware*: is malware designed to use encryption to force the target of the attack to pay a ransom demand.
 		- it encrypts the User’s ﬁles and demands payment in exchange for the decryption key.
