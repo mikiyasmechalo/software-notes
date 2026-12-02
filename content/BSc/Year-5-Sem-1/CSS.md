@@ -14,18 +14,16 @@ e-mail: muleta.taye@aastu.edu.et
 - ”is the protection as well as maintenance of the level of acceptable risk”
 
 **Terminologies** 
-*Computer Security*: can focus on ensuring the availability and correct operation of a computer
-system without concern for the information stored or processed by the computer.
-*Information Security*: is concerned with the *confidentiality*, *integrity* and *availability* of data regardless of the form the data may take: electronic, print, or other forms.
-- about protecting data attributes., Preventing unauthorized access or modification.
-*Information assurance*: assuring information and managing risks related to its use, processing,
-storage, and transmission of information or data and the systems and processes used for those purposes. - building trust and managing risk. (Managing the lifecycle of information)
-*Network Security*: protecting the Communication Infrastructure.
-*Data Security*: 1. Where is it stored? 2. Who uses it? 2. How is it protected?
-*Application Security*:  protecting software applications and systems against vulnerabilities and malicious attacks.
-*Endpoint Security*: protect individual devices
-*Security Incident Response*: developing and implementing procedures to handle security incidents.
-*Security Awareness and Training* 
+- *Computer Security*: can focus on ensuring the availability and correct operation of a computer system without concern for the information stored or processed by the computer.
+- *Information Security*: is concerned with the *confidentiality*, *integrity* and *availability* of data regardless of the form the data may take: electronic, print, or other forms.
+	- about protecting data attributes., Preventing unauthorized access or modification.
+- *Information assurance*: assuring information and managing risks related to its use, processing, storage, and transmission of information or data and the systems and processes used for those purposes. - building trust and managing risk. (Managing the lifecycle of information)
+- *Network Security*: protecting the Communication Infrastructure.
+- *Data Security*: 1. Where is it stored? 2. Who uses it? 2. How is it protected?
+- *Application Security*:  protecting software applications and systems against vulnerabilities and malicious attacks.
+- *Endpoint Security*: protect individual devices
+- *Security Incident Response*: developing and implementing procedures to handle security incidents.
+- *Security Awareness and Training* 
 
 **Risk** is anything that may *damage* your computing *assets* without your knowledge or consent.
 - Or potential security threat to exploit a vulnerability - MAY CAUSE A SERIOUS PROBLEM -Expectation of loss.

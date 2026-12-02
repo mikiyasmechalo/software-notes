@@ -284,4 +284,287 @@ Modifying components to ensure their effectiveness, compatibility and performanc
 
 
 
-# CH 4: 
+# CH 4: Component Model, Composition and Integration
+
+### Component Model
+It is a standard that defines how components are built, described and deployed/integrated.
+- How interfaces must be defined and which elements - operations names, parameters, exceptions - must appear in the interface definition.
+- Components that use the same model can work together easily because they 'speak the same language.
+
+**Example component models** 
+- *Enterprise JavaBeans (EJB)* - java enterprise components
+- *COM+ / .NET model* - Microsoft platform components
+- *COBRA Component model (CCM)* - language independent distributed components
+
+| Model | Platform / vendor | Interface definition | Deployment unit | Typical use |
+|---|---|---|---|---|
+| Enterprise JavaBeans (EJB) | Jakarta EE servers (WildFly, Payara, WebLogic) | Java interfaces and annotations | JAR / EAR file | Enterprise business systems |
+| COM+ / .NET | Microsoft Windows, .NET runtime | COM IDL; .NET assemblies and metadata | DLL / assembly | Windows and enterprise applications |
+| CORBA Component Model (CCM) | OMG standard; ORB products | CORBA IDL (language-independent) | Component package | Distributed, multi-language systems |
+| Modern equivalents | Spring, OSGi, Web Components, containers | Java/TypeScript interfaces, OpenAPI | Bundle, image | Modular apps and microservices |
+#### Elements of a component model
+Every component model defines 3 groups of elements.
+1. Interfaces - how a component is described (e.g. An interface definition language) and what it must include.
+	- Interface definitions, specific interfaces, composition rules
+
+2. Usage information - how a component is found and used. (Unique global name/handle)
+	- Naming conventions, metadata access(lets other components discover its interface and attributes at runtime), customization
+
+3. Deployment and use - how a component is packaged (as independent, executable entries with their configurations and documentation) and run
+	- Packaging, documentation, evolution support
+
+e.g. An EJB is described by a java interface, found through a JNDI name, and deployed as a JAR file into an application server.
+e.g. A payment component exposes authorize() and refund(), is registered as ‘`payments/v2`’, and is shipped as a container image with its configuration file.
+
+**EXAMPLE: Defining a component interface** 
+The same component interface written for two component models
+```java title:'COBRA IDL'
+module Banking {
+  exception InsufficientFunds { double balance; };
+  interface Account {
+    double getBalance();
+    void deposit(in double amount);
+    void withdraw(in double amount)
+         raises (InsufficientFunds);
+  };
+};
+```
+
+```JAVA title:'Java interface (EJB style)'
+@Remote
+public interface Account {
+  double getBalance();
+  void deposit(double amount);
+  void withdraw(double amount)
+       throws InsufficientFundsException;
+}
+```
+
+#### Middleware support: component model services
+A model is implemented by a platform (middleware) that runs the components.
+It provides common services, so developers do not rebuild them.
+
+**Platform services** 
+- Addressing
+- Interface definition
+- Exception management
+- Component communications
+
+**Support services** 
+- Component management
+- Transaction management
+- Resource management
+- Concurrency
+- Persistence
+- Security
+
+e.g. In EJB, the application server (container) handles transactions and security for a bean, so the developer writes only the business method.
+
+### Latest Component Models
+The classic models (COM, CORBA, EJB) introduced the core ideas. Today the same ideas – published interfaces, independent deployment and composition – appear in frameworks, browsers, containers, cloud services and `WebAssembly`.
+
+**The Evolution of Component Models** 
+
+| Period      | Models                                                   | Description                                                            |
+| ----------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1990s       | COM, CORBA                                               | Binary and distributed objects with IDL interfaces                     |
+| Early 2000s | EJB, .NET, OSGi                                          | Server containers and modular Java bundles                             |
+| 2000s       | Spring, Web services (SOA)                               | Dependency injection; SOAP/WSDL services                               |
+| 2010s       | Microservices, Docker, Kubernetes, React                 | Independently deployable services; UI components                       |
+| 2020s       | Serverless, micro-frontends, WebAssembly Component Model | Functions, composable front-ends, portable language-neutral components |
+
+#### Front-end component models
+**Web Components (browser standard)** 
+- Custom elements, Shadow DOM and HTML templates let you create your own HTML tags that work in any framework.
+
+**React, Vue, Angular, Svelte** 
+- Each UI component receives data through props (provided interface, (parent's perspective)) and reports user actions through events or callbacks (required interface).
+
+**Design systems** 
+- Libraries of shared components (buttons, tables, forms) used across many applications - e.g. Material UI, `shadcn/ui`.
+
+Example: a React component
+```js
+// Props in, events out
+function InvoiceRow({ invoice, onCancel }) {
+  return (
+    <tr>
+      <td>{invoice.number}</td>
+      <td>{invoice.total} ETB</td>
+      <td>
+        <button onClick={() => onCancel(invoice.id)}>
+          Cancel
+        </button>
+      </td>
+    </tr>
+  );
+}
+```
+
+#### Microservices and containers as components
+Each service is an independently deployable component with its own data and API.
+
+**Microservice = component** 
+- *Interface*: a REST, `gRPC` or event API, documented with `OpenAPI` or `AsyncAPI`
+- *Usage*: found by a unique service name through service discovery (DNS in Kubernetes)
+- *Deployment*: packaged as a container image and deployed independently
+- *Own data*: each service owns its database - no shared tables
+- *Composition*: through API calls, API gateways and events
+
+#### Component Composition
+Composition is the process of putting components together so that they work as one system. Done with a 'glue coded that connects the 'provided' interface of one component with the 'required' interface of another.
+It integrates components in a way that preserves their modularity, so each component keeps its own responsibility and can still be replaced.
+
+**Key Ideas** 
+- 'Provided Interface' - services a component offers.
+- 'Required Interface' - services a component needs from others.
+- 'Glue Code' - the code that links components together.
+- 'Composite component' - the result of combinations can itself be a component
+- 'Goal' - a working system with minimal changes to the parts.
+
+#### Ways to compose components
+3 ways:
+1. **Sequential** - components run one after another. The "glue code" acts as a pipe passing one's output to another's input. e.g. tax calculation in a valid order
+2. **Hierarchical** - one component calls the services of another; the "provided" interface of B matches the "required" interface of A. e.g. "Order" calls "Payment"
+3. **Additive** - two or more components are put together to create a new component whose interface combines theirs. e.g. Customer + Address components form a ‘Customer Profile’ component.
+
+##### Composition By Purpose
+**Structural composition** - Combining components to form a larger structure - it answers ‘what is the system made of?’.
+- Example: a web application combines authentication, user management and data-processing modules to create the overall website structure.
+
+**Behavioral composition** - Defining how components interact at run time to achieve a function - ‘how do they work together?’.
+- Example: a video game composes characters, AI systems and user-input handlers to create interactive gameplay.
+
+**Combinatorial composition** - Creating a new, reusable component by combining existing ones.
+- Example: combining a map component and a GPS component into a ‘delivery tracker’ component used by several apps.
+
+##### Event-driven and data-driven composition
+Two common ways components communicate after they are composed:
+1. **Event-driven** composition
+	- Components publish and react to events, without calling each other directly. The sender does not know who receives the event, lets components stay loosely coupled.
+	- e.g. in a GUI app, components re at to a button click or mouse events to update the UI.
+
+2. **Data-driven** composition
+	- Components interact through shared data or a central data source. Each component reads and updates the shared data. This keeps the information consistent across the application.
+	- e.g. in an e-commerce app, catalogue, cart and order components read and update product information in one central database.
+
+##### Interface Incompatibility and Adaptors
+Components written independently often do not fit together exactly.
+
+- **Parameter incompatibility** - Operations have the same name but different parameter types or numbers.
+- **Operation incompatibility** - The names of operations in the provided and required interfaces are different.
+- **Operation incompleteness** - The provided interface of one component offers only part of what the other requires.
+
+**Solution**: an adaptor component.
+- It sits between two components and converts calls and data from one interface to another, so neither component has to be changed.
+
+##### Challenges of component composition
+- **Interoperability** - ensuring different components from different sources, languages, platforms can work together. They may use different data formats, protocols or assumptions.
+- **Consistency** - of the composed system. Same data and rules everywhere with no conflicting behavior between components.
+- **Configuration** - managing settings, versions, and dependencies of every component in the composed system. Includes managing compatibility of the newer versions.
+- **Emergent properties** - performance, security and reliability depend on the whole system not on each part. 
+- **Requirement trade-offs** - we may trade some functionality for low costs or faster delivery.
+- **Hidden dependencies** - a component may rely on libraries or services that conflict with those of another component, without this being visible in its published interface. e.g. two components relying on different versions of the same library.
+
+### Component Integration
+It is the process of combining components into a cohesive and functional system.
+It is broader than composition. 
+It covers the logical side (interfaces, data formats, protocols) and the physical side (installing components on servers, networks and configuration).
+- Integration is complete only when the integrated system has been configured, tested and works as specified.
+
+**Key Ideas** 
+- *Logical integration* - matching interfaces, data and protocols
+- *Physical integration* - deployment on servers, networks and devices.
+- *Configuration* - connection settings, credentials, version
+- *Integration testing* - the connected parts work together as a whole?
+- *Monitoring* - detecting failures between components in production.
+
+#### Integration Patterns
+1. **Direct Integration** - components call each other directly and know each other's details. - Tightly coupled
+	- Simple and fast but a change in one component can break another.
+
+2. **Mediated Integration** - an intermediary (broker, bus, API) manages communication between components. 
+	- Central control, routing and translations
+
+3. **Loose coupling** - components are independent and communicate only through well defined interfaces, often with messages or events.
+	- Easy to change and scale, needs good interface design
+
+| Criterion | Direct integration | Mediated integration | Loose coupling |
+|---|---|---|---|
+| Coupling | Tight | Medium (through the mediator) | Low |
+| Ease of change | Hard - changes ripple to others | Moderate - change the mediator rules | Easy - change behind the interface |
+| Performance | Fastest (no intermediary) | Extra hop through the mediator | Depends on network and messaging |
+| Failure impact | One failure can stop the chain | Mediator is a single point of failure | Failures are isolated; queues buffer work |
+| Typical technology | Method calls, shared libraries | ESB, message broker, API gateway | REST/GraphQL APIs, events, message queues |
+| Best for | Small, stable systems | Many legacy systems to connect | Large, evolving, distributed systems |
+
+#### Integration Strategies and Integration Testing
+In what order are components integrated and tested?
+
+1. **Big-bang Integration** - all components combined once and tested together. 
+	- Quick to start but in case of failure, hard to find the source.
+2. **Top-down integration** - starts with top-level components (UI, main control) and add lower components one by one, using stubs for parts not yet ready.
+3. **Bottom-up Integration** - start with low-level components (DB access, utilities) and build upwards, using drivers(test harnesses) to call them until higher layers exist.
+
+**Integration Technologies** 
+Middleware is a software that sits between components and handles communication, so components do not need to know each other's location or platform.
+Asynchronous integration makes systems more resilient to slow or failed components.
+
+*Technologies* 
+- REST / `GraphQL` APIs: request–response over HTTP
+- `gRPC`: fast service-to-service calls
+- Message queues: RabbitMQ, Kafka – asynchronous events
+- API gateway: single entry point, security and routing
+- Enterprise service bus (ESB): mediated integration of many systems
+- Data formats: JSON, XML; contracts with `OpenAPI`
+
+### Modelling Component-Based Systems
+Describing the system from different viewpoints with UML.
+
+#### Structural models
+What are the parts and how are they related? 
+**Class diagrams** 
+- Represents the static structure of classes, their attributes, operations and relationships (association, inheritance and composition)
+![[Pasted image 20261130122149.png|342]]
+
+**Component diagram** 
+High-level components, their provided and required interfaces and their connections.
+![[Pasted image 20261130122305.png|359]]
+
+#### Behavioral model
+How do the parts behave and interact over time?
+**Sequence diagram** 
+![[Pasted image 20261130122448.png|276]]
+
+**State diagram** (for Order component)
+![[Pasted image 20261130122516.png|339]]
+
+Sequence diagrams show the order of messages between components; state diagrams show the states a component can be in and the events that change them.
+- Sequence diagram reveals that Order waits for Payment; the state diagram shows an order cannot be shipped before it is paid.
+
+#### Deployment diagram and data models
+Where components run, and what data they store and move.
+
+**Deployment diagram** 
+![[Pasted image 20261130122928.png|346]]
+Shows the physical nodes (devices, servers) and which components are deployed on each - important for distribution and scalability.
+- The deployment diagram shows the order component can be scaled by adding more application servers without moving the database.
+
+**Data models** 
+- Entity–Relationship Diagram (ERD): shows data entities (Customer, Order, Product), their attributes and relationships, and how they are stored in a database.
+- Data Flow Diagram (DFD): shows how data flows through the system - inputs, processes, data stores and outputs - and which component processes it.
+
+#### Interaction model
+How users and components interact to achieve goals?
+
+**Use case diagram** 
+Identifies the ways users (actors) interact with the system and the functions it provides.
+![[Pasted image 20261130123245.png|276]]
+
+**Communication diagram** 
+Shows how components collaborate and the numbered messages they exchange to complete a task.
+![[Pasted image 20261130123317.png|282]]
+The use case shows what the customer wants to do; the communication diagram shows which components cooperate to make it happen.
+
+
+ 
