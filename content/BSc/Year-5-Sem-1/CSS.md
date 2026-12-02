@@ -233,24 +233,6 @@ There are three major types of threats: (`Getnet's` but also includes the above)
 	- Cybercriminals: medium to high capability and high intent, financially motivated.
 	- Hacktivists: variable capability but high intent, political or ideological motivation (e.g. DDoS attacks to protest company policies.)
 
-### Attacks
-**Attack** is a threat that is being carried out.
-- if successful it leads to an undesirable violation of security.
-
-2 Flavors:
-1. *Active attack*: attempt to alter system resource or affect their operations
-2. *Passive attack*: attempt to learn or make use of information from the system.
-
-2 types based on the origin of the attack
-1. *Inside attack*: Initiated by an entity inside the security perimeter (an “insider”).
-	- The insider is authorized to access system resources but uses them in a way not approved by those who granted the authorization.
-2. *Outside attack*: Initiated from outside the perimeter, by an unauthorized or illegitimate user of the system (an “outsider”).
-
-
-
-
-
-
 
 RFC 4949, describes four diﬀerent type of threats
 1. ***Unauthorized disclosure*** - an intruder gains access to data for which they are not authorized.
@@ -318,6 +300,97 @@ RFC 4949, describes four diﬀerent type of threats
 - Cyber Contraband
 - Cyber Trespass
 
+### Attacks
+**Attack** is a threat that is being carried out.
+- if successful it leads to an undesirable violation of security.
+
+2 Flavors:
+1. *Active attack*: attempt to alter system resource or affect their operations
+2. *Passive attack*: attempt to learn or make use of information from the system.
+
+2 types based on the origin of the attack
+1. *Inside attack*: Initiated by an entity inside the security perimeter (an “insider”).
+	- The insider is authorized to access system resources but uses them in a way not approved by those who granted the authorization.
+2. *Outside attack*: Initiated from outside the perimeter, by an unauthorized or illegitimate user of the system (an “outsider”).
+
+#### Attack Vectors
+An attack vector is the path or method a threat actor uses to breach a system.
+Three Primary Categories: with their common examples:
+- **Network-Based** - target network protocols, services and infrastructure.
+	- Eavesdropping(passive listening), 
+	- DNS Spoofing/ poisoning(redirecting traffic to malicious sites), 
+	- DDoS attack - overwhelming a service with traffic to take it down
+	- Man-in-the-middle attack(relaying and altering communication).
+
+- **Software-Based** - targets vulnerabilities in applications, OS or firmware.
+	- SQL Injection, 
+	- XSS - injecting malicious script into pages viewed by others.
+	- Buffer Overflow - overwriting memory to execute arbitrary code.
+	- Zero-Day Exploits - vulnerabilities unknown to the vendor.
+
+- **Human-Based** (Social engineering) - manipulate people into breaking security procedures
+	- Phishing: deceptive emails/ messages tricking users into revealing credentials.
+	- Pretexting: creating a fabricated scenario to obtain information.
+	- Baiting: Offering something enticing (e.g. A free USB drive) that contains malware.
+	- Tailgating: unauthorized physical entry by following an employee.
+
+#### Attack Examples
+- **DoS and Distributed Denial of Service (DDoS) attacks** - impact availability by flooding the target system with traffic or requests by exploiting a system or software flaw.
+	- Can choose to overload CPU, disk, subsystem, memory or network(most common)
+- **Ping Flood** - attacker sends ICMP packets at an overwhelming rate, consuming targets incoming network bandwidth.
+	- *Bandwidth asymmetry*: the attacker must be able to generate more traffic than the target can handle.
+	- Leverages ICMP (Internet Control Message Protocol) Type 8 - Echo Request.
+		- No session required (stateless)
+		- Typically uses large packet sizes (up to 65,535 bytes) to maximize bandwidth usage
+- Modern variations of Ping Flood:
+	- ICMP Flood with IP spoofing - mask IP to complicate mitigation.
+	- Fragmented Ping Flood: uses packet fragmentation to evade detection.
+	- Distributed Ping Flood - like DDoS
+- Vulnerable elements of Ping Flood: NICs, router and firewall capacity, OS's network stack implementation, Internet uplink bandwidth capacity.
+- **Smurf** - is a form of `DRDoS` that spoofs address in ICMP packets.
+	- Requires an attacker system an amplification network and a victim system/network.
+	- ICMP packet is sent to the amp/broadcast network, -> the packets spoof the source address to be the targets. -> The amp network sends the packets to the target.
+	- Single ICMP request -> N Host responses, `1:N` 
+- **SYN Flood** - exploits the TCP three-way handshake:
+	- Normal TCP three-way handshake steps:
+		- SYN -> Client initiates the connection
+		- SYN-ACK <- server acknowledges and reserves resources(namely a TCP Control Block (TCB, ~1KB) and an entry in the SYN queue)
+		- ACK -> client confirms, establishes connection
+	- Critical system resources targeted:
+		- TCP control blocks(TCB) - kernel memory structures tracking connection state
+		- SYN Queue (or SYN_RECV queue) - limited buffer for half-open connections.
+		- Network stack resources - socket buffers and protocol blocks.
+	- Typical server limits:
+		- SYN queue size: 128-1024 connections
+		- TCB Memory: ~1KB per half-open connection
+		- Timeout period: 30-120 seconds per pending connections
+- **LAND** - is a type of attack where the attacker floods the victims system with packets that have forged headers.
+	- Packets have the same source and destination address(the victim's)
+	- The victim system has no procedure to deal with these packets
+	- The victim system holds the more and more packets in ram until it is unable to process legitimate requests.
+- **Man-in-the-middle** - intercept information passing between two communication partners.
+	- Attacker inserts himself into the communication flow between the client and server. 
+	- The client is fooled into authenticating to the attacker.
+	- Technical attack phases:
+		1. Interception phase
+			- APR spoofing: poison APR table to redirect traffic
+			- DNS spoofing: poison DNS resolution to redirect to malicious servers
+			- IP spoofing: manipulating routing tables to redirect traffic flows
+		2. Decryption Phase (If communication is encrypted)
+			- SSL Stripping: downgrading HTTPS to HTTP
+			- Certificate spoofing: creating fake SSL certificates
+			- Session hijacking: stealing active session cookies/tokens
+		3. Manipulation Phase
+			- Packet injection: inserting malicious data into steam
+			- Data modification: altering content in real time
+			- Replay attacks: capturing and retransmitting valid data (passive listening)
+- TCP/IP (session) hijacking - an extension of man-in-the-middle attacks where the attacker steals an open and active communication session from a legitimate user.
+	- Attacker takes over the session and cuts off the original source.
+	- The TCP/IP session is maintained so that the attacker is able to insert alternate packets into the communication system.
+	- Attack Methodology:
+	1. Blind session hijacking - attacker can not see server responses, - predicts sequence numbers and injects commands. TOOLS: Hunt, Juggernaut
+	2. Man-in-the-middle session Hijacking: - attacker positioned between server and client. Can observe both side of communication. Tools: Ettercap, Cain & Abel
+	3. RST Hijacking: sends forged RST(reset) packet to terminate legitimate s
 ### Responses
 **Countermeasure** - an action or method, applied to prevent or reduce potential threats to assets.
 - devised to prevent a particular type of attack from succeeding.
@@ -753,7 +826,7 @@ Two kind of Transposition cipher
 	- Referred as *Scytale* transposition
 
 **Columnar Transpositional Cipher** 
-First step is to take the letters of the keyword and number them in alphabetical order. 
+First step is to take the letters of the keyword and number them in alphabetical order.
 - The first appearance of the letter A receives the value 1; 
 - The second appearance is numbered 2. and so on. 
 Ex: P = ”Computer Security and Information System” with a key ”section
