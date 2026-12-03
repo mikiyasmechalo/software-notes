@@ -21,8 +21,8 @@ e-mail: muleta.taye@aastu.edu.et
 	- about protecting data attributes., Preventing unauthorized access or modification.
 - *Information assurance*: assuring information and managing risks related to its use, processing, storage, and transmission of information or data and the systems and processes used for those purposes. - building trust and managing risk. (Managing the lifecycle of information)
 - *Network Security*: protecting the Communication Infrastructure.
-- *Data Security*: 1. Where is it stored? 2. Who uses it? 2. How is it protected?
-- *Application Security*:  protecting software applications and systems against vulnerabilities and malicious attacks.
+- *Data Security*: protection of data as a stored asset, 1. Where is it stored? 2. Who uses it? 2. How is it protected?
+- *Application Security*: protecting software applications and systems against vulnerabilities and malicious attacks.
 - *Endpoint Security*: protect individual devices
 - *Security Incident Response*: developing and implementing procedures to handle security incidents.
 - *Security Awareness and Training* 
@@ -30,7 +30,7 @@ e-mail: muleta.taye@aastu.edu.et
 **Risk** is anything that may *damage* your computing *assets* without your knowledge or consent.
 - Or potential security threat to exploit a vulnerability - MAY CAUSE A SERIOUS PROBLEM -Expectation of loss.
 *Causes:* 
-1. *Trust* - It is the likelihood that people will act the way you expect them to act.
+1. *Trust* - It is the likelihood that people or systems will act the way you expect them to act.
 	- in computer sec. - ”the level of confidence that we have in a computer system or its components to behave as expected”
 	- Trust may be
 	1. Most Trusted: internal servers, domain controllers, and storage devices attached to the network.
@@ -40,7 +40,7 @@ e-mail: muleta.taye@aastu.edu.et
 	3. Least trusted (un-trusted):
 		- Internet servers and remote, unauthenticated users.
 
-2. *Weaknesses and Vulnerabilities*	- Any flaws or gaps in a system’s security that could be exploited by attackers.
+2. *Weaknesses and Vulnerabilities*	 - Any flaws or gaps in a system’s security that could be exploited by attackers.
 	- *External Weakness* → malware, spyware, hackers, crackers, and script kiddies.
 	- *Internal Weakness* → not all attacks come from outside. e.g. Authenticated Users, Unauthorized Programs, Un-patched Software
 	- *Vulnerabilities* 
@@ -110,7 +110,7 @@ A standalone, self -replicating malware that actively spreads across a network b
 A malicious software disguised as a legitimate software, tricking users into installing it.
 - *Social engineering* - relies on user deception and not technical exploit to gain access.
 - *No self-replication* 
-- *Privilege Exploitation* - exploits the user's previllage to perform malicious actions.
+- *Privilege Exploitation* - exploits the user's privilege to perform malicious actions.
 
 **Lifecycle of a Trojan Horse** 
 1. Delivery and Entry - Masquerades as a useful program, via email, download or USB.
@@ -563,7 +563,8 @@ Permissions are bound directly to job functions (roles), and users are assigned 
 ### Cryptography Vs Cryptanalysis
 **Cryptography** - The art and science of creating codes to secure private communication. 
 - It focuses on developing and using techniques to protect information from unauthorized access.
-**Cryptanalysis** is the flip side of cryptography. It is the science of cracking codes, decoding secrets, and in general, break Ing cryptographic protocols.
+
+**Cryptanalysis** is the flip side of cryptography. It is the science of cracking codes, decoding secrets, and in general, breaking cryptographic protocols.
 - We use cryptanalysis to find and correct any weaknesses.
 - The various techniques in cryptanalysis that attempt to compromise cryptosystems are called *attacks*.
 
@@ -629,9 +630,12 @@ In Cryptanalysis, several techniques can be used to deduce the algorithm:
 #### Cryptography Operations
 Cryptographic algorithms rely upon two basic operations to obscure plaintext messages.
 1. **Confusion** - devised to increase the vagueness of the cipher text.
-	- Keeping the relationship between the statistical of the cipher text and the value of the encryption key.
+	- Goal: make the relationship between the key and the ciphertext as tangled and complex as possible.
+	- Each ciphertext bit should depend on many key bits in a complicated, non-linear way.
+	- hides the relationship between ciphertext statistics and the key value.
 2. **Diffusion** - invented to increase the redundancy of the plain text to obscure the statistical structure of the plaintext to prevent attempts to deduce the key.
 	- achieved by spreading out the individual plaintext digit over many cipher text digits.
+	- In other words, one bit of plaintext should affect a large portion of the ciphertext.
 
 Why do we use these? 
 - For building secure cipher
@@ -922,13 +926,6 @@ $$
 -11 \equiv 15 \pmod{26}$$
 - Since $\gcd(15, 26) = 1$, the matrix is invertible.
 
-* **Multiplicative inverse** of $15 \pmod{26}$:
-We find an integer $d$ such that:
-$$15 \cdot d \equiv 1 \pmod{26}$$
-Testing multiples: 
-$$15 \times 7 = 105 = (4 \times 26) + 1 \equiv 1 \pmod{26}$$
-$$\det(K)^{-1} \equiv 7 \pmod{26}$$
-
 **Encryption** 
 * **Plaintext:** `"short example"`
 * **Formatted:** `SHORTEXAMPLE` (12 letters, exactly 6 pairs—no padding required)
@@ -945,20 +942,23 @@ $$\det(K)^{-1} \equiv 7 \pmod{26}$$
 **Ciphertext:** `APADJTFTWLFJ`
 
 
+
 **Decryption steps** 
-**Computing the Adjugate Matrix** 
+**1. Multiplicative inverse** of $15 \pmod{26}$: $\det(K)^{-1}$ 
+We find an integer $d$ such that:
+$$15 \cdot d \equiv 1 \pmod{26}$$
+Testing multiples: 
+$$15 \times 7 = 105 = (4 \times 26) + 1 \equiv 1 \pmod{26}$$
+$$\det(K)^{-1} \equiv 7 \pmod{26}$$
+**2. Computing the Adjugate Matrix**, $\operatorname{adj} (K)$ 
 For a $2 \times 2$ matrix $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the adjugate is $\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$:
 $$\operatorname{adj}(K) = \begin{pmatrix} 11 & -8 \\ -11 & 7 \end{pmatrix} \equiv \begin{pmatrix} 11 & 18 \\ 15 & 7 \end{pmatrix} \pmod{26}$$
 
-**Computing the Decryption Key $K^{-1}$** 
+**3. Computing the Decryption Key $K^{-1}$** 
 $$K^{-1} \equiv \det(K)^{-1} \cdot \operatorname{adj}(K) \pmod{26}$$
 $$K^{-1} \equiv 7 \begin{pmatrix} 11 & 18 \\ 15 & 7 \end{pmatrix} = \begin{pmatrix} 77 & 126 \\ 105 & 49 \end{pmatrix} \pmod{26}$$
 
 Reducing modulo 26:
-* $77 \pmod{26} = 25$ 
-* $126 \pmod{26} = 22$ 
-* $105 \pmod{26} = 1$ 
-* $49 \pmod{26} = 23$ 
 $$K^{-1} = \begin{pmatrix} 25 & 22 \\ 1 & 23 \end{pmatrix}$$
 
 *(Verification: $K \cdot K^{-1} = \begin{pmatrix} 7 & 8 \\ 11 & 11 \end{pmatrix} \begin{pmatrix} 25 & 22 \\ 1 & 23 \end{pmatrix} = \begin{pmatrix} 183 & 338 \\ 286 & 495 \end{pmatrix} \equiv \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \pmod{26}$)*
