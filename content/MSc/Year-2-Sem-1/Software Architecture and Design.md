@@ -609,10 +609,14 @@ A development model that abstracts server provisioning, maintenance, and capacit
 - limited execution time
 - vendor lock in
 
+MORE 
 #### 4. AI driven software Architecture 
-
 #### 5. Edge computing
 #### 6. Blockchain based Architecture
 #### 7. Quantum computing impact
 #### 8. Autonomous cloud infrastructure
 
+
+# CH 2: Software Development and Architecture Process
+### Requirement Gathering and Analysis
+Requirements - specifications outlining what a software system should achieve.
