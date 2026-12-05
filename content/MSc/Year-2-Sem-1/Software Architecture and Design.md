@@ -875,4 +875,285 @@ Structured around the interaction between two main components clients and server
 **Key characteristics** 
 - *Separation of concerns* - client focuses on presenting and interactions, server manages data processing and storage.
 - *Scalability* - inherently scalable since multiple clients can connect to a single or *cluster* of servers.
-- *Resource sharing* - servers can
+- *Resource sharing* - servers can provide access to shared resources (databases, files) for multiple clients. Promotes efficiency and reduces redundancy.
+- *Network communication* - allows apps to be distributed across different machines and locations.
+
+**Communication protocols** 
+- **HTTP/S** - primarily used for web apps.
+- **TCP/IP** - a foundational protocol suite for network communication, ensures reliable data flow.
+- **WebSocket** - real-time bidirectional communication, used in e.g. chat apps.
+
+##### Common use cases
+**Web apps** 
+Most prominent use case.
+- Clients - web browsers, send requests to web servers for resources.
+- Servers - process requests, retrieving resources from databases and send them to the client.
+
+**Database management systems** (DBMS)
+- Clients - apps/tools e.g. SQL clients, reporting tools. Send queries to the database server
+- Servers - the database server - processes queries, retrieves data and returns it to clients.
+
+**Remote access apps** - remote desktop apps or VPNs
+- Clients - user devices
+- Servers - remote servers providing access to apps or services.
+
+**Online gaming** 
+- Clients - players' devices with game clients
+- Server - manages game state, handles player interactions, & synchronizes data across clients.
+
+**Microservices** 
+- Clients - front end apps sending requests to various microservices
+- Servers - each microservice function handling functionalities and communicating with each other.
+
+### Peer-to-peer architecture
+A decentralized model where each peer can act as both a client and a server. Peers can share resources directly to one another without a central server.
+
+**Characteristics** 
+- *Decentralization* - each peer can initiate and respond to requests.
+- *Resource sharing* - peers can share files, processing power, network bandwidth etc...
+- *Scalability* - each peer contributes with additional resources and capabilities.
+- *Redundancy* - data can be distributed across peers reducing risk of single point of failure.
+
+**Advantage and disadvantages of both P2P and client-server** 
+
+| Aspect | Client-Server | Peer-to-Peer (P2P) |
+| :--- | :--- | :--- |
+| **Advantages** | - **Centralized Management:** Easier to manage data, services, and access control.<br>- **Enhanced Security:** Centralized authentication and data protection.<br>- **Performance Optimization:** Servers can be tuned for resource-intensive tasks.<br>- **Simplified Maintenance:** Server-side updates without client changes. | - **Decentralization:** No single server dependency, improving resilience and availability.<br>- **Resource Efficiency:** Shared peer bandwidth and processing power.<br>- **Scalability:** New peers automatically add capacity.<br>- **Cost-Effectiveness:** No expensive dedicated server infrastructure. |
+| **Disadvantages** | - **Single Point of Failure:** Server failure cuts off all clients.<br>- **Scalability Limitations:** Server bottlenecks require extra resources or load balancing.<br>- **Cost:** Dedicated servers are expensive at large scale. | - **Security Challenges:** Harder to protect data and manage access.<br>- **Complexity:** Needs complex discovery and communication protocols.<br>- **Inconsistent Performance:** Quality fluctuates as peers join and leave.<br>- **Data Integrity:** Hard to keep data consistent in dynamic networks. |
+##### Use case at scenarios to use client-server and P2P
+**When to use Client-server** - use it when
+- Apps require *centralized management* of resources
+- Apps require consistent/predictable performance, e.g. web apps or online services
+- Apps need strict data integrity and consistency e.g. banking 
+- There is sensitive info involved & robust security is required.
+
+**When to use P2P** - use it when
+- Decentralization is beneficial e.g. distributed computing or collaborative platforms
+- Efficient Resource sharing among users is required.
+- Systems expect rapid growth in number of users and require easy scalability.
+- We are budget limited or maintaining a dedicated server is impractical.
+
+Real Examples
+**File sharing** 
+- Client-server -> Dropbox, Drive use client-server, the central server manages storage, synchronization and access control.
+- Peer-to-peer -> in BitTorrent - users download files directly from each other.
+
+**Online gaming** 
+- Client-server -> most online games like WoW use CS, the game server handles game states, player interactions and ensures fairness. Provides consistent experiences for players.
+- P2P -> some old games like Call of Duty. It can lead to issues with latency, and performance inconsistencies as the quality of the connection depends on the peers.
+
+### Event-Driven and Publish-Subscribe Architectures
+##### Event-Driven
+An event is a significant change in state or an occurrence that is recognized by a system.
+- Events can represent user actions (clicks, form submissions), system changes (data updates, file uploads), or external signals (API calls, messages from other systems). 
+- Events are often encapsulated in a structured format that includes metadata, such as timestamps and identifiers.
+
+**Event producers** - generate and publish events. Can be apps, microservices or devices that monitor specific conditions or states. e.g. UI that emits events based on interactions.
+**Event consumers** - listen and react to events. They subscribe to the event stream and react appropriately for relevant events. They can process events synchronously or asynchronously.
+e.g. notification system that sends alerts based on specific events.
+
+**Benefits** 
+- Scalability - (horizontal scaling) - by adding more event consumers or producers.
+	- Since producers and consumers are fully decoupled, they can scale independently.
+
+- Responsiveness - *real-time processing* of events is possible w/c allows for timely feedback.
+	- *Async communication* - allows components to operate independently, improving overall responsiveness. Producers don't wait for consumers to continue working.
+
+- Flexibility - (dynamic system behavior) - new consumers can be added or existing modified without affecting the system.
+	- *Adaptability* - apps can adapt to changing requirements by introducing new events or modifying existing ones.
+
+- Improved Resource utilization - resources can be allocated only when necessary.
+	- *Load distribution* - events can be consumed by multiple consumers.
+
+- Enhanced observability - through *event logging* & real-time analytics.
+
+##### Publish-Subscribe
+Is a messaging paradigm used in event-driven architectures that decouples the production of information from its consumption.
+This approach allows multiple producers to send events  to multiple consumers without needing to know about each other.
+
+Producers produce messages/events and send them to a messaging system (often called a broker).
+Subscribers express interest in specific messages and receive them when they are published.
+The decoupling enables more flexible communication, promoting scalability and maintainability.
+
+**Mechanics** 
+1. *Publishers*
+2. *Subscribers* - register their interest in particular type of message by subscribing to topics or channels.
+3. *Broker*  - acts as a router, and can support various subscription models (all or filtered events)
+4. *Topics/channels* - message categories to filter based on interest.
+
+**Use cases in modern apps** 
+***IoT*** 
+- Device communication - status updates or alerts.
+- Event-driven automation - trigger actions based on events.
+- Data aggregation - data from multiple devices can be aggregated by using pub-sub model. Analytics services subscribe to topics and process information for insights.
+
+***Messaging Systems*** 
+- Real-time notification - delivered by chat apps or social media platforms using pub-sub.
+	- When a user receives a new message, the messaging service publishes a notification event, and the user's device subscribes to receive these alerts.
+- Event streaming - Kafka and RabbitMQ use pub-sub for event streaming. Producers publish events and various consumers can subscribe to topics to process events for analytics, monitoring or business logic.
+- Microservices communication - services communicate asynchronously using events.
+
+**Real world applications** 
+1. E-commerce platforms - events such as registration, order placement and inventory updates.
+	- Also uses pub-sub to implement services like email notifications and analytics.
+2. Social -media apps - posts(events) trigger notifications notifications for followers and feeds.
+	- Uses pub-sub to deliver real time notifications.
+3. Financial services - uses events to process transactions, market data in real time.
+	- Pub-sub used in market data feeds when stocks update.
+4. IoT systems - uses events to manage interactions between devices.
+	- Pub-sub used in monitoring applications.
+5. Cloud services - e.g. AWS, Azure. Allow us to build apps that responds to events like file uploads, w/c can automatically trigger workflows.
+	- Pub-sub used in cloud messaging services like AWS SNS, to deliver message to subscribers (like lambda function, email, SMS) to react to.
+
+### Microservices Architecture
+Microservices are small, autonomous services that work together to form a complete application.
+Each MS is responsible for a distinct feature or functionality and communication with other services happens through well-defined APIs.
+
+**Characteristics of Microservices** 
+- Independently deployable - each can be developed, tested and deployed independently, which allow for CI/CD.
+- Decentralized data management - each often manage their own data and state, allow better encapsulation and independence. Helps avoid tight coupling between services.
+- Resilience - MS are designed to handle failures gracefully, one fail doesn't crash everything.
+- Scalability - scaled independently on demand. Efficient resource allocation & optimization.
+- Technology agnostic - each can be built with separate languages and frameworks.
+- Business-Oriented - MS are often organized around business capabilities.
+- Inter-service communication - happens through lightweight protocols like HTTP/S REST, `gRPC` or message queues.
+- Continuous improvement and deployment - supports agile practices. Accelerates time-to-market.
+
+**Compared with Monolithic** 
+
+| Aspect                       | Monolithic Architecture                                                                                   | Microservices Architecture                                                                        |
+| :--------------------------- | :-------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| **Structure**                | Built as a *single unified unit*; UI, business logic, and data access are tightly coupled in one process. | Composed of independent, business-focused services communicating via APIs.                        |
+| **Development & Deployment** | Slower due to *interdependencies*; small changes require redeploying the whole app.                       | Faster, concurrent team development; services deploy independently (supports CI/CD).              |
+| **Scalability**              | Must duplicate the entire application, causing inefficient resource use and harder bottleneck detection.  | Each service scales independently based on demand for better resource efficiency.                 |
+| **Technology Stack**         | Single stack, which limits tool choices and slows adoption of new technologies.                           | Polyglot; each service can use different languages, frameworks, or databases.                     |
+| **Maintenance & Updates**    | Harder as the codebase grows; updates require testing the entire application.                             | Easier and lower-risk; individual services can be updated without affecting the rest.             |
+| **Fault Isolation**          | A failure in one module can bring down the entire application.                                            | Failures stay isolated to individual services, improving resilience (e.g., via circuit breakers). |
+
+##### Advantages and Challenges
+**Benefits** 
+- Scalability - independently, and efficient resource utilization.
+- Flexibility - technology diversity, easier experimentation.
+- Independence Deployment - faster release cycles and reduced risk of deployment issues.
+- Improved fault isolation - resilience and better monitoring and recovery.
+- Enhanced collaboration - autonomous teams, and streamlined development process.
+- Easier maintenance - small modular codebase and localized changes.
+
+**Challenges** 
+- Complexity - architectural complexity, inter-service communication, testing challenges.
+- Data management - decentralized data storage, data duplication, complexity of queries.
+- Deployment and monitoring - deployment overhead(managing multiple deployment pipelines), monitoring and logging. Monitoring and logging each can require more tools.
+- Network latency and reliability - over network communication latency, and reliability issues like network failures.
+- Organizational challenges - huge cultural shift over monolithic, and new skill requirements.
+
+### Analyzing Suitability of Architectural Styles
+##### Criteria for evaluation
+- **Performance** - response time, throughput, resource utilization.
+- **Scalability** - horizontal(more instances)(microservices better here) vs  vertical(more resources to existing instances), Independent scaling, Load balancing.
+- **Maintainability** - code modularity, dependency management(bad in microservices, point for monolithic), testing and deployment.
+- **Security** - data protection(MS may require additional measures), authentication and authorization(more complex in MS due to its distributed nature), Monitoring and auditing.
+
+##### Matching styles to Application requirements
+**Guidelines for Selecting Appropriate Architectural Styles** 
+1. **Assess Application Requirements** - Identify core features (UI, data processing, integrations) and user expectations for response time and peak load scalability.
+2. **Evaluate Performance Needs** - Favor monolithic architecture for low-latency, in-memory processing; favor microservices for high throughput and simultaneous requests via independent scaling.
+3. **Consider Scalability Needs** - Choose microservices for variable loads or rapid growth, and monolithic architecture for predictable loads with minimal scaling needs.
+4. **Analyze Maintainability Factors** - Use microservices for frequent updates and independent deployments, or a monolith to simplify maintenance and reduce overhead in smaller apps.
+5. **Assess Team Structure and Expertise** - Larger teams or those skilled in distributed systems benefit from microservices; smaller teams or those familiar with monolithic development can start with a monolith.
+6. **Consider Security and Compliance Needs** - Evaluate how each style handles sensitive data and compliance, noting that complex authentication and authorization can be harder to manage across microservices.
+7. **Plan for Future Growth** - Choose microservices if long-term feature expansion is expected, or start with a monolith when integrating with legacy systems before migrating later.
+
+**Examples of Applications and Suitable Architectures**
+
+| Application                                 | Key Requirements                                                                        | Suitable Architecture               | Rationale                                                                                                                               |
+| :------------------------------------------ | :-------------------------------------------------------------------------------------- | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| **E-commerce Platform**                     | High promotional traffic, frequent catalog/UI updates, payment & shipping integrations. | Microservices                       | Enables independent scaling and rapid deployment of catalog, user, payment, and order services under variable loads.                    |
+| **Content Management System (CMS)**         | Moderate predictable traffic, frequent content updates, user-friendly UI.               | Monolithic                          | Tight integration simplifies development, maintenance, and deployment for smaller teams with a stable feature set.                      |
+| **Social Media Application**                | High engagement, real-time interactions, multi-media support, massive scale.            | Microservices                       | Profiles, messaging, notifications, and feeds can be developed and scaled independently for responsiveness and reliability.             |
+| **Banking System**                          | Strict security/compliance, high availability, complex transactions.                    | Hybrid (Monolithic + Microservices) | Monolithic core preserves security and consistency, while microservices handle flexible features like mobile banking and notifications. |
+| **Data Analytics Platform**                 | Large multi-source data volumes, real-time analytics, ML model integration.             | Microservices                       | Separates ingestion, transformation, visualization, and ML tasks into scalable, modular services.                                       |
+| **Online Learning Management System (LMS)** | Multi-format content, student/instructor management, engagement analytics.              | Microservices                       | Supports independent evolution and scaling of course management, user profiles, and analytics.                                          |
+
+### Applying Architectural Styles in Software Design
+**Design Principles** 
+Certain key principles should guide the decision-making process to ensure effective and efficient implementations.
+1. Separation of Concerns - MS architecture allows separate services to handle distinct tasks, leading to cleaner and more maintainable code.
+2. Modularity - develop, test, and deploy components independently, for easier updates and maintenance.
+3. Loose Coupling -In MS, using APIs and message queues can help achieve loose coupling.
+4. High Cohesion - A service responsible for user authentication should include all related functionalities, such as login, registration, and password management, improving clarity and maintainability.
+5. Scalability - In a MS, individual services can be scaled independently based on traffic and workload, optimizing resource usage.
+6. Resilience and Fault Tolerance - patterns like circuit breakers, retries, and fallback mechanisms in microservices enhances resilience.
+7. Continuous Integration and Deployment (CI/CD) - particularly important for microservices, where independent services can be deployed continuously.
+8. Security by Design - Implement secure communication channels, authentication mechanisms, and data encryption.
+9. Observability - designed for monitoring and logging to provide insights. especially critical in a microservices environment to identify issues quickly.
+
+**Common design patterns associated with each style** 
+1. Monolithic Architecture
+    - Layered Pattern - Suitable for small to medium-sized applications where a clear separation of responsibilities is needed.
+    - MVC (Model-View-Controller) - Commonly used in web apps to streamline the development process and improve maintainability.
+
+2. Microservices Architecture
+    - *API Gateway Pattern*: a single entry point for client requests, routing them to the appropriate microservice. For managing and simplifying communication between services.
+	- *Service Discovery Pattern*: Enables services to find and communicate with each other dynamically, typically using a registry. Essential in microservices.
+	- *Circuit Breaker Pattern*: Prevents requests from being sent to a failing service, avoids  cascading failures in distributed systems.
+	- *Database per Service Pattern*: Supports independent development and scaling of services without affecting others.
+
+3. Serverless Architecture
+	- Function as a Service (`FaaS`): breaks down applications into individual functions that run in response to events. Ideal for event-driven applications, reducing operational overhead and allowing for automatic scaling.
+	- Event Sourcing Pattern: Stores the state of an application as a sequence of events, allowing for better audit trails and rebuilding application state.
+
+4. Event-Driven Architecture
+	- Publish-Subscribe Pattern: publishers send notifications and subscribers react to them. Supports asynchronous communication and decouples components, enhancing scalability.
+	- Saga Pattern: Manages distributed transactions by coordinating a series of local transactions across microservices. Useful for ensuring data consistency.
+
+5. Service-Oriented Architecture (SOA)
+	- Service Composition Pattern: Combines multiple services to create a new services.
+	- Data Access Layer Pattern: Abstracts data access logic, allowing services to interact with data sources without direct dependencies. Enhances maintainability and flexibility.
+
+### Evaluation and Documentation of Software Architectures
+**Key Benefits of Evaluation** 
+- *Quality Assurance*: Ensures that the architecture supports the desired quality attributes, such as performance, scalability, and maintainability.
+- *Risk Mitigation*: Identifies architectural risks and weaknesses.
+- *Cost Management*: Helps in estimating the long-term costs associated.
+- *Stakeholder Alignment*: Ensures that the architecture meets the needs and expectations.
+
+**Criteria for Evaluating Architectural Effectiveness** 
+1. Performance - Assess loading times, transaction speeds, and overall system responsiveness.
+2. Scalability - how the architecture supports horizontal and vertical scaling.
+
+3. Maintainability - code readability, documentation quality, and the complexity of changes required.
+4. Flexibility
+
+    Definition: The architecture's ability to accommodate future changes in requirements or technologies without significant rework.
+
+    Evaluation: Evaluate how easily new features can be added or existing ones modified.
+
+5. Security
+
+    Definition: The architecture's ability to protect against unauthorized access, data breaches, and other security threats.
+
+    Evaluation: Review security mechanisms, such as authentication, authorization, encryption, and data integrity measures.
+
+6. Reliability
+
+    Definition: The architecture's ability to operate correctly over time and recover from failures.
+
+    Evaluation: Assess fault tolerance, redundancy, and recovery mechanisms.
+
+7. Usability
+
+    Definition: The architecture's impact on user experience and the ease with which users can interact with the system.
+
+    Evaluation: Consider user feedback, interface design, and the overall user journey.
+
+8. Compliance
+
+    Definition: The architecture's adherence to regulatory requirements and industry standards.
+
+    Evaluation: Ensure that the architecture meets applicable legal and compliance standards, such as data protection regulations.
+
+9. Cost-Effectiveness
+
+    Definition: The balance between the architecture's performance and the costs associated with development, deployment, and maintenance.
+
+    Evaluation: Analyze total cost of ownership (TCO) and return on investment (ROI) over the system's lifecycle.
