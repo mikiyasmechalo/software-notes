@@ -1,5 +1,5 @@
 ---
-title: Miki's Course Notes
+title: SWE Notes
 ---
 
 Notes are published automatically to the web from Obsidian.

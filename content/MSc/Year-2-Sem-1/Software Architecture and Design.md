@@ -789,3 +789,90 @@ Strategies:
 - DevOps Practices - enable frequent and reliable releases.
 - Containerization - simplifies dev and scaling, allows rapid deploys while maintaining consistency across environments.
 - Agile modeling - using lightweight modeling techniques to capture essential design aspects. e.g. `Lucidechart`, `draw.Io`, facilitate quick and iterative modeling.
+
+# CH 3 - Architectural styles
+### Introduction
+Architectural styles are fundamental frameworks that dictate the structure and organization of software systems. 
+They provide guidelines and patterns that influence component interaction, data flows, building and maintenance.
+By following a specific architectural style, developers can create systems that are easier to understand, develop, and maintain.
+
+**Key Characteristics of Architectural Styles** 
+- Component Interaction - styles dictate how communication happens, through calls? Events?...
+- Data management - data organization, storage and access types.
+- Modularity - styles often promote modular designs.
+- Reusability - clear interfaces and interactions foster reuse.
+- Flexibility - some styles allow adaptability, easier to modify or extend the system.
+
+**Importance of Understanding architectural styles in Software design** 
+- Informed decision-making: chose a styles based on requirements and constraints of a project.
+- Improved communication: common understanding of styles facilitates better communication with team members, stakeholders and clients.
+- Enhanced quality: as we are leveraging proven design patterns and practices.
+- Future-proofing: by recognizing the implications of different styles, it helps us design systems that can evolve overtime with changing requirements.
+
+##### Importance of A. Styles in Software Design (The 5)
+- Facilitating **structured development** - styles guide developers in building software systems with consistent designs, w/c makes it easier to collaborate and integrate components.
+- Enhancing **maintainability** - systems with clear architectural principles are easier to modify and extend. 
+- Supporting **scalability** - different styles offer varying levels of scalability.
+- Promoting **Reusability** - styles often emphasize modular design and clear interfaces.
+- Enhancing **performance** - style choice has a significant impact on performance. e.g. latency & bottlenecks.
+- (Extra) Aligning with business goals - what does the company prioritize? (Fast deployment? Stability? Security?)
+
+### Layered Architecture
+Divides a system into horizontal layers, each serving a distinct role and interacting with layers directly adjacent to it. Typically, these layers include:
+1. **Presentation layer** - topmost layer, responsible for displaying info and handling user input.
+2. **Business logic layer** - below P, it contains core functionality of the app, business rules and logic. It processes data received from the above layer and communicates with layers below.
+3. **Data access layer** - responsible for managing data storage and retrieval. It interacts with the DB or other storage mechanisms.
+
+**Key Components** of layers
+- *Controllers* - in presentation later - it manages user interaction and coordinates data flow to and from the business logic layer.
+- *Services* - in business logic layer - they encapsulate business rules and operations with clean interfaces.
+- *Repositories* - in data access layer - they handle DB interactions, abstracting the underlying data storage mechanisms and provide a simple interface for the layer above.
+
+**Communication between layers** - typically follows a request-response pattern, along adjacent layer.
+
+##### Benefits and Drawbacks
+**Advantages** 
+- *Modularity* - separates concerns into layers. Let's us work on individual layers independently.
+- *Separation of concerns* - easier to understand and maintain.
+- *Reusability* - components within layers can often be reused across projects.
+- *Enhanced testing* - test layers individually and then integrate.
+- *Scalability* - improve individual layers if it becomes a bottleneck without affecting others.
+
+**Disadvantages** 
+- *Performance overhead* - due to the need for data to pass through various layers. w/c can affect responsiveness in performance-critical apps.
+- *Complexity* - while separation of concerns simplifies a layer, the overall system may end up complex. e.g. managing communication between layers
+- *Rigid structure* - the structure may not be suitable for all apps, and in some cases strict separation of layers can limit flexibility & adaptability.
+- *Potential for layer creep* - where new layers are added to handle additional functionality, w/c can lead to an overly complex architecture that is harder to manage.
+
+##### Real world applications
+**Web apps** 
+- *Presentation layer* - UI, built with React, Angular .., handles interaction and displaying data.
+- *Business logic layer* - processes requests, applying rules and logic, e.g. Spring, `Express.js`.
+- *Data access layer* - interacts with databases like SQL or NoSQL, managing data retrieval and storage. ORM tools like Hibernate or entity frameworks are often used to facilitate interaction.
+
+**Enterprise apps** 
+- **P** - mobile UI, using React native, flutter. Allows user interaction.
+- **B** - data processing, and applies business rules, often implemented with local databases or web services.
+- **D** - manages storage on device and sync with cloud services, ensuring data is accessible and up-to-date.
+
+**Microservices Architecture** 
+While layered Arch traditionally applies to monolithic apps, it can also be adapted within microservices, each service can be designed with its own layered arch.
+- **P** - exposed APIs, w/c allow front-end apps to interact with it.
+- **B** - business logic tailored to specific services e.g. user management, payment processing.
+- **D** - each microservice manages its own data store, w/c promotes encapsulation and independence.
+
+**Legacy systems** 
+Layered architecture is often used in the modernization of legacy systems, by restructuring them into layers and gradually refactoring and improving them.
+- **P** - updating the UI to modern standards while maintaining underlying logic
+- **B** - refactoring business rules for better maintainability and scalability.
+- **D** - new data access technologies to improve performance and security.
+
+### Client Server Architecture
+Structured around the interaction between two main components clients and servers.
+- **Clients** - typically user- facing interface that requests services or resources. They initiate communication with the server and present data.
+- **Server** - centralized system that provides resources, services or data to clients.
+
+**Key characteristics** 
+- *Separation of concerns* - client focuses on presenting and interactions, server manages data processing and storage.
+- *Scalability* - inherently scalable since multiple clients can connect to a single or *cluster* of servers.
+- *Resource sharing* - servers can
