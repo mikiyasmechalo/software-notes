@@ -620,3 +620,172 @@ MORE
 # CH 2: Software Development and Architecture Process
 ### Requirement Gathering and Analysis
 Requirements - specifications outlining what a software system should achieve.
+They guide decisions regarding design, implementation, and testing. 
+- Functional requirements: what the system should do, its behaviors and functions.
+- Non-functional requirements: how the system performs its functions, aspects like performance, security, usability and scalability.
+
+**Role of requirements in architectural decisions** 
+- *Guiding design choices*: Architectural styles & patterns. Ensure the design meets user needs and constraints.
+- *Defining Scope*: what is and isn't included in the project, allowing for effective planning and resource allocation.
+- *Establishing acceptance criteria*: basis for testing & validation, ensure final product aligns with expectations.
+
+**Consequences of poor requirements** 
+- Increased costs
+- Project delays
+- Dissatisfaction
+
+### Techniques for Effective Requirement Gathering 
+See [[SRE#Elicitation Techniques]]  for more details on req gathering techniques.
+**Interviews** 
+Types of interviews
+- Structured - predefined set of questions
+- Unstructured - more open-ended
+
+Best practices -> preparation, good environment, active listening, documentation
+
+**Surveys** 
+Best practices -> clear objectives, mix question types, pilot testing(to identify ambiguities)
+Analysis -> statistical and quantitative(for open-ended)
+Tools -> Online platforms(SurveyMonkey, google forms), analysis software(Excel, SPSS)
+
+**Workshops** 
+When Organizing -> Define objectives clearly, select participants, create a structured agenda.
+For engagement -> Icebreakers, Interactive techniques(brainstorming, group discussions)
+Techniques for capturing insights -> visual aids, facilitator notes, feedback loops.
+
+### Analyzing Stakeholder needs and concerns
+**Identifying stakeholders** 
+- Mapping stakeholders -> to visualize relationships and influence levels.
+- Categorize stakeholders -> based on roles like: 
+	- Primary - e.g. end users
+	- Secondary - indirectly affected - e.g. support staff, management
+	- Tertiary - interested parties - e.g. investors, regulators
+
+Techniques for stakeholder analysis - to understand needs and concerns of different groups. - Interviews, survey and questionnaires, workshops, maps
+
+**Balancing conflicting requirements** 
+- Open communication - encourage stakeholders to express concerns and preferences.
+- Negotiations - to find common ground/ compromises
+- Documentation - document requirements and concerns
+
+**Requirements prioritization techniques** 
+- `MoSCoW` Method - Must have, should have, could have, won't have
+- Kano model - categorizes requirements into 5:
+	- Basic Needs: Must be met to avoid dissatisfaction.
+	- Performance Needs: Directly related to customer satisfaction; the better these needs are met; the more satisfied users will be.
+	- Excitement Needs: Features that delight users but are not expected.
+	- Indifferent Needs: Features that do not significantly impact user satisfaction.
+	- Reverse Needs: Features that can cause dissatisfaction if implemented.
+- Weighted Scoring: assign weights to requirements based on their importance
+
+### Architectural Design and Decision-making process
+**Architectural Design** 
+Stages:
+1. Conceptual Design: high level decisions & understanding requirements.
+	- Activities: identify key components, modules and their interactions. With high level diagrams & models.
+	- Deliverables: conceptual architecture diagram, initial requirement specs.
+2. Logical design: detailing the architecture without getting into implementation specifics.
+	- Activities: define data structures, workflows, interactions among components. With more detailed models.
+	- Deliverables: logical architecture diagrams, DFDs, user stories, & design documents.
+3. Physical design: implementing the architecture, choosing technology & infrastructure.
+	- Activities: selecting programming languages, frameworks, Databases. Deployment architecture and hardware requirements.
+	- Deliverables: physical architecture diagrams, deployment plans, technical specs.
+
+##### Key factors Influencing Architectural Decisions
+**Cost** 
+- Initial budget - may limit choices of tech, tools, & resources.
+- Long-term cost - maintenance and scaling. (low initial cost may lead to high costs later)
+- Do cost- benefit analysis (ROI, Total Cost of Ownership(TCO), value engineering)
+
+**Time** 
+*Fast Time to market* in competitive environments.
+Agile methods - allow flexibility and adaptability, faster response to user feedback and changing requirements.
+
+**Quality** 
+Encompasses performance, reliability, satisfaction, Usability...
+*Impact of architecture on performance and reliability* - Architectural decisions affects scalability, maintainability and security.
+
+#### Tools and Techniques for Decision-Making
+##### Decision-Making Tools
+**Architectural tradeoff analysis method (ATAM)** 
+- A structured approach to evaluate architectural decisions based on its quality attribute tradeoffs. (Performance, security, maintainability ...)
+
+**Cost-benefit analysis(CBA)** 
+- Weighs the costs and benefits of different architectural options. (To help us find the one with the best value)
+
+**Decision Trees** 
+- Visually represent possible decisions and their potential outcomes. (With their associated risks and rewards)
+- helps in visualizing complex decision-making processes.
+
+##### Modeling Techniques
+**UML** - standardized modeling language. e.g. class, sequence, use-case diagrams.
+**Architecture Models** - e.g. Layered, Microservices, Event-driven models.
+
+##### Frameworks for Architectural decisions making
+[[SDA#Views]] 
+[[EA#Zachman Framework]] 
+[[EA#CH2 Introduction to TOGAF]] 
+**The 4+1 view model** - organizes architectural concerns into 4+1 views: logical, development, process, physical, + scenarios.
+**Zachman framework** - schema for organizing architectural artifacts and perspectives.
+- Categories architecture into Six perspectives (scope, planner, owner, designer, builder, detailed) and Six aspects (what, how, where, why, who, when)
+**TOGAF** - an enterprise architecture methodology used to improve organizational efficiency.
+- Provides guidelines for developing managing and implementing architectural designs.
+
+### Documenting architectural decisions
+**Its Importance** 
+- Knowledge preservation - for long term reference and new member onboarding.
+- Stakeholder communication - for alignment of all stakeholders and Transparency.
+- Change management - Impact analysis(to evaluate risks of decisions), Traceability
+- Quality Assurance - Consistent Standards, Review and feedback(for more robust architecture)
+
+**Best practices for Effective Documentation** 
+- Clear language and consistent language - avoid overly technical language. And maintain consistent terminology.
+- Structure the documentation - sections for decision context, considered alternatives, rationale and consequences ..., develop templates to ensure uniformity
+- Include context(background info like goals, req, constraints) and rationale(pros and cons of alternatives ...) 
+- Document alternatives and tradeoffs
+- Use visual aids - diagrams, flowcharts
+- Keep documentation up-to-date
+- Facilitate collaboration and feedback
+- Training and Awareness
+- Align Documentation with Agile Practices - "living documents", integrate with development process.
+
+##### Justifying Architectural Decisions
+**Techniques for documenting decisions** 
+- Architectural Decision records (ADRs) - lightweight documents that capture the context, decision, and rationale for architectural choices.
+	- Usually includes: Title, Context, Decision, and Consequences (implications & impacts)
+
+- Decision matrices - helps to evaluate and compare different options based on various criteria.
+	- Usage: List alternatives along with weighted criteria (e.g., cost, performance, scalability) to objectively assess and justify the chosen option.
+
+- Rationale documentation - detailed document explaining the reasoning behind a decision.
+	- Includes background, alternatives, tradeoffs, and expected benefits.
+
+**Aligning decisions with business goals** 
+- Understanding business objectives - by engaging with stakeholders and also verify decisions are contextualized within the broader business objectives.
+- Mapping architectural decisions to specific business goals or requirements
+- Value proposition - Clearly articulate the benefits of architectural decisions in terms of business value. e.g. improved performance, less cost, better UX etc.
+
+**Communicating Architectural decisions** 
+- Tailored communication - audience awareness: technical or not?, Effective channels
+- Visual aids - diagrams, models, presentations
+- Feedback Mechanism - encourage input from stakeholders and Iterative reviews(revisit as the project evolves).
+
+### Adapting architecture to Iterative development cycles
+**Techniques for Evolving architecture in Agile** 
+- Continuous refactoring - to enhance quality and responsiveness. (On each iteration)
+- Incremental architecture design - step by step, starting from a simple design that meets the current needs of users and evolve.
+- Feedback loops - act on feedback from users and stakeholders. From regular reviews.
+- Modular architecture - enhances flexibility & adaptability.
+
+**Managing Technical Debt** 
+Technical debt - implied cost of additional rework caused by choosing an easy solution now instead of a better approach that would take longer.
+Strategies:
+- Regular assessment
+- Clear documentation
+- Balancing act - between new features and addressing technical debt
+
+**Tools and frameworks that support Agile architecture** 
+- Microservices - for rapid dev and deployment, quick iterations for adaptation.
+- DevOps Practices - enable frequent and reliable releases.
+- Containerization - simplifies dev and scaling, allows rapid deploys while maintaining consistency across environments.
+- Agile modeling - using lightweight modeling techniques to capture essential design aspects. e.g. `Lucidechart`, `draw.Io`, facilitate quick and iterative modeling.
