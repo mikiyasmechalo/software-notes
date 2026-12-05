@@ -1122,38 +1122,36 @@ Certain key principles should guide the decision-making process to ensure effect
 2. Scalability - how the architecture supports horizontal and vertical scaling.
 
 3. Maintainability - code readability, documentation quality, and the complexity of changes required.
-4. Flexibility
+4. Flexibility - how easily new features can be added or existing ones modified.
+5. Security - security mechanisms, such as authentication, authorization, encryption, and data integrity measures.
+6. Reliability - fault tolerance, redundancy, and recovery mechanisms.
+7. Usability - Consider user feedback, interface design, and the overall user journey.
+8. Compliance - applicable legal and compliance standards, such as data protection regulations.
+9. Cost-Effectiveness - total cost of ownership (TCO) and return on investment (ROI) over the system's lifecycle.
 
-    Definition: The architecture's ability to accommodate future changes in requirements or technologies without significant rework.
+### Documentation practices
+**Best Practices** 
+- Use a consistent format
+- Capture the context - background information.
+- Document the decision-making process - alternatives and rationale.
+- Include Diagrams and Visuals
+- Specify Quality Attributes the system aims to achieve.
+- Maintain Version Control
+- Encourage Collaboration and Review
+- Update regularly
 
-    Evaluation: Evaluate how easily new features can be added or existing ones modified.
+**Tools and Methodologies for Effective Documentation** 
+**Tools** 
+- Confluence - centralized, collaborative documentation platform.
+- Markdown editors - e.g. `Typora` & Obsidian
+- `Draw.io` and `Lucidechart` 
+- GitHub/ GitLab
+- Notion
 
-5. Security
+**Methodologies** 
+- Agile documentation - creating just enough documentation, iterative updates.
+- C4 model - a visual framework for describing architecture using hierarchical diagrams.
+- Architectural Decision Records (ADRs) - method for capturing decisions in a consistent format.
+- Documentation- driven Development (DDD) - documentation created before implementation.
+- Continuous documentation - integrates documentation into the development workflow. Regular updates alongside code changes.
 
-    Definition: The architecture's ability to protect against unauthorized access, data breaches, and other security threats.
-
-    Evaluation: Review security mechanisms, such as authentication, authorization, encryption, and data integrity measures.
-
-6. Reliability
-
-    Definition: The architecture's ability to operate correctly over time and recover from failures.
-
-    Evaluation: Assess fault tolerance, redundancy, and recovery mechanisms.
-
-7. Usability
-
-    Definition: The architecture's impact on user experience and the ease with which users can interact with the system.
-
-    Evaluation: Consider user feedback, interface design, and the overall user journey.
-
-8. Compliance
-
-    Definition: The architecture's adherence to regulatory requirements and industry standards.
-
-    Evaluation: Ensure that the architecture meets applicable legal and compliance standards, such as data protection regulations.
-
-9. Cost-Effectiveness
-
-    Definition: The balance between the architecture's performance and the costs associated with development, deployment, and maintenance.
-
-    Evaluation: Analyze total cost of ownership (TCO) and return on investment (ROI) over the system's lifecycle.
