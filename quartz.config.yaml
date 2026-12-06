@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: "Miki's Course Notes"
+  pageTitle: "Miki's Notes"
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -173,6 +173,7 @@ plugins:
     layout:
       position: beforeBody
       priority: 10
+      condition: not-index
   - source: "@quartz-community/content-meta"
     enabled: true
     layout:
@@ -220,7 +221,7 @@ plugins:
       links:
         GitHub: https://github.com/mikiyasmechalo/software-notes
         Telegram: https://t.me/mikeme1
-      message: 'Found a mistake or want something added? Message me on <a href="https://t.me/mikeme1">Telegram</a>'
+      #message: 'Found a mistake or want something added? Message me on <a href="https://t.me/mikeme1">Telegram</a>'
     layout:
       position: footer
       priority: 50
