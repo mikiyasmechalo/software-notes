@@ -1,3 +1,6 @@
+---
+teacher: Dr. Hussien
+---
 # CH 1: Foundations of Software Architecture 
 Software architecture is a foundational aspect of software development that defines the structure and organization of a software system. 
 Architecture serves as a blueprint and a guide for the entire development process, influencing design decisions, technology choices, and the overall quality of the software product.
