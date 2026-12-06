@@ -2,6 +2,7 @@
 teacher: Dr. Melak
 Split: MSc
 ---
+
 # Chapter 1: Introduction to Algorithms & Problem Solving
 
 ### 1.1 Fundamentals of Problem Solving
@@ -156,8 +157,8 @@ An AVL tree is:
     T1  T2                              T2  T3
 ```
 Pointer adjustments:
-1. `x = y.lefty` 
-2. `left = x.right` ($T_2$ transfers to $y$)
+1. `x = y.left` (`temp` variable)
+2. `y.left = x.right` ($T_2$ transfers to $y$)
 3. `x.right = y` 
 4. Update heights of $y$, then $x$.
 
@@ -243,12 +244,12 @@ $$\text{Height}(N) = 1 + \max(\text{Height}(N.\text{left}), \text{Height}(N.\tex
 $$\text{BF}(N) = \text{Height}(N.\text{left}) - \text{Height}(N.\text{right})$$
 
 * If $\text{BF}(N) > 1$:
-* If $\text{BF}(N.\text{left}) \ge 0 \rightarrow$ **LL Case**: `RightRotate(N)` 
-* If $\text{BF}(N.\text{left}) < 0 \rightarrow$ **LR Case**: `N.left = LeftRotate(N.left)`, then `RightRotate(N)` 
+	* If $\text{BF}(N.\text{left}) \ge 0 \rightarrow$ **LL Case**: `RightRotate(N)` 
+	* If $\text{BF}(N.\text{left}) < 0 \rightarrow$ **LR Case**: `N.left = LeftRotate(N.left)`, then `RightRotate(N)` 
 
 * If $\text{BF}(N) < -1$:
-* If $\text{BF}(N.\text{right}) \le 0 \rightarrow$ **RR Case**: `LeftRotate(N)` 
-* If $\text{BF}(N.\text{right}) > 0 \rightarrow$ **RL Case**: `N.right = RightRotate(N.right)`, then `LeftRotate(N)` 
+	* If $\text{BF}(N.\text{right}) \le 0 \rightarrow$ **RR Case**: `LeftRotate(N)` 
+	* If $\text{BF}(N.\text{right}) > 0 \rightarrow$ **RL Case**: `N.right = RightRotate(N.right)`, then `LeftRotate(N)` 
 
 #### Insertion vs. Deletion Rebalancing
 * **Insertion:** 
