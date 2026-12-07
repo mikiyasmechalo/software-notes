@@ -244,7 +244,7 @@ In traditional microeconomics software is **non-rivalrous** (one person's use do
 
 Opensource deliberately removes excludability.
 - This appears to violate basic economic principles of investment and return.
-- But this paradox only if we assume the value of a software is solely and exclusively contained within the **bits** of the **executable** and its **direct license fee**($0).
+- But this paradox exists only if we assume the value of a software is solely and exclusively contained within the **bits** of the **executable** and its **direct license fee**($0).
 
 **The Resolution** - The value of a software isn't just about the code, it is in the **ecosystem**, **support**, **readability**, **brand** and **market position** it creates.
 - OSS business models are about creating value through the code and capturing value elsewhere.
