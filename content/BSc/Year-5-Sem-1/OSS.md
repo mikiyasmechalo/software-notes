@@ -322,26 +322,26 @@ Five common ways companies monetize open-source software:
 - **Proprietary Software** - owned by an individual/company; source code kept secret.
 	- e.g. Microsoft Windows, Adobe Photoshop
 
-  - **Freeware** - free to use, but source code not available.
-    - e.g. Adobe Acrobat Reader, Skype
+- **Freeware** - free to use, but source code not available.
+	- e.g. Adobe Acrobat Reader, Skype
 
 - **Shareware** - distributed for free on a trial basis, with limited features/time. 
 	- e.g. WinRAR, some video games
 
-  - **Trialware** - full version for a limited time, then reverts to limited/unusable.
-    - e.g. Microsoft Office, Norton Antivirus
+- **Trialware** - full version for a limited time, then reverts to limited/unusable.
+	- e.g. Microsoft Office, Norton Antivirus
 
 - **Open Source Software** - source code inspectable, modifiable, and enhancable; usually free.
 	- e.g. Linux, Apache HTTP Server
 
-  - **Public Domain Software** - explicitly released with no restrictions.
-    - e.g. SQLite, classic software **no longer under copyright** 
+- **Public Domain Software** - explicitly released with no restrictions.
+	- e.g. SQLite, classic software **no longer under copyright** 
 
 - **Commercial Software** - sold for profit; can include proprietary and some shareware.
 	- e.g. Microsoft Office, Salesforce
 
-  - **Freemium Software** - free base with paid premium features.
-    - e.g. Spotify, Dropbox
+- **Freemium Software** - free base with paid premium features.
+	- e.g. Spotify, Dropbox
 
 ## Comparison of Software Categories
 
