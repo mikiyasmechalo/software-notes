@@ -4,7 +4,7 @@ teacher: Felix Edisa
 ---
 # CH 01: Introduction
 
- The organization of a (a) centralized, (b) decentralized, and (c) distributed system, according to various popular sources.
+ The organization of a (a) centralized, (b) decentralized, and ( c) distributed system, according to various popular sources.
 ![[Pasted image 20261026175725.png]]
 
 > When does a decentralized system become distributed? how many new links?
@@ -13,7 +13,7 @@ If we think of a networked computer system as a collection of computers connecte
 There are roughly two views:-
 - **Integrative view**: connecting existing networked computer systems into a larger a system.
 	- when services running on a system need to be made available to users and applications that were not thought of before.
-	- e.g. integrating financial services with project management services in a single organization
+	- e.g. integrating financial services with project management services in a single organization.
 - **Expansive view**: an existing networked computer systems is extended with additional computers.
 	- most often related to the field of distributed systems.
 	-  It entails expanding a system with computers to hold resources close to where those resources are needed.
@@ -67,15 +67,15 @@ Notes:
 
 ## Design Goals
 Just because it is possible to build distributed systems does not necessarily mean that it is a good idea.
-Four important goals that should be met to make building a distributed system worth the effort:
-#### 1. Resource sharing
+Six(the last two added in later books) important goals that should be met to make building a distributed system worth the effort:
+### 1. Resource sharing
  - Efficient use of distributed hardware and software resources.
 - Resources can be virtually anything, but typical examples include peripherals, storage facilities, data, files, services, and networks.
 - Many reasons to want this: - Economics, easier to collaborate and exchange information.
 - Resource sharing in distributed systems is also illustrated by the success of file-sharing peer-to-peer networks like BitTorrent.
 - Seamless integration of resource-sharing facilities in a networked environment is also now commonplace. e.g. shared folders over LAN
 
-#### 2. Distribution transparency
+### 2. Distribution transparency
 - to hide the fact that its processes and resources are physically distributed across multiple computers, possibly separated by large distances. (Complex.)
 - achieving distribution transparency is realized through what is known as middleware.
 - what applications get to see is the same interface everywhere, whereas behind that interface, where and how processes and resources are and how they are accessed is kept transparent.
@@ -90,14 +90,14 @@ Four important goals that should be met to make building a distributed system wo
 - Although distribution transparency is generally considered preferable for any distributed system, there are situations in which blindly attempting to hide all distribution aspects from users is not a good idea. So, it should be considered together with other issues such as performance and comprehensibility.
 - Completely hiding failures of networks and nodes is (theoretically and practically) impossible, You cannot distinguish a slow computer from a failing one.
 
-#### 3. Openness
+### 3. Openness
 - offers components that can easily be used by, or integrated into other systems.
 - A general approach is to define services through interfaces using an Interface Definition Language (IDL).
 - *Interoperability* - how well components made by different manufacturers can co-exist by merely relying on each other's services as specified in the common standard.
 - *Portability* - the extent an application developed for a distributed system A can be executed without modification on another system B that implements the same interfaces.
 - an open distributed system should also be *extensible*. (easy to add/replace components.)
 
-#### 4. Dependability
+### 4. Dependability
 - degree to that a computer can be relied upon to operate as expected.
 - In DS this is more intricate due to partial failures. In fact, one should assume that at any time, there are always partial failures occurring.
 - An important goal of distributed systems is to mask those failures, as well as mask the recovery from those failures. AKA ***Fault Tolerance***.
@@ -142,25 +142,26 @@ Building dependable systems closely relates to controlling faults. Important for
 - e.g. applying error correcting codes for transmitting packets.
 
 **Faults Types** 
-*Transient Faults* - occur once then disappear. If the operation is repeated the fault goes away.
-*Intermittent Fault* - occurs then vanishes on its own accord, then re-appears and so on.
-- e.g. a loose connector. are difficult to diagnose.
-*Permanent Fault* - continues to exist until the faulty component is replaced. 
-- e.g. bugs, burnt-out chips, disk-head crashes.
+- *Transient Faults* - occur once then disappear. If the operation is repeated the fault goes away.
+	- e.g. A dropped network packet, a temporary deadlock conflict
+- *Intermittent Fault* - occurs then vanishes on its own accord, then re-appears and so on.
+	- e.g. a loose connector. are difficult to diagnose.
+- *Permanent Fault* - continues to exist until the faulty component is replaced. 
+	- e.g. bugs, burnt-out chips, disk-head crashes.
 
-#### 5. Security
+### 5. Security
 A distributed system that is not secure, is not dependable. 
 A special attention is needed to ensure *confidentiality* and *integrity*, both of which are directly coupled to authorized disclosure and access of information and resources.
 
 - **Authorization** is done by checking whether an identified entity has proper *access rights*.
-	- this means that the system should know it is indeed dealing with the proper entity. For this reason, authentication is essential.
+	- this means that the system should know it is indeed dealing with the proper entity. 
 - **Authentication**: verifying the *correctness* of a claimed identity. Equally important is the notion of *trust*. 
 	- since if a not trust worthy person is authenticated, proper authorization may limit any damage that person can cause.
 - **Trust**: one entity can be assured that another will perform particular actions according to a specific expectation
 
 **Key elements needed to understand security** 
 Security in distributed systems is all about encrypting and decrypting data using security keys. (Cryptography).
-The easiest way of considering a security key K is to see it as a function operating on some data data. `K(data)` -> K operates on data.
+The easiest way of considering a security key K is to see it as a function operating on some data. `K(data)` -> K operates on data.
 
 There are two ways of encrypting and decrypting data. 
 In a ***symmetric cryptosystem***, encryption and decryption takes place with a single key. $E_K (data)$ 
@@ -364,7 +365,7 @@ An OS has to ensure that independent processes cannot maliciously affect the cor
 Like a process, a thread executes its own piece of code, independently of other threads. However, threads don't attempt to achieve a high degree of concurrency transparency, w/c results in less performance overhead of context switching.
 - a *thread context* often contains only *processor context*(HW context) and some other info for thread management like, if it is blocked on a mutex so it won't be selected for execution.
 - Information that is not strictly necessary to manage multiple threads is generally ignored. For this reason, protecting data against inappropriate access by threads within a single process is left entirely to application developers. 
-- Processor context is contained in a thread context, and that, in turn, a thread context is contained in a process context.
+- *Processor* context is contained in a thread context, and that, in turn, a *thread* context is contained in a *Process* context. (nested)
 - Because threads are not automatically protected against each other the way processes are, development of multithreaded applications requires additional intellectual effort.
 
 **Thread usage in non-distributed systems** 
@@ -393,6 +394,7 @@ In a single-threaded process, a blocking call blocks the whole program.
 
 #### Thread Implementation
 - Threads are often provided in the form of a thread package, providing operations to create and destroy threads, as well as operations on synchronization variables like mutexes and condition variables.
+
 Two approaches to implement a thread package:
 1. a thread library that is executed entirely in user space.
 2. have the kernel be aware of threads and schedule them.
