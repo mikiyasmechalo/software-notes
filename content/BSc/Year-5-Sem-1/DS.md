@@ -434,11 +434,11 @@ A server can be: e.g.
 Threads make it possible to retain the idea of sequential processes that make blocking system calls and still achieve parallelism.
 - Blocking system calls make programming easier as they appear as just normal procedure call.
 
-| Model                   | Characteristics                       |
-| ----------------------- | ------------------------------------- |
-| Multithreading          | Parallelism, blocking system calls    |
-| Single-threaded process | No parallelism, blocking system calls |
-| Finite-state machine    | Parallelism, nonblocking system calls |
+| Model                   | Characteristics                        |
+| ----------------------- | -------------------------------------- |
+| Multithreading          | Parallelism, blocking system calls     |
+| Single-threaded process | No parallelism, blocking system calls  |
+| Finite-state machine    | Parallelism, non-blocking system calls |
 -  We can also use processes instead of threads to organize a server, which has the benefit of protection against accidental access to shared data by the OS. However, if there is a lot of IPC, we may see a performance degradation compared to threads.
 
 ## Virtualization
@@ -493,7 +493,7 @@ These are the **architectural approaches**, independent of the level above. They
 >**Why VMs matter** (Rosenblum & Garfinkel): They improve reliability/security by isolating entire applications/environments (a failure or attack no longer takes down the whole machine) and improve portability by decoupling software from hardware, making full environments movable between machines.
 
 ####  VMM (Virtual Machine Monitor)
-A Hardware-level virtualization adds a layer between real hardware and OS. (Native VMM )
+A Hardware-level virtualization adds a layer between real hardware and OS. (Native VMM)
 It manages hardware resources of the system and interprets program access to the hardware.
 - It enables multiple OS instances to run on the same hardware.
 

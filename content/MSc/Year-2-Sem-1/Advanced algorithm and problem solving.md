@@ -496,7 +496,7 @@ A complete binary tree stored implicitly in a contiguous array without explicit 
 	* Right child of $i$: `2i + 1` , `2i+2` if 0 based
 	* Parent of $i$: $\lfloor i / 2 \rfloor$ , `(i-1)/2` if 0 based
 * **Core Operations:** 
-	* `insert`: Place at index $n+1$ (end) and perform `sift-up` / `bubble-up` ($O(\log n)$ worst case, $O(1)$ average).
+	* `insert`: Place at index $n+1$ (end) and perform `sift-up` / `bubble-up` ($O(\log n)$ worst case, $O(1)$ average). [Visualizer for insert, extract and heapify](https://cswithnehal.xyz/simulations/heap-simulator) 
 	* `deleteMin/Max`: Move the last element (index $n$) to the root and perform `sift-down` / `percolate-down` with smaller child ($O(\log n)$).
 	* `buildHeap` (`Heapify`): Bottom-up sift-downs on non-leaf nodes ($\lfloor n/2 \rfloor \dots 1$) executes in linear $O(n)$ time.
 	* Why non leaf nodes only? Because leaf nodes by themselves are already heaps ($A[\lfloor n/2\rfloor +1 ... n]$)
@@ -509,7 +509,7 @@ Generalizes the binary heap so that every internal node has up to $d$ children (
 * Array Indexing (0-based):
 	- For a node at index $i$:
 		- Parent: $\lfloor \frac{i - 1}{d} \rfloor$
-		- $k$-th Child (for $k \in [1, d]$): $d \cdot i + k$ (d children of node i are stored in contingious memory)
+		- $k-th$ Child (for $k \in [1, d]$): $d \cdot i + k$ (d children of node i are stored in contentious memory)
 * **Operations:** 
 	* `insert` / `decreaseKey`: Sifts upward (compare to parent and swap) $\to O(\log_d n)$. (Faster than binary heap, by just being a shorter tree).
 	* `deleteMin`: Sifts downward, but must compare all $d$ children per level to find the smallest $\to O(d \log_d n)$. (Slower than binary heap).
@@ -519,6 +519,7 @@ Generalizes the binary heap so that every internal node has up to $d$ children (
 * **Algorithm Tuning:** In algorithms where insertions and `decreaseKey` operations heavily outnumber `deleteMin` calls (such as Dijkstra’s algorithm on dense graphs with $\vert{}E\vert{} \gg \vert{}V\vert{}$), choosing $d \approx \vert{}E\vert{} / \vert{}V\vert{}$ optimizes the total asymptotic running time.
 
 #### 3. Leftist Heap
+[Visualization for Leftist and Skew](https://giaicuuthegioi.com/visualization/SkewHeap.html) 
 A pointer-based binary tree explicitly designed for fast merges in $O(\log n)$ time by intentionally creating an unbalanced left-heavy shape.
 * **Null Path Length (NPL / $s(x)$) (Rank):** The length of the shortest path from node $x$ to an external empty node (null/leaf node). $$s(x) = 1 + \min(s(x.\text{left}), \, s(x.\text{right})), \quad s(\text{NULL}) = -1$$
 * **Leftist Invariant:** For every node $x$:  $$\text{NPL}(x.\text{left}) \ge \text{NPL}(x.\text{right})$$
@@ -596,7 +597,7 @@ INSERTION-SORT (A, n) ⊳ A[1 . . n]
 2. **Maintenance**: If it holds at the start of an iteration, it still holds at the end. Insertion sort takes `A[j]` and shifts elements in `A[1..j-1]` right until it finds the correct spot, then inserts, so `A[1..j]` ends sorted. Then `j` increments, restoring the invariant form `A[1..j-1]`.
 3. **Termination**: When the loop ends (j = n+1), the invariant says `A[1..n]` is sorted, which is exactly the desired result.
 
-**Key idea**: The invariant is chosen so that, at termination, it *implies* the interesting property (the whole array sorted). The three proof steps are just the standard way to establish that the invariant holds throughout.
+**Key idea**: The invariant is chosen so that, at termination, it *implies* the end goal property (the whole array sorted). The three proof steps are just the standard way to establish that the invariant holds throughout.
 
 #### RUNNING TIME
 The running time of insertion sort depends on the input.
@@ -646,36 +647,45 @@ The running time depends on the values of $t_j$ . This vary according to the inp
 Computing $a^n$ naively (multiply a, n−1 times) costs Θ(n). Divide and conquer: split the exponent.
 - $a^n = (a^{n/2})^2$ if n even
 - $a^n = a \cdot (a^{(n-1)/2})^2$ if n odd
+
 Recurse on half the exponent, square the result. Recurrence: $T(n) = T(n/2) + \Theta(1) \Rightarrow T(n) = \Theta(\log n)$. Huge speedup for large n.
 
-**Example: compute 2¹⁰ by squaring**
+**Example: compute $2^{10}$ by squaring** 
 Naive: 2×2×2×2×2×2×2×2×2×2 = 9 multiplications.
 By squaring (divide & conquer):
-- 2¹⁰ = (2⁵)²
-- 2⁵ = 2 × (2²)² = 2 × 4² = 2 × 16 = 32
-- 2¹⁰ = 32² = 1024
+- $2^{10} = (2^{5})^{2}$ 
+- $2^{5} = 2 × (2^{2})^{2} = 2 × 4^{2} = 2 × 16 = 32$ 
+- $2^{10} = 32^{2} = 1024$ 
 
 Only ~4 multiplications instead of 9. For $2^{1000}$, naive = 999 multiplications; squaring ≈ $10 (\log_2  1000)$.
 
 ### Multiplying Large Numbers
-Naive multiplication of two n-digit numbers: Θ(n²). Divide and conquer reduces this.
+Naive multiplication of two n-digit numbers: $Θ(n²)$. Divide and conquer reduces this.
 
-**Karatsuba Algorithm**
+#### Karatsuba Algorithm
 Split each number into high/low halves: $x = x_1 \cdot 10^{n/2} + x_0$, $y = y_1 \cdot 10^{n/2} + y_0$.
 
-Naive: 4 multiplications of half-size numbers → $T(n) = 4T(n/2) + \Theta(n) \Rightarrow \Theta(n^2)$ (no improvement).
+Continuing from the split $x = x_1 \cdot 10^{n/2} + x_0$ and $y = y_1 \cdot 10^{n/2} + y_0$:
 
-Karatsuba's trick: compute only 3 products:
-- $z_0 = x_0 \cdot y_0$
-- $z_2 = x_1 \cdot y_1$
-- $z_1 = (x_0+x_1)(y_0+y_1) - z_0 - z_2$
+1. Naive expansion (4 multiplications):   $$x \cdot y = x_1 y_1 \cdot 10^n + (x_1 y_0 + x_0 y_1) \cdot 10^{n/2} + x_0 y_0$$
+2. Karatsuba's trick (3 recursive multiplications):
+	 - Instead of computing all 4 products, recursively compute only 3:
+		 * $z_2 = x_1 y_1$ 
+		 * $z_0 = x_0 y_0$ 
+		 * $z_1 = (x_1 + x_0)(y_1 + y_0)$ 
 
-Then $xy = z_2 \cdot 10^n + z_1 \cdot 10^{n/2} + z_0$. Recurrence: $T(n) = 3T(n/2) + \Theta(n) \Rightarrow T(n) = \Theta(n^{\log_2 3}) \approx \Theta(n^{1.585})$.
+3. Recover the middle term $(x_1 y_0 + x_0 y_1)$ using subtraction:
+   Since $z_1$= $(x_1 + x_0)(y_1 + y_0) = x_1 y_1 + x_1 y_0 + x_0 y_1 + x_0 y_0$, we get: $$x_1 y_0 + x_0 y_1 = z_1 - z_2 - z_0$$
+4. Combine the results (shifts and additions take $O(n)$ time): 	$$x \cdot y = z_2 \cdot 10^n + (z_1 - z_2 - z_0) \cdot 10^{n/2} + z_0$$
+5. Base case & Complexity:
+   * **Base case:** When $n = 1$ (single-digit numbers), multiply directly in $O(1)$ time.
+   * **Recurrence:** $T(n) = 3T(n/2) + \Theta(n)$ 
+   * **Time complexity (Master Theorem):** $T(n) = \Theta(n^{\log_2 3}) \approx \Theta(n^{1.585})$, improving on the naive $\Theta(n^2)$.
 
 **Approaching the perfect algorithm**
 - **Toom-Cook**: generalizes Karatsuba; splits into more parts, more products → exponent approaches 1 (e.g., Toom-3: 5 multiplications → $Θ(n^{1.465})$).
 - **FFT-based (Schönhage-Strassen)**: uses Fast Fourier Transform → $Θ(n \log n \log \log n$).
-- **Harvey-Hoeven (2019)**: Θ(n log n) - currently the best known bound, essentially optimal since output has n digits.
+- **Harvey-Hoeven (2019)**: $Θ(n \log n)$ - currently the best known bound, essentially optimal since output has n digits. (Not on the slides)
 
 ### Merge Sort
 - **Divide**: split array into two halves.
@@ -753,7 +763,7 @@ For recurrences of the form $T(n) = aT(n/b) + f(n)$ where $a \ge 1$, $b > 1$, an
 - **Case 2**: If $f(n) = \Theta(n^{\log_b a})$, then $T(n) = \Theta(n^{\log_b a} \log n)$.
 - **Case 3**: If $f(n) = \Omega(n^{\log_b a + \epsilon})$ for some $\epsilon > 0$, and $af(n/b) \le cf(n)$ for some c < 1 and large n (regularity), then $T(n) = \Theta(f(n))$.
 
-**Example (Merge Sort)**: T(n) = 2T(n/2) + Θ(n). Here a=2, b=2, so log_b a = 1. f(n) = Θ(n) = Θ(n^1) → Case 2 → Θ(n log n).
+**Example (Merge Sort)**: $T(n) = 2T(n/2) + Θ(n)$. Here a=2, b=2, so $\log_b a = 1$. $f(n) = Θ(n) = Θ(n^1) →$ Case 2 → $Θ(n \log n)$.
 
 
 ### Quick Sort
@@ -802,12 +812,12 @@ A generalization of insertion sort that allows swapping elements far apart, then
 - Early passes move elements close to their final position; later (smaller-gap) passes fix local disorder.
 
 **Increment (gap) sequences** — the choice determines complexity:
-- **Shell's original**: n/2, n/4, …, 1 → Θ(n²) worst case (same as insertion sort).
-- **Knuth**: 1, 4, 13, 40, … (3k+1) → Θ(n^{3/2}).
-- **Sedgewick**: 1, 5, 19, 41, 109, … → Θ(n^{4/3} log n) worst case.
-- **Ciura**: empirically tuned (1, 4, 10, 23, 57, 132, 301, 701, 1750, …) → best practical performance.
+- **Shell's original**: n/2, n/4, …, 1 → $Θ(n^2)$ worst case (same as insertion sort).
+- **Knuth**: 1, 4, 13, 40, … (3k+1) → $Θ(n^{3/2})$.
+- **Sedgewick**: 1, 5, 19, 41, 109, … → $Θ(n^{4/3} \log n)$ worst case.
+- **Ciura**: empirically tuned (1, 4, 10, 23, 57, 132, 301, 701, 1750, …) → best practical performance. (time complexity unknown)
 
-**Complexity**: no single bound — ranges from Θ(n²) (Shell's gaps) to ~Θ(n^{4/3}) (Sedgewick). Never proven to reach Θ(n log n); the optimal gap sequence is still an open problem.
+**Complexity**: no single bound — ranges from Θ(n²) (Shell's gaps) to ~$Θ(n^{4/3}\log n)$ (Sedgewick). Never proven to reach Θ(n log n); the optimal gap sequence is still an open problem.
 
 **Comparison to other sorts**:
 - vs. Insertion sort: same final pass, but far-apart swaps first → much faster on medium arrays; still O(n²) worst case with poor gaps.
@@ -820,7 +830,7 @@ A generalization of insertion sort that allows swapping elements far apart, then
 Heapsort combines the better attributes of Merge sort ($O(n\log n)$) and Insertion sort (in place sorting).
 Heapsort also introduces another algorithm design technique: using a data structure, a *heap* to manage information.
 A **heap** data structure is an array object that we can view as a nearly complete binary tree.
-- The tree is completely filled on all levels except possibly the lowest, which is filled from the left up to a point. 
+- The tree is completely filled on all levels except possibly the lowest, which is filled from the left up to a point.
 - given the index i of a node, we can easily compute the indices of its parent, left child, and right child: (1 indexed)
 	- $PARENT(i)$ = $\lfloor i/ 2 \rfloor$ 
 	- $LEFT(i)$ = $2i$ 
@@ -828,10 +838,10 @@ A **heap** data structure is an array object that we can view as a nearly comple
 
 - There are two kinds of binary heaps: max-heaps and min-heaps.
 
-##### Maintaining the Heap property 
-- We call the procedure MAX-HEAPIFY (for a max heap), that has inputs an array A and an index i into the array.
--  AX - H EAPIFY assumes that the binary trees rooted at L EFT(i) and R IGHT(i) are max-heaps, but that `A[i]` might be smaller than its children, violating the heap property.
-- M AX-H EAPIFY lets the value at `A[i]` "float down" in the max-heap so that the subtree rooted at index i obeys the max-heap property.
+##### Maintaining the Heap property
+- We call the procedure `MAX-HEAPIFY` (for a max heap), that has inputs an array `A` and an index `i` into the array.
+-  `MAX-HEAPIFY` assumes that the binary trees rooted at `LEFT(i)` and `RIGHT(i)` are max-heaps, but that `A[i]` might be smaller than its children, violating the heap property.
+- `MAX-HEAPIFY` lets the value at `A[i]` "float down" in the max-heap so that the subtree rooted at index `i` obeys the max-heap property.
 
 ```
 MAX-HEAPIFY(A, i) // A.heap-size is the size of the heap in a potentially larger array
@@ -861,17 +871,17 @@ BUILD-MAX-HEAP(A)
 
 We can compute a simple upper bound on the running time of BUILD-MAX-HEAP as follows. Each call to MAX-HEAPIFY costs $O(\log n)$ time, and BUILD-MAX-HEAP makes $O(n)$ such calls. Thus, the running time is $O(n \log n)$. This upper bound, though correct, is not asymptotically tight.
 
+[[Detailed explanation for Tighter bound for BULD-MAX-HEAP]] 
 To get a tighter bound, account for the fact that MAX-HEAPIFY's cost depends on the height of the node it is called on, not the full height of the heap. A node at height $h$ costs $O(h)$ (the call can sift down at most $h$ levels). At height $h$ there are at most $\lceil n/2^{h+1}\rceil$ nodes. So the total cost is
 
 $$
-\sum_{h=0}^{\lfloor \log_2 n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil O(h)
+\sum_{h=0}^{\lfloor \log_2 n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil ~~~~O(h)
 = O\!\left(n \sum_{h=0}^{\lfloor \log_2 n \rfloor} \frac{h}{2^{h+1}}\right).
 $$
 
 The infinite series $\sum_{h=0}^{\infty} h/2^{h+1}$ converges to a constant: using $\sum_{h=0}^{\infty} h x^h = x/(1-x)^2$ with $x=1/2$, we get $\sum h/2^h = (1/2)/(1/2)^2 = 2$, so $\sum h/2^{h+1} = 1$. Hence the sum is bounded by a constant, and the running time is
 $$O(n).$$
 Hence, we can build a max-heap from an unordered array in linear time.
-
 
 ##### Heapsort Algorithm
 Starts by using BUILD-MAX-HEAP to build a max-heap on the array $A[1...n]$, where $n=A.length$.
@@ -885,7 +895,7 @@ HEAPSORT(A)
 	BUILD-MAX-HEAP(A)
 	for i = A.length downto 2
 		exchange A[1] with A[i]
-		A.heap-size = A.heap-size 1
+		A.heap-size = A.heap-size-1 //used by MAX-HEAPIFY
 		MAX-HEAPIFY(A, 1)
 ```
 
@@ -897,7 +907,6 @@ Stands on an assumption
 > It assumes that the input is generated by a random process that distributes elements uniformly and independently over the interval \[0, 1).
 
 It has an average case running time of $O(n)$.
-
 - Bucket sort divides the interval $[0, 1)$ into n equal-sized subintervals, or buckets, and then distributes the n input numbers into the buckets. 
 - Since the inputs are uniformly and independently distributed over $[0, 1)$, we do not expect many numbers to fall into each bucket. 
 - To produce the output, we simply sort the numbers in each bucket and then go through the buckets in order, listing the elements in each.
