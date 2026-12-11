@@ -140,7 +140,7 @@ $$BF(\text{node}) = \text{Height}(\text{LeftSubtree}) - \text{Height}(\text{Righ
 * **Invariant:** For every node $x$, $BF(x) \in \{-1, 0, +1\}$.
 * **Height:** Guarantees height $h < 1.44 \log_2(n + 2)$, ensuring worst-case lookup, insertion, and deletion in $O(\log n)$ time.
 
-An AVL tree is:
+An AVL tree(a node) is:
 - Balanced: $\text{BF}(N) \in \{-1, 0, 1\}$ 
 - Left-Heavy: $\text{BF}(N) > 1$ 
 - Right-Heavy: $\text{BF}(N) < -1$ 
@@ -292,7 +292,9 @@ A   B                     B   C
       X   C           (G, P)    A  B C  D     (P, X)        B   G
      / \                                                       / \
     A   B                                                     C   D
-> in this case AVL would've done 2 rotations around X, but in splay we rotate P around G first and then X around P. this order compresses long paths and prevents worst-case degeneration.
+> in this case AVL would've done 2 rotations around X, 
+> but in splay we rotate P around G first and then X around P. 
+> this order compresses long paths and prevents worst-case degeneration.
 ```
 * **Zig-Zag Step:** Performed when $X$ is a right child and $P$ is a left child (or vice versa). Standard double rotation.
 ```
