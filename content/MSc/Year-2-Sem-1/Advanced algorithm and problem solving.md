@@ -135,7 +135,7 @@ $$\forall z \in \text{RightSubtree}(x), \quad \text{key}(z) \ge \text{key}(x)$$
 ### 2.4 AVL Trees (Self-Balancing BST)
 #### Structural Invariant
 * An AVL tree is a BST that enforces a strict height balance.
-* **Balance Factor ($BF$):**   
+* **Balance Factor ($BF$):** 
 $$BF(\text{node}) = \text{Height}(\text{LeftSubtree}) - \text{Height}(\text{RightSubtree})$$
 * **Invariant:** For every node $x$, $BF(x) \in \{-1, 0, +1\}$.
 * **Height:** Guarantees height $h < 1.44 \log_2(n + 2)$, ensuring worst-case lookup, insertion, and deletion in $O(\log n)$ time.
@@ -179,12 +179,12 @@ Pointer adjustments:
 #### Rotations for Rebalancing (Upon Insertion / Deletion)
 When a node $Z$ becomes unbalanced ($\text{BF}(Z) = +2$ or $-2$), the imbalance stems from one of four structural patterns.
 
-| Case | Condition at $Z$ | Condition at Child | Required Rotation |
-| --- | --- | --- | --- |
-| **Left-Left (LL)** | $\text{BF}(Z) = +2$ | $\text{BF}(Z.\text{left}) \ge 0$ | Right Rotate on $Z$ |
-| **Right-Right (RR)** | $\text{BF}(Z) = -2$ | $\text{BF}(Z.\text{right}) \le 0$ | Left Rotate on $Z$ |
-| **Left-Right (LR)** | $\text{BF}(Z) = +2$ | $\text{BF}(Z.\text{left}) < 0$ | Left Rotate on $Z.\text{left}$, then Right Rotate on $Z$ |
-| **Right-Left (RL)** | $\text{BF}(Z) = -2$ | $\text{BF}(Z.\text{right}) > 0$ | Right Rotate on $Z.\text{right}$, then Left Rotate on $Z$ |
+| Case                 | Condition at $Z$    | Condition at Child                | Required Rotation                                         |
+| -------------------- | ------------------- | --------------------------------- | --------------------------------------------------------- |
+| **Left-Left (LL)**   | $\text{BF}(Z) = +2$ | $\text{BF}(Z.\text{left}) \ge 0$  | Right Rotate on $Z$                                       |
+| **Right-Right (RR)** | $\text{BF}(Z) = -2$ | $\text{BF}(Z.\text{right}) \le 0$ | Left Rotate on $Z$                                        |
+| **Left-Right (LR)**  | $\text{BF}(Z) = +2$ | $\text{BF}(Z.\text{left}) < 0$    | Left Rotate on $Z.\text{left}$, then Right Rotate on $Z$  |
+| **Right-Left (RL)**  | $\text{BF}(Z) = -2$ | $\text{BF}(Z.\text{right}) > 0$   | Right Rotate on $Z.\text{right}$, then Left Rotate on $Z$ |
 
 ##### 1. Left-Left (LL) Case
 * **Symptom:** Insertion occurred in the left subtree of the left child of $Z$.

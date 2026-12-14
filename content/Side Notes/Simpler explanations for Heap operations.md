@@ -108,7 +108,7 @@ Starting tree:
 
 ```
 
-**Step 2: Check children of `30**`
+**Step 2: Check children of `30`** 
 
 * Children are `20` and `10`.
 * The smaller child is `10`.
