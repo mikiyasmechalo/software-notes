@@ -544,8 +544,9 @@ Although processes form a building block in distributed systems, practice indica
 Threads offer a finer granularity which makes building distributed applications easier and also gives us better performance.
 
 **Introduction to Processes** 
-To execute a program, an OS creates a number of *Virtual Processors* each one for running a different program, and to keep track of these virtual processors the OS keeps a "**Process Table**", containing registry values, memory maps, open files etc... jointly called a "**Process Context**".
-- different from the hardware's "**Processor Context**", w/c handles hardware interrupts.
+A process:- program in execution.
+To execute a program, an OS creates a number of *Virtual Processors* each one for running a different program, and to keep track of these virtual processors the OS keeps a "**Process Table**", containing *registry values, memory maps, open files* etc... jointly called a "**Process Context**".
+- different from the hardware's "**Processor Context**", w/c handles hardware interrupts. (stored in CPU registers & Includes *program counter, stack pointer, addressing registers*. Used to restore execution after an interrupt)
 
 An OS has to ensure that independent processes cannot maliciously affect the correctness of each other's behavior. (It makes the fact that multiple processes may be sharing the CPU and other resources transparent.)
 - Concurrency transparency comes at a price, creating separate address spaces for each process, switching between processes (context switch). 
@@ -554,16 +555,16 @@ An OS has to ensure that independent processes cannot maliciously affect the cor
 
 **Introduction to Threads** 
 Like a process, a thread executes its own piece of code, independently of other threads. However, threads don't attempt to achieve a high degree of concurrency transparency, w/c results in less performance overhead of context switching.
-- a *thread context* often contains only *processor context*(HW context) and some other info for thread management like, if it is blocked on a mutex so it won't be selected for execution.
+- a **Thread context** often contains only *processor context*(HW context) and some other info for thread management like, if it is blocked on a mutex so it won't be selected for execution.
 - Information that is not strictly necessary to manage multiple threads is generally ignored. For this reason, protecting data against inappropriate access by threads within a single process is left entirely to application developers. 
 - *Processor* context is contained in a thread context, and that, in turn, a *thread* context is contained in a *Process* context. (nested)
 - Because threads are not automatically protected against each other the way processes are, development of multithreaded applications requires additional intellectual effort.
 
 **Thread usage in non-distributed systems** 
-In a single-threaded process, a blocking call blocks the whole program.
+In a single-threaded process, a **blocking** call blocks the whole program.
 - Multi-threading solves this because we can have multiple threads doing different parts of the process, like one for user interaction and another for updating the UI, etc..
-- Multi-threading also allows parallelism, each thread is assigned to a different CPU or core, while shared data are stored in shared main memory.
-- When properly designed, such parallelism can be transparent: the process will run equally well on a uniprocessor system, albeit slower.
+- Multi-threading also allows **parallelism**, each thread is assigned to a different CPU or core, while shared data are stored in shared main memory.
+	- When properly designed, such parallelism can be transparent: the process will run equally well on a uniprocessor system, albeit slower.
 
 - Multithreading is also useful in the context of large applications. Such applications are often developed as a collection of cooperating programs, each to be executed by a separate process.
 	- In Unix, this is implemented through the IPC, but the drawback of all IPC mechanisms is that communication often requires relatively extensive context switching.
@@ -579,7 +580,7 @@ In a single-threaded process, a blocking call blocks the whole program.
 
 **The cost of a context switch:** 
 - Measuring context-switch overhead is hard; clock interrupts are a common proxy (triggered every 0.5–20 ms).
-- **Direct overhead** = actual context-switch time (~0.5–1 µs) + handler work (~0.5–7 µs). Relatively small.
+- **Direct overhead** = actual context-switch time (~0.5–1 µs) + handler work (~0.5–7 µs). Relatively small. 
 - **Indirect overhead** = cache perturbation from the interrupt; can be ~80% of total overhead.
 - The interrupt's handler evicts useful cache blocks (LRU), leaving "holes"; reloading them causes cascading evictions, degrading application performance long after the switch itself.
 
@@ -587,49 +588,86 @@ In a single-threaded process, a blocking call blocks the whole program.
 - Threads are often provided in the form of a thread package, providing operations to create and destroy threads, as well as operations on synchronization variables like mutexes and condition variables.
 
 Two approaches to implement a thread package:
-1. a thread library that is executed entirely in user space.
-2. have the kernel be aware of threads and schedule them.
+1. a thread library that is executed entirely in user space. (**User-Level Threads**)
+2. have the kernel be aware of threads and schedule them. (**Kernel-level Threads**)
 
 - a user-level thread library has many advantages.,
 	- it is cheap to create and destroy threads.
 	- switching thread context can often be done in just a few instructions.
 		- basically, only the CPU registers need to be stored and reloaded. no need to flush TLB, do CPU accounting and so on.
 
-- A major drawback of user-level threads comes from deploying the many- to-one threading model, multiple threads are mapped to a single schedulable entity. (a blocking system call will block the entire process)
+- A major drawback of user-level threads comes from deploying the many-to-one threading model, multiple threads are mapped to a single schedulable entity. (a blocking system call will block the entire process)
 - This problem can mostly be circumvented by using kernel-level threads, which use "one-to-one" threading model in which, every thread is a schedulable entity.
 	- the price is that every threaded operation (creation, deletion, synchronization, etc.) have to be carried out by the kernel through a system call.
 	- this would make thread context switching as expensive as switching process contexts.
 
 - However, because the performance of context switching is generally dictated by ineffective use of memory caches, and not by the distinction between the many-to-one or one-to-one threading model, many operating systems now offer the latter model, if only for its simplicity.
 
-As a final note, threads are one way to organize concurrent execution, but apps often use concurrent processes instead (e.g., Apache Web server spawns multiple single-threaded processes that communicate via IPC). Processes have a key advantage: **hardware-enforced data-space isolation**, out-of-bounds access triggers a hardware exception handled by the OS. Threads share memory, so the developer must manually manage concurrent access, with no hardware protection.
+**Hybrid Threads** 
+- Overview: 
+	- Each kernel thread can run multiple user threads 
+	- User threads managed entirely in user space 
+	- Scheduler routine selects the next runnable user thread 
+- Thread Table: 
+	- Shared among kernel threads
+	- Mutexes ensure mutually exclusive access
+
+**Many-to-many threading model:** 
+- **Hybrid architecture**: Combines user-level threads and kernel-level threads within a single process. A user-space thread package (handling creation, destruction, mutexes, and condition variables) is shared by multiple kernel threads without kernel intervention.
+- **Scheduling & execution**: Each kernel thread has its own stack and runs a user-space scheduling routine over a shared thread table (ready queue), protected by user-space mutexes. User-thread context switches occur entirely in user space, appearing as normal code to the kernel thread.
+- **Blocking calls**: When a user thread issues a blocking system call, the OS can switch context to another kernel thread, preventing the entire process from blocking.
+- **Advantages**:
+	- Low overhead for thread management and synchronization (no kernel calls).
+	- Non-blocking process execution during individual thread system calls (given enough kernel threads).
+	- Transparent multiprocessing across CPUs/cores, hidden from the application.
+- **Examples**: Used in Go and `libfibre`. A variation, **Arachne**, assigns one kernel thread per allocated core (exposing core assignments to the application) and consequently does not support blocking I/O calls.
+
+As a final note, threads are one way to organize concurrent execution, but apps often use concurrent processes instead (e.g., Apache Web server spawns multiple single-threaded processes that communicate via IPC).
+Processes have a key advantage: **hardware-enforced data-space isolation**, out-of-bounds access triggers a hardware exception handled by the OS. Threads share memory, so the developer must manually manage concurrent access, with no hardware protection.
 
 #### Threads in distributed systems
 An important property of threads is that they can provide a convenient means of allowing blocking system calls without blocking the entire process. This property makes threads particularly attractive to use in distributed systems, as it makes it much easier to express communication in the form of maintaining multiple logical connections at the same time.
 
-**Multithreaded Clients** 
+**Multithreaded Clients**
+*Parallel Connections* 
 To hide WAN latency, distributed systems initiate communication and proceed with other work. Multithreaded Web browsers illustrate this: after fetching the HTML, separate threads fetch images/assets over blocking connections in parallel, displaying content progressively so users aren't stuck waiting for the whole page.
+
+*Replicated Servers* 
+Threads allow simultaneous connections to different replicas. Entire web document can be displayed faster compared to a non-multithreaded client.
+
+**Note 3.3 (Exploiting client-side threads for performance):** 
+- **Thread-level parallelism (TLP)**: Measures how effectively an application utilizes multicore processors (excluding idle time):
+  $$TLP = \frac{\sum_{i=1}^{N} i \cdot c_i}{1 - c_0}$$
+	where $c_i$ is the fraction of time exactly $i$ threads execute simultaneously, $c_0$ is the idle fraction, and $N$ is the maximum number of concurrent threads.
+- **Browser findings (Blake et al., 2010)**: Typical web browsers had a TLP between 1.5 and 2.5 (effectively using only 2 to 3 cores), even though they create hundreds of threads with tens active at once (most are blocked on I/O).
 
 **Multithreaded servers** 
 Although there are important benefits to multithreaded clients, the main use of multithreading in distributed systems is found at the server side. 
-- multithreading simplifies server code considerably, 
+- multithreading simplifies server code considerably, improving maintainability
 - and makes it much easier to develop servers that exploit parallelism to attain high performance, even on uniprocessor systems.
 
+*Advantages of threads in Servers* 
+- Enables sequential programming with blocking system calls 
+- Multiple threads can run in parallel, improving throughput
+
+**Dispatcher/Worker Model in Multithreaded Servers** 
+Server Operation Steps 
+- Dispatcher thread continuously reads incoming client requests 
+- Each request is assigned to an idle worker thread 
+- Worker threads perform blocking operations (e.g., reading from disk) 
+- If a worker thread is blocked, another thread is scheduled immediately 
+- Maximizes CPU utilization and increases the number of requests handled per time unit
+
 A server can be: e.g.
-1. A multithreaded file server
-2. single-threaded file server OR
-3. to run the server as a big single-threaded finite-state machine.
-	- instead of blocking on disk access request, it schedules an asynchronous (non-blocking) disk operation for which it will later be interrupted by the OS.
+1. A **multithreaded server** - Parallelism, blocking system calls
+2. **single-threaded server** - No parallelism, blocking system calls, OR 
+3. to run the server as a big single-threaded **finite-state machine**. - Parallelism, nonblocking system calls
+	- e.g. instead of blocking on disk access request, it schedules an asynchronous (non-blocking) disk operation for which it will later be **interrupted** by the OS.
 	- this doesn't follow the "sequential process" the 2 others do.
 
 Threads make it possible to retain the idea of sequential processes that make blocking system calls and still achieve parallelism.
 - Blocking system calls make programming easier as they appear as just normal procedure call.
 
-| Model                   | Characteristics                        |
-| ----------------------- | -------------------------------------- |
-| Multithreading          | Parallelism, blocking system calls     |
-| Single-threaded process | No parallelism, blocking system calls  |
-| Finite-state machine    | Parallelism, non-blocking system calls |
 -  We can also use processes instead of threads to organize a server, which has the benefit of protection against accidental access to shared data by the OS. However, if there is a lot of IPC, we may see a performance degradation compared to threads.
 
 ## Virtualization
@@ -645,6 +683,11 @@ One of the most important reasons for introducing virtualization, back in the 19
 
 - Additionally, networking changed how system admins maintain large and heterogenous servers, each running different apps. At the same time the various resources should be easily accessible to these apps. 
 - Virtualization can help by letting each application run on its own virtual machine, possibly including the related libraries and operating system, which, in turn, run on a common platform.
+
+**Types of Interfaces** 
+- Instruction Set Architecture (ISA) – hardware- software 
+- System call interface – operating system 
+- Library/API interface – hides system calls
 
 #### Levels of Virtualization (where the boundary sits)
 These are the **interfaces** at which virtualization can happen, from lowest to highest. They describe *what* is being virtualized, not how.
