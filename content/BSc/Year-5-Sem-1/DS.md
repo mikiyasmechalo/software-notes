@@ -97,6 +97,17 @@ Six(the last two added in later books) important goals that should be met to mak
 - *Portability* - the extent an application developed for a distributed system A can be executed without modification on another system B that implements the same interfaces.
 - an open distributed system should also be *extensible*. (easy to add/replace components.)
 
+**Policies versus Mechanisms** 
+Policies 
+- Consistency of client-cached data 
+- Allowed operations for downloaded code 
+- QoS adaptation to bandwidth changes 
+
+Mechanisms 
+- Dynamic caching policies 
+- Support for varying trust levels 
+- Adjustable QoS per data stream
+
 ### 4. Dependability
 - degree to that a computer can be relied upon to operate as expected.
 - In DS this is more intricate due to partial failures. In fact, one should assume that at any time, there are always partial failures occurring.
@@ -344,10 +355,58 @@ Comparing scaling techniques:
 2. **Geographical (Harder):** Bound by physics, network latency forces data replication, which creates complex consistency conflicts.
 3. **Administrative (Hardest):** Bound by humans, code and hardware cannot resolve politics, differing laws, or lack of trust across organizations.
 
-**1.3 Classification of distributed systems** // It looks like we skipped this part and directly went to chapter 3 of the book.
+**1.3 Classification of distributed systems** // It looks like we skipped this part 
+
+# CH 2: Architectural Styles
+An architectural style defines the logical organization of a distributed system into software components. 
+It specifies: 
+- Components - a modular unit with well-defined interface and is replaced within its environment.
+	- Replacement can happen while the system is running.
+- Connections between components
+	- "Connector" - mediates communication, coordination and cooperation among components. e.g. RPC, message passing, streaming data.
+- Data exchanged
+- Overall system configuration
+
+## Layered Architectures
+Components are organized into layers. A component at layer $L_j$ can make a **downcall** to a lower layer $L_i$ ($i < j$). 
+Responses are typically returned upward. Only in special cases will an upcall be made to a higher layer.
+- It promotes modularity and separation of concerns.
+- Simplifies maintenance and replacement of components.
+
+![[Pasted image 20261216125608.png|468]]
+**Pure Layered Organization** 
+- Components are strictly stacked in layers. 
+- Only downcalls to the next lower layer are allowed.
+- Commonly used in network communication stacks (e.g., TCP/IP).
+
+**Mixed Layered Organization** 
+- A higher-level component may call multiple lower layers. 
+- Example: an application calls both OS libraries and math libraries.
+- Adds flexibility but slightly weakens strict modularity.
+
+**Layered Organization with Upcalls** 
+- Lower layers can make upcalls to higher layers. 
+- Used for event notification. 
+- Example: OS signaling an event (e.g., I/O completion) to an application.
+
+##### Layered communication protocols
+ It is important to understand the difference between a service offered by a layer, the interface by which that service is made available, and the protocol that a layer implements to establish communication.
+ 
+- **Interfaces** - The set of functions and constants exposed to the application.
+- **Service** - The function the layer provides, that is described by the interface
+- **Protocol** - Rules followed to implement the service. e.g. TCP - ensures data integrity and ordering. It is hidden from the app, it just uses the interface.
+ 
+##### Application Layering
+The logical layering of applications.
 
 
-# CH 2: Processes
+
+
+
+
+
+
+# CH 3: Processes
 ## Threads
 Although processes form a building block in distributed systems, practice indicates that the granularity of processes as provided by the operating systems on which distributed systems are built is not sufficient.
 Threads offer a finer granularity which makes building distributed applications easier and also gives us better performance.
