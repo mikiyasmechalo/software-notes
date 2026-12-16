@@ -398,13 +398,145 @@ Responses are typically returned upward. Only in special cases will an upcall be
  
 ##### Application Layering
 The logical layering of applications.
+Large distributed applications often follow a layered architecture.
+Layering helps separate concerns and organize complex functionality.
+
+Logical Levels 
+- **Application-interface level**: Interacts with users or external applications. 
+- **Processing level**: Core functionality of the application. 
+	- e.g. query generator, HTML generator, different algorithms
+- **Data level**: Handles database or file system access.
+
+## Service Oriented Architectures
+One of the major drawbacks of layered architecture is the often strong dependency between different layers.
+Service-oriented approach: Looser organization into independent **entities**, each encapsulating a service.
+- Entities may be called services, objects, or microservices., what have in common is that the service is executed as a separate process (or thread).
+- Running separately improves modularity, though dependencies may still exist.
+
+#### Object based Architectural Style
+Each object corresponds to a component, and these components are connected through a procedure-call mechanism.
+A procedure call can also take place over a network. Location can be transparent to the caller.
+- Objects encapsulate data(state) and methods
+- Object *interfaces* conceal implementation details
+- Objects can be replaced if interfaces remain consistent
+
+**Remote / Distributed Objects** 
+The separation between interfaces and the objects implementing these interfaces allows us to place an interface at one machine, while the object itself resides on another machine.
+- Client binds via a **proxy** 
+- Proxy packs method calls into messages and unpacks replies for the client
+- Incoming invocation requests are first passed to a server stub, which unpacks them to make method invocations at the object’s interface at the server.
+- The server stub(**skeleton**) is also responsible for packing return values into a message, and forwarding these reply messages to the client-side proxy.
 
 
+#### Microservice architectural style
+Microservices build on object-based architectures by encapsulating services into independent units. The service as a whole is realized as a self-contained entity.
+- Each microservice runs as a separate (network) process.
+- Implementation can be a remote object but it’s not required. 
+- No strict size definition, but modularization is key. 
+- Microservices can be deployed across edge/fog infrastructures
+
+A microservice truly represents a separate, independent service.
+
+In a SOA, a distributed application or system is essentially constructed as a composition of many services.
+A difference (although not strict) with microservices is that not all of the composited services may belong to the same administrative organization.
+
+#### RESTful Architectures
+**(Resource-based architectures)** 
+One of the problems with service composition is that connecting various components can easily turn into an integration nightmare.
+As an alternative, one can also view a distributed system as a huge collection of resources that are individually managed by components. 
+Resources may be added or removed by (remote) applications, and likewise can be retrieved or modified.
+
+Representational State Transfer (REST) characteristics:
+- Resources are identified through a single naming scheme. 
+- All services offer the same interface (max 4 operations(PUT, POST, GET, DELET)). 
+- Messages are fully self-described. 
+- Services do not retain state after operation execution. (Stateless Execution)
+	- Each request is independent and contains all necessary information.
+
+**Strength**: Simplicity, uniform interface, HTTP-based. 
+**Limitation**: Difficult for complex communication (e.g., distributed transactions). 
+Best fit: Simple integration schemes.
 
 
+#### Publish-Subscribe Architectures
+A strong separation between *processing* and *coordination*. 
+To view a system as a collection of autonomously operating processes. Loose coupling between processes.
+
+**Two Dimensions of Coupling** 
+- Temporal coupling: Processes must be active at same time 
+- Referential coupling: Processes explicitly reference each other
+
+Table: Examples of different forms of coordination.
+
+|                         | Temporary coupled | Temporally decoupled |
+| ----------------------- | ----------------- | -------------------- |
+| Referentially coupled   | Direct            | Mailbox              |
+| Referentially decoupled | Event-based       | Shared data space    |
+
+- **Direct coordination** (Temporally & Referentially coupled): Processes must know each other's names/identifiers and both be running at the same time to communicate (e.g., a phone call).
+- **Mailbox coordination** (Temporally decoupled, Referentially coupled): Processes do not need to be active simultaneously; they exchange messages by sending them to an explicitly addressed mailbox.
+- **Event-based coordination** (Temporally coupled, Referentially decoupled): Processes do not reference each other directly. Instead, they publish event notifications and subscribe to specific types (matched via an event bus), generally requiring subscribers to be running when an event is published.
+- **Shared data space** (Temporally & Referentially decoupled): Processes communicate through structured records (tuples) using associative search patterns to retrieve or extract matching data. Often combined with event-based coordination in **publish-subscribe** architectures to notify subscribers when matching tuples are inserted.
+
+![[Pasted image 20261216141640.png|436]]
+Event Bus -> Publishers send events to a central bus, Subscribers receive only relevant events
+
+**Linda Tuple spaces** 
+programming model developed in the 1980s. Shared data space is called a *tuple space*.
+Tuple space supports concurrent access by multiple processes.
+Operations: (t is a template)
+- `out(t)`: add tuple t to the space 
+- `in(t)`: remove tuple matching t (blocking) 
+- `rd(t)`: read a copy of tuple matching t (blocking) 
+
+Tuple space is modeled as a multiset; multiple copies of the same tuple can exist
 
 
+## Middleware and distributed systems
+In a sense, middleware is the same to a distributed system as what an operating system is to a computer: a manager of resources offering its ap- plications to efficiently share and deploy those resources across a network.
+Next to resource management, it offers services that can also be found in most operating systems, including:
+- Facilities for interapplication communication.
+- Security services.
+- Accounting services.
+- Masking of and recovery from failures.
 
+#### Middleware organization
+**Wrapper** 
+A wrapper or **adapter** is a special component that offers an interface acceptable to a client application, of which the functions are transformed into those available at the component.
+Solves the problem of incompatible interfaces.
+Not scalable. - with N applications we would, in theory, need to develop N × (N − 1) = $O(N^2)$ wrappers.
+
+**Broker** 
+Logically a centralized component that handles all the accesses between different applications.
+- *Message broker* - apps send requests to broker saying what they need, the broker contacts the appropriate apps, possibly combining and transforming the data and replies to the requester.
+
+Because a broker offers a single interface to each application, we now need at most 2N = O(N) wrappers instead of $O(N^2)$.
+![[Pasted image 20261216145138.png|509]]
+
+**Interceptors** 
+A software construct that will break the usual flow of control and allow other (application specific) code to be executed.
+
+
+## Layered-system architectures
+Let's see how distributed systems are actually organized by considering where software components are placed.
+Deciding on software components, their interaction, and their placement leads to an instance of a software architecture, also known as a **system architecture**.
+##### Simple client-server architecture
+Processes in a distributed system are divided into two (possibly overlapping) groups.
+- A **server** is a process implementing a specific service, for example, a file system service or a database service. 
+- A **client** is a process that requests a service from a server by sending it a request and subsequently waiting for the server’s reply.
+This client-server interaction is also known as **request-reply behavior**.
+- C sends the operation oper and waits for the response from S.
+
+When an operation can be repeated multiple times without harm, it is said to be **idempotent**.
+
+##### Multi-tiered Centralized Architectures
+- Single-tier: Dumb terminal + mainframe 
+- Two-tier: Client + single server 
+- Three-tier: Separate layers on different machines 
+
+Used in many traditional organizations
+
+![[Pasted image 20261216151340.png|578]]
 
 # CH 3: Processes
 ## Threads
@@ -719,3 +851,4 @@ n essence, each server is organized in the same way: it waits for an incoming re
 **Stateless vs. stateful servers** 
 - **Stateless**: keeps no client state (or only soft state with expiry); easy recovery after crash; Web server example. State can be simulated (open/read/close per request) or offloaded to client (cookies). Soft state = server maintains state only for a limited time, then discards it (client must poll after expiry).
 - **Stateful**: keeps persistent client state (e.g., file lock tables); better performance but complex crash recovery (must restore full state). Session state is temporary per user; permanent state lives in databases.  
+
