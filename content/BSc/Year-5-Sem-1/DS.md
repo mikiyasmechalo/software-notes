@@ -671,6 +671,11 @@ Threads make it possible to retain the idea of sequential processes that make bl
 -  We can also use processes instead of threads to organize a server, which has the benefit of protection against accidental access to shared data by the OS. However, if there is a lot of IPC, we may see a performance degradation compared to threads.
 
 ## Virtualization
+What is Virtualization? Technology allowing multiple virtual machines (VMs) to share one hardware system.
+- Purpose: resource sharing, improved utilization, and application flexibility.
+- Hardware (CPU, memory, I/O) and software (OS, libraries) can be virtualized. 
+- Separates hardware from software for better efficiency.
+
 Threads and processes can be seen as a way to do more things at the same time. Even in single core computers they give us the illusion of of simultaneity/ parallelism.
 
 Virtualization is basically doing the pretending for CPUs that threads do but for other resources as well.
@@ -692,24 +697,31 @@ One of the most important reasons for introducing virtualization, back in the 19
 #### Levels of Virtualization (where the boundary sits)
 These are the **interfaces** at which virtualization can happen, from lowest to highest. They describe *what* is being virtualized, not how.
 
-1. **ISA Level**: interface between hardware and software, the instruction **set** architecture (machine instructions). 
+1. **ISA Level**: interface between hardware and software, the instruction **set** architecture (machine instructions). Emulates one ISA on top of another.
 	- Two sub**sets**:
 		1. *Privileged instructions* - executable only by the OS (kernel mode).
 		2. *Non-privileged (General) instructions* - executable by any program (user mode).
+	- Implemented via:
+		- Code interpretation (slow)
+		- Dynamic binary translation (faster)
+	- e.g. `Bochs`, `Crusoe`, QEMU, BIRD, Dynamo
 
-2. **Hardware Level**: the physical hardware itself, below the ISA.
+2. **Hardware Level**: the physical hardware itself, below the ISA. (hypervisor)
 	- Provides VMs with virtual CPUs, memory, and I/O.
 	- Early example: IBM VM/370 (1960s). Modern example: Xen hypervisor for x86 servers.
+	- Also called HAL (Hardware Abstraction Layer) level; examples: VMware, Virtual PC, User-mode Linux
 
 3. **Operating System Level**: system calls offered by an OS.
 	- Creates isolated containers on a single server, that behave like independent servers.
-	- e.g. Docker, Solaris zones.
+	- e.g. Docker, Solaris zones, Jail, Virtual Environment, FVM
 
 4. **Library Support Level**: library calls forming an API, hiding system calls.
-	- Instead of virtualizing hardware (level 1) or the whole OS (level 2), you virtualize only the application runtime/API. e.g. Examples: WINE (Windows apps on UNIX), `vCUDA` (GPU acceleration inside VMs).
+	- Instead of virtualizing hardware (level 1) or the whole OS (level 2), you virtualize only the application runtime/API. 
+	- Virtualization intercepts API calls through API hooks.
+	- Examples: WINE (Windows apps on UNIX), `vCUDA` (GPU acceleration inside VMs).
 
 5. **Application Level**: the end-user applications themselves, running on top of the library/API layer.
-	- Examples:  Java Virtual Machine (JVM), Microsoft .NET CLR.
+	- Examples: Java Virtual Machine (JVM), Microsoft .NET CLR.
 
 > [!note] 
 > The book only lists the 3, ISA, OS and Library levels, the 5 here is from the teacher's slides.
@@ -894,4 +906,16 @@ n essence, each server is organized in the same way: it waits for an incoming re
 **Stateless vs. stateful servers** 
 - **Stateless**: keeps no client state (or only soft state with expiry); easy recovery after crash; Web server example. State can be simulated (open/read/close per request) or offloaded to client (cookies). Soft state = server maintains state only for a limited time, then discards it (client must poll after expiry).
 - **Stateful**: keeps persistent client state (e.g., file lock tables); better performance but complex crash recovery (must restore full state). Session state is temporary per user; permanent state lives in databases.  
+
+## Code Migration
+Traditionally, distributed systems mainly focused on passing data. 
+In some cases, passing programs (even while executing) simplifies system design.
+
+**Reasons for Migrating Code** 
+- ***Performance***: Move processes from heavily loaded to lightly loaded machines. 
+	- Offload client tasks to servers to reduce network traffic.
+	- Run form-processing logic on clients to minimize server load.
+	- Mobile agents: small programs that move across sites to perform tasks in parallel.
+- ***Resource Optimization***: Migrate VMs to minimize active nodes in data centers. 
+- ***Data Proximity***: Execute code close to data sources (e.g., databases, mobile devices).
 
