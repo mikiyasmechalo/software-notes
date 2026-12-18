@@ -220,8 +220,6 @@ plugins:
     options:
       links:
         GitHub: https://github.com/mikiyasmechalo/software-notes
-        Telegram: https://t.me/mikeme1
-      #message: 'Found a mistake or want something added? Message me on <a href="https://t.me/mikeme1">Telegram</a>'
     layout:
       position: footer
       priority: 50

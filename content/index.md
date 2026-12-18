@@ -70,5 +70,4 @@ Focused explorations and algorithmic deep dives:
 ## 📬 Contact & Contributions
 
 Found a typo, have questions, or want to discuss a topic?
-- **Telegram:** [@mikeme1](https://t.me/mikeme1)
 - **Repository:** [mikiyasmechalo/software-notes](https://github.com/mikiyasmechalo/software-notes)
