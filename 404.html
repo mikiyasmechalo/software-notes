@@ -6,9 +6,10 @@
   <link rel="canonical" href="https://software-notes.pages.dev/">
   <meta http-equiv="refresh" content="0; url=https://software-notes.pages.dev/">
   <script>
+    var path = window.location.pathname.replace(/^\/software-notes(?=\/|$)/, "") || "/";
     window.location.replace(
       "https://software-notes.pages.dev" +
-      window.location.pathname +
+      path +
       window.location.search +
       window.location.hash
     );
