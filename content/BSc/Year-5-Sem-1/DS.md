@@ -670,6 +670,7 @@ Threads make it possible to retain the idea of sequential processes that make bl
 
 -  We can also use processes instead of threads to organize a server, which has the benefit of protection against accidental access to shared data by the OS. However, if there is a lot of IPC, we may see a performance degradation compared to threads.
 
+# CH 4?
 ## Virtualization
 What is Virtualization? Technology allowing multiple virtual machines (VMs) to share one hardware system.
 - Purpose: resource sharing, improved utilization, and application flexibility.
@@ -762,7 +763,7 @@ It manages hardware resources of the system and interprets program access to the
 
 #### OS-Level Virtualization
 WHY OS- level?
-- HW- level VMs are slow to initialize and store.
+- HW-level VMs are slow to initialize and store.
 	- Slow performance
 	- Low density
 	- Need for para-virtualization (a technique where the guest OS is modified to know it's running in a VM, so it could makes direct `hypercalls` to the original hypervisor, instead of being emulated)
@@ -778,18 +779,24 @@ WHY OS- level?
 - Faster initialization of VMs for cloud environments.
 
 **Limitations** 
-- All VMs must belong to the same OS family(d/t distros of the same OS), but not d/t OSs. 
+- All VEs must belong to the same OS family(d/t distros of the same OS), but not d/t OSs. 
 - Resource duplication can incur significant overhead if not managed carefully.
 - Often considered a secondary choice compared to HW-assisted virtualization.
 
-#### Containers
-Virtual machines offer a means to run applications relying on a specific operating environment, including its instruction set and operating system, to run independently across different platforms. 
+##### Containers/ Virtual Execution Environments (VEs)
+Are the modern, mainstream implementation of OS-level virtualization.
+
+**Virtual machines** offer a means to run applications relying on a specific operating environment, including its instruction set and operating system, to run independently across different platforms. 
 However, often we see that applications are relatively stable when it comes to the used instruction set and operating system, yet do rely on specific libraries and other support software.
 - In these cases, what we really want is to allow different applications to run side-by-side, each using its own environment of support software. This is what **containers** do.
 
 A **container** can be thought of a collection of binaries (also called images) that jointly constitute the software environment for running applications.
+They run as a process on the host OS (e.g., Linux) rather than as a full OS.
 
-Each container sees itself as an independent machine: Own IP address, Isolated filesystem, Isolated process tree.
+Each container sees itself as an independent machine: 
+- Own IP address, 
+- Isolated filesystem,
+- Isolated process tree.
 
 A **container** virtualizes the software environment for an application, giving it its own view of directories, libraries, and dependencies (like a `chroot` subdirectory acting as root in Linux).
 - chroot ("change root") is a Unix/Linux system call/command that changes the root directory (/) of a process to a different directory.
@@ -806,9 +813,10 @@ Containers bundle an application with parts of its OS environment(dependencies, 
 - *Configuration Management*: we test apps in the same environment they run in production.
 - *Infrastructure Management*: we run multiple containers on a single machine.
 
-#### Docker
+##### Docker
 A popular tool for building, managing and running containers.
-**Docker Hub** - provides standardized images.
+- **Docker Hub** - provides standardized images.
+
 Docker supports massive deployment with minimal effort.
 Real world examples: AWS ECS, Kubernetes, Azure Container Instances.
 
@@ -859,6 +867,8 @@ Virtualization plays a key role in IaaS. Instead of renting out a physical machi
 - **Transient vs. persistent storage**: Local disk attached to a VM is lost when it stops; persistent data requires attaching external/virtual block storage (mountable like a hard disk, survives restarts, re-attachable to other VMs).
 - **IaaS value proposition**: Lets you build entire distributed systems of networked VMs with configurable resources, accessible over the internet, without owning/maintaining physical hardware.
 
+
+# CH 5?
 ## Clients
 **Networked User Interfaces** 
 Two ways client machines provide the means for users to interact with remote servers:
