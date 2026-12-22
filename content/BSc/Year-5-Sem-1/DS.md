@@ -4,7 +4,7 @@ teacher: Felix Edisa
 ---
 # CH 01: Introduction
 
- The organization of a (a) centralized, (b) decentralized, and ( c) distributed system, according to various popular sources.
+ The organization of a (a) centralized, (b) decentralized, and ( c) distributeed system, according to various popular sources.
 ![[Pasted image 20261026175725.png]]
 
 > When does a decentralized system become distributed? how many new links?
