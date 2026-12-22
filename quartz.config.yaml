@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: mikiyasmechalo.github.io/software-notes
+  baseUrl: software-notes.pages.dev
   ignorePatterns:
     - private
     - templates
