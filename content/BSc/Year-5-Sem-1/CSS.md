@@ -1098,8 +1098,13 @@ There are two different techniques in Symmetric cryptography:
 	- The Advanced Encryption Standard (AES), uses block sizes with a multiple of 32 bits.
 
 - Usually much faster to execute than asymmetric algorithms.
-- But the main problem with symmetric key algorithms is the Key management.
-	- The key must be exchanged between parties via a secure channel before any encryption can occur.
+
+**Drawbacks of Symmetric Encryption** 
+- Key distribution - The key must be exchanged between parties via a secure channel before any encryption can occur.
+- Does not implement non-repudiation -> because any communicating party can encrypt or decrypt with the shared key, there is no way to tell where the message originated.
+- Not scalable - difficult for large groups to communicate. 
+	- Secure private communication between individuals in the group is possible with secret/shared key.
+	- Generating, securely distributing, storing, and rotating $𝑂(𝑛^2)$ keys becomes unmanageable for large groups.
 
 ### Data Encryption Standard (DES)
 Developed by IBM in 1975, widely adopted in 1997 by National Bureau of Standards (now NIST).
@@ -1172,11 +1177,50 @@ Decryption goes in the Opposite direction Decrypt-Encrypt-Decrypt(DED).
 
 ### Advanced Encryption Standard (AES)
 AES was initiated through the call for candidate encryption schemes to replace DES by NIST.
-It has a variable block length and key length.
-- It specifies how to encrypt blocks of length 128, 192, 256 bits using keys of 128, 192 or 256 bits.
-- A total of 9 combinations of key and block lengths.
+It has a variable key length (and in the original Rijndael specification, variable block length as well):
+- Rijndael specifies how to encrypt blocks of length 128, 192, or 256 bits using keys of 128, 192, or 256 bits (a total of 9 combinations of key and block lengths).
+- The standardized **AES** fixes the block size at **128 bits** and supports three key lengths, which determine the number of rounds:
+	- **AES-128** (128-bit key): $10$ rounds ($11$ round keys)
+	- **AES-192** (192-bit key): $12$ rounds ($13$ round keys)
+	- **AES-256** (256-bit key): $14$ rounds ($15$ round keys)
 
-AES was chosen to replace DES(too week), 3DES(too slow). AES is 5x faster than DES.
-- AES is based on substitution-permutation network, comprising of a series of linked operations.
-- has Two different Steps: *Key Generation* & *The AES Function* (i.e. Rounds)
-- 
+AES was chosen to replace DES (too weak) and 3DES (too slow). AES is roughly 5x faster than DES.
+- AES is based on a **Substitution-Permutation Network (SPN)**, comprising a series of linked operations.
+- It has two main components: **Key Generation (Key Expansion)** and **The AES Function (Rounds)**.
+- The 128-bit input data is arranged into a $4 \times 4$ byte matrix (called the **state**).
+
+##### 1. Key Generation (from the Original Key)
+1. **RotWord (Last Column)**: Take the 4th (last) column of the current key state ($4C_{k,C}$) and perform a cyclic upward byte rotation.
+$$\text{RotWord}\left(\begin{bmatrix} b_0 \\ b_1 \\ b_2 \\ b_3 \end{bmatrix}\right) = \begin{bmatrix} b_1 \\ b_2 \\ b_3 \\ b_0 \end{bmatrix}$$
+
+2. **Whitening / 1st Column ($1C_{k,1}$)**: XOR the 1st column of the current key state ($1C_{k,C}$), the Sub-Byte result, and the Round Constant ($RCON$):
+$$1C_{k,1} = 1C_{k,C} \oplus \text{SubByte}(\text{RotWord}(4C_{k,C})) \oplus RCON$$
+2. **Remaining Columns**: Compute each subsequent column of the new round key by XORing the previous new column with the corresponding column of the current key state:
+	- **2nd Column**: $2C_{k,1} = 1C_{k,1} \oplus 2C_{k,C}$ (where $2C_{k,C}$ is the 2nd column of the current key state)
+	- **3rd Column**: $3C_{k,1} = 2C_{k,1} \oplus 3C_{k,C}$ (where $3C_{k,C}$ is the 3rd column of the current key state)
+	- **4th Column**: $4C_{k,1} = 3C_{k,1} \oplus 4C_{k,C}$ (where $4C_{k,C}$ is the 4th column of the current key state)
+3. Repeat this process for each round to generate all required round keys ($\text{Key}_0$ through $\text{Key}_N$, where $N \in \{10, 12, 14\}$).
+
+##### 2. The AES Function (Rounds)
+Rounds come in three flavors in AES:
+- **Initial Round**: AddRoundKey (XOR state with round $\text{Key}_0$).
+- **Main Rounds** (repeated $N - 1$ times): $\text{SubBytes} \Rightarrow \text{ShiftRows} \Rightarrow \text{MixColumns} \Rightarrow \text{AddRoundKey}$.
+- **Final Round** (round $N$): $\text{SubBytes} \Rightarrow \text{ShiftRows} \Rightarrow \text{AddRoundKey}$ (MixColumns is omitted).
+
+**Round Operations:**
+- **SubBytes (Substitution)**: A non-linear byte-by-byte substitution where each byte in the $4 \times 4$ state matrix is replaced using the predefined AES **S-box** (provides confusion).
+- **ShiftRows (Permutation)**: Cyclically shifts each row of the $4 \times 4$ state matrix to the left by an offset equal to its row index:
+	- Row $0$: shifted by $0$ bytes (unchanged)
+	- Row $1$: shifted left by $1$ byte
+	- Row $2$: shifted left by $2$ bytes
+	- Row $3$: shifted left by $3$ bytes
+- **MixColumns (Diffusion)**: Multiplies each column of the state matrix by a fixed invertible matrix over the finite field $GF(2^8)$, mixing the 4 bytes within each column (omitted in the final round).
+- **AddRoundKey**: Bitwise XORs the $4 \times 4$ state matrix with the $4 \times 4$ round key for the current round ($\text{State} \oplus \text{Key}_i$).
+
+##### 3. Decryption
+Decryption reverses the encryption process using the round keys in reverse order ($\text{Key}_N$ down to $\text{Key}_0$) and applying the inverse operations: **InvShiftRows**, **InvSubBytes**, **AddRoundKey**, and **InvMixColumns** (omitting **InvMixColumns** in the final decryption round).
+
+AES Encryption process:
+![[Pasted image 20261223172342.png|562]]
+
+

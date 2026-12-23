@@ -2,6 +2,30 @@
 title: Distributed Systems
 teacher: Felix Edisa
 ---
+
+
+
+
+
+# You should maybe read the Slides
+fyi: I have been using an outdated ppt and some of the content, specifically the order of chapters is not fully right. ch4 is supposed to be communication 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # CH 01: Introduction
 
  The organization of a (a) centralized, (b) decentralized, and ( c) distributeed system, according to various popular sources.
