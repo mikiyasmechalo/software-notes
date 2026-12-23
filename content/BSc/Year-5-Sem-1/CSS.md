@@ -1087,4 +1087,96 @@ During World War II, most German codes were predominantly based on the Enigma ma
 
 In practice, the two are combined: asymmetric cryptography is used to securely exchange a symmetric key, and the symmetric key is then used for fast bulk encryption (hybrid encryption).
 
-# CH 4: 
+# CH 4: Symmetric Encryption
+The same cryptographic key is used to encrypt and decrypt the message.
+So, the security of a symmetric algorithm rests in the secrecy of the key.
+
+There are two different techniques in Symmetric cryptography:
+1. Stream ciphers - Encrypt the bits of the message one at a time. 
+2. Block ciphers - Take a number of bits and encrypt them as a single unit. 
+	- Blocks of 64 bits are commonly used. 
+	- The Advanced Encryption Standard (AES), uses block sizes with a multiple of 32 bits.
+
+- Usually much faster to execute than asymmetric algorithms.
+- But the main problem with symmetric key algorithms is the Key management.
+	- The key must be exchanged between parties via a secure channel before any encryption can occur.
+
+### Data Encryption Standard (DES)
+Developed by IBM in 1975, widely adopted in 1997 by National Bureau of Standards (now NIST).
+DES is based on: 
+- Symmetric key encryption with block ciphers.
+- Uses the **Feistel Cipher Structure** 
+- Has multiple rounds of encryption.
+- Uses Substitution-Permutation Network (SPN)
+
+##### Feistel Cipher
+Is a framework for building cryptographic algorithms, used by all symmetric block ciphers.
+How does it work?
+- First It takes plaintext $P$ and a secret key $K$.
+- Then, the plaintext block is divided into two halves, $L_0$ and $R_0$.
+- Each two halves of the data pass through $n$ rounds of processing and then combine to produce the ciphertext block.
+- A substitution is performed on the left half of the data, by applying a **Rounding Function**.
+
+##### DES
+Uses a fixed key length of 56.
+- May be susceptible to brute-force attacks (BFA) that have sufficient resources.
+- Encrypts data in blocks of 64-bits.
+- The encryption process consists of multiple rounds of processing of the plaintext.
+- Each round consisting of **Substitution** step followed by a **Permutation** step.
+	- **Permutation** is the process of interchanging of the two halves of the data.
+	- The encryption process is made of two permutations (done with "P-boxes"), which we will call *initial* and *final* permutations.
+- Decryption uses the ciphertext as input to the DES algorithm, then uses the sub keys $K_i$ in reverse order. ($K_{16}$ - $K_1$)
+
+**Encryption** 
+Step 1: Generating the subkeys:
+- The original 64-bit key ($K_{\text{original}}$) is permuted using **PC-1** (Permuted Choice 1), which drops the 8 parity bits and produces a 56-bit key ($K_{\text{updated}}$).
+- Split $K_{\text{updated}}$ into two 28-bit halves: left ($K_{L,0}$) and right ($K_{R,0}$).
+- For each round $i = 1, 2, \dots, 16$:
+	- Apply a **Left Circular Shift** ($LCS_i$) independently to both halves to get $K_{L,i}$ and $K_{R,i}$:
+		- Shift by $1$ bit for rounds $i \in \{1, 2, 9, 16\}$.
+		- Shift by $2$ bits for all other rounds.
+	- Concatenate the two halves ($K_{L,i} \parallel K_{R,i}$) and apply **PC-2** (Permuted Choice 2) to compress and permute the 56 bits into a 48-bit subkey $K_i$.
+	- Carry $K_{L,i}$ and $K_{R,i}$ forward as the input to the next round.
+- After 16 rounds, this yields 16 subkeys ($K_1$ through $K_{16}$), each 48 bits long.
+
+Step 2: Initial Permutation (IP):
+- Take the 64-bit plaintext block $P$ and pass it through the **Initial Permutation ($IP$)** table.
+- Split the permuted 64-bit block into two 32-bit halves: left ($L_0$) and right ($R_0$).
+
+Step 3: 16 Feistel Rounds:
+- For each round $i = 1, 2, \dots, 16$, update the two halves as:
+	- $L_i = R_{i-1}$ 
+	- $R_i = L_{i-1} \oplus f(R_{i-1}, K_i)$ 
+- Inside the round function $f(R_{i-1}, K_i)$:
+	- **Expansion ($E$)**: Expand the 32-bit right half $R_{i-1}$ to 48 bits using the Expansion P-box ($E$).
+	- **Key Mixing ($\oplus$)**: XOR the 48-bit expanded result with the 48-bit subkey $K_i$ to get $E(R_{i-1}) \oplus K_i$.
+	- **Substitution (S-boxes)**: Split the 48-bit result into eight 6-bit blocks and pass each through its corresponding **S-box** ($S_1$ through $S_8$), mapping each 6-bit input to a 4-bit output (32 bits total).
+	- **Permutation ($P$)**: Permute the 32-bit S-box output using the straight **P-box** ($P$) to obtain $f(R_{i-1}, K_i)$.
+
+Step 4: Final Swap and Final Permutation ($IP^{-1}$):
+- After round 16, swap the two halves to form the 64-bit block $R_{16} \parallel L_{16}$.
+- Apply the **Final Permutation ($IP^{-1}$)**, which is the inverse of $IP$, to produce the final 64-bit ciphertext $C$.
+
+### Triple - Data Encryption (3DES)
+Born to solve the too-short key problem with DES, it does this by applying DES three times in a  row to a plaintext.
+A method of encrypting data with 3DES is EDE (encrypt-decrypt-encrypt).
+$$C = E(K_3, D(K_2, E(K_1, P)))$$
+
+**Encryption** 
+Step 1: The message is encrypted with the first 56-bit key, $K_1$.
+Step 2 : The data is decrypted with a second 56-bit key, $K_2$. 
+Step 3 : The data is again encrypted with the third 56-bit key, $K_3$.
+
+The EDE procedure provides encryption with an effective key length of 168 bits.
+Decryption goes in the Opposite direction Decrypt-Encrypt-Decrypt(DED).
+
+### Advanced Encryption Standard (AES)
+AES was initiated through the call for candidate encryption schemes to replace DES by NIST.
+It has a variable block length and key length.
+- It specifies how to encrypt blocks of length 128, 192, 256 bits using keys of 128, 192 or 256 bits.
+- A total of 9 combinations of key and block lengths.
+
+AES was chosen to replace DES(too week), 3DES(too slow). AES is 5x faster than DES.
+- AES is based on substitution-permutation network, comprising of a series of linked operations.
+- has Two different Steps: *Key Generation* & *The AES Function* (i.e. Rounds)
+- 
