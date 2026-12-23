@@ -410,7 +410,7 @@ Responses are typically returned upward. Only in special cases will an upcall be
 
 **Layered Organization with Upcalls** 
 - Lower layers can make upcalls to higher layers. 
-- Used for event notification. 
+- Used for event notification.
 - Example: OS signaling an event (e.g., I/O completion) to an application.
 
 ##### Layered communication protocols
@@ -540,8 +540,7 @@ Because a broker offers a single interface to each application, we now need at m
 **Interceptors** 
 A software construct that will break the usual flow of control and allow other (application specific) code to be executed.
 
-
-## Layered-system architectures
+## Centralized system architectures
 Let's see how distributed systems are actually organized by considering where software components are placed.
 Deciding on software components, their interaction, and their placement leads to an instance of a software architecture, also known as a **system architecture**.
 ##### Simple client-server architecture
@@ -562,9 +561,37 @@ Used in many traditional organizations
 
 ![[Pasted image 20261216151340.png|578]]
 
+### Alternative organizations 
+- **Vertical distribution** - Comes from dividing distributed applications into three logical layers, and running the components from each layer on a different server (machine). 
+- **Horizontal distribution** - A client or server may be physically split up into logically equivalent parts, but each part is operating on its own share of the complete data set. 
+- **Peer-to-peer architectures** - Processes are all equal: the functions that need to be carried out are represented by every process ⇒ each process will act as a client and a server at the same time (i.e., acting as a servant).
+
+##### Structured P2P
+The essence is to make use of a semantic-free index: each data item is uniquely associated with a key, in turn used as an index. Common practice is to use a hash function.
+- key(data item) = hash(data item’s value). 
+- P2P system now responsible for storing (key,value) pairs.
+
+##### Unstructured P2P 
+Each node maintains an ad hoc list of neighbors. The resulting overlay resembles a random graph: an edge ⟨u, v ⟩ exists only with a certain probability $P[⟨u, v ⟩]$. 
+**Searching** 
+- **Flooding**: issuing node u passes request for d to all neighbors. Request is ignored when receiving node had seen it before. Otherwise, v searches locally for d (recursively). May be limited by a Time-To-Live: a maximum number of hops. 
+- **Random walk**: issuing node u passes request for d to randomly chosen neighbor, v . If v does not have d, it forwards request to one of its randomly chosen neighbors, and so on.
+
+### Cloud computing
+Make a distinction between four layers 
+- **Hardware**: Processors, routers, power and cooling systems. Customers normally never get to see these. 
+- **Infrastructure**: Deploys virtualization techniques. Evolves around allocating and managing virtual storage devices and virtual servers. 
+- **Platform**: Provides higher-level abstractions for storage and such. Example: Amazon S3
+- **Application**: Actual applications, such as office suites (text processors, spreadsheet applications, presentation applications). 
+
+**Edge-server architecture** 
+Essence -> Systems deployed on the Internet where servers are placed at the edge of the network: the boundary between enterprise networks and the actual Internet.
+
+Why? Mainly latency and bandwidth: Especially important for certain real-time applications, such as augmented/virtual reality applications.
+
 # CH 3: Processes
 ## Threads
-Although processes form a building block in distributed systems, practice indicates that the granularity of processes as provided by the operating systems on which distributed systems are built is not sufficient.
+Although processes form a building block in distributed systems, practice indicates that the granularity of *processes* as provided by the operating systems on which distributed systems are built is not sufficient.
 Threads offer a finer granularity which makes building distributed applications easier and also gives us better performance.
 
 **Introduction to Processes** 
@@ -574,7 +601,7 @@ To execute a program, an OS creates a number of *Virtual Processors* each one fo
 
 An OS has to ensure that independent processes cannot maliciously affect the correctness of each other's behavior. (It makes the fact that multiple processes may be sharing the CPU and other resources transparent.)
 - Concurrency transparency comes at a price, creating separate address spaces for each process, switching between processes (context switch). 
-- Apart from saving the data as currently stored in various registers (including the program counter and stack pointer), the operating system will also have to modify registers of the Memory Management Unit (MMU) and invalidate address translation caches, such as in the Translation Lookaside Buffer (TLB).
+- During a context switch, Apart from saving the data as currently stored in various registers (including the program counter and stack pointer), the operating system will also have to modify registers of the Memory Management Unit (MMU) and invalidate address translation caches, such as in the Translation Lookaside Buffer (TLB).
 - And if there are more processes than it can hold in memory at a time, it might swap to disk.
 
 **Introduction to Threads** 
@@ -694,7 +721,6 @@ Threads make it possible to retain the idea of sequential processes that make bl
 
 -  We can also use processes instead of threads to organize a server, which has the benefit of protection against accidental access to shared data by the OS. However, if there is a lot of IPC, we may see a performance degradation compared to threads.
 
-# CH 4?
 ## Virtualization
 What is Virtualization? Technology allowing multiple virtual machines (VMs) to share one hardware system.
 - Purpose: resource sharing, improved utilization, and application flexibility.
@@ -828,7 +854,7 @@ A **container** virtualizes the software environment for an application, giving 
 - Linux solves these with three mechanisms:
 	1. **Namespaces** - give each container's processes their own view of identifiers (PID, network, mount points, etc.), isolated from other containers.
 	2. **Union file system** - layers file systems so containers share read-only base layers but get their own writable top layer (efficient).
-	3. **`cgroups`**(control groups) - enforce resource limits (CPU, memory, I/O) on process groups.
+	3. **`cgroups`**(**Control groups**) - enforce resource limits (CPU, memory, I/O) on process groups.
 
 In the end, a container can be thought of an archive of files that are placed somewhere in a filesystem, together with a specific stack of common, shared, existing read-only subdirectories.
 
@@ -891,8 +917,59 @@ Virtualization plays a key role in IaaS. Instead of renting out a physical machi
 - **Transient vs. persistent storage**: Local disk attached to a VM is lost when it stops; persistent data requires attaching external/virtual block storage (mountable like a hard disk, survives restarts, re-attachable to other VMs).
 - **IaaS value proposition**: Lets you build entire distributed systems of networked VMs with configurable resources, accessible over the internet, without owning/maintaining physical hardware.
 
+## Code Migration
+Traditionally, distributed systems mainly focused on passing data. 
+In some cases, passing programs (even while executing) simplifies system design.
 
-# CH 5?
+**Reasons for Migrating Code** 
+- ***Performance***: Move processes from heavily loaded to lightly loaded machines. 
+	- Offload client tasks to servers to reduce network traffic.
+	- Run form-processing logic on clients to minimize server load.
+	- Mobile agents: small programs that move across sites to perform tasks in parallel.
+- ***Resource Optimization***: Migrate VMs to minimize active nodes in data centers. 
+- ***Data Proximity***: Execute code close to data sources (e.g., databases, mobile devices).
+
+# CH 4: Communication
+Low-level layers recap 
+- Physical layer: contains the specification and implementation of bits, and their transmission between sender and receiver 
+- Data link layer: prescribes the transmission of a series of bits into a frame to allow for error and flow control
+- Network layer: describes how packets in a network of computers are to be routed.
+
+For many distributed systems, the lowest-level interface is that of the network layer.
+
+The transport layer provides the actual communication facilities for most distributed systems.
+- TCP: connection-oriented, reliable, stream-oriented communication 
+- UDP: unreliable (best-effort) datagram communication
+
+**Middleware** 
+Is invented to provide common services and protocols that can be used by many applications.
+- A rich set of communication protocols 
+- (Un)marshaling of data, necessary for integrated systems
+- Naming protocols, to allow easy sharing of resources
+- Security protocols for secure communication 
+- Scaling mechanisms, such as for replication and caching
+
+**Types of communication**
+
+**1. Transient versus Persistent Communication**
+- **Transient communication**: The communication server discards a message when it cannot be delivered to the next server or to the receiver. The message exists only while both sender and receiver are executing.
+- **Persistent communication**: A message is stored at a communication server for as long as it takes to deliver it. The sender and receiver do not need to be active at the same time.
+
+**2. Asynchronous versus Synchronous Communication**
+- **Asynchronous communication**: The sender continues executing immediately after submitting a message for transmission (non-blocking).
+- **Synchronous communication**: The sender is blocked until its request is known to be accepted.
+- **Places for synchronization** (where the sender can block):
+	1. **At request submission**: The sender blocks until the message is placed into the local communication buffer or sent to the network.
+	2. **At request delivery**: The sender blocks until the message is delivered to the intended receiver.
+	3. **After request processing**: The sender blocks until the receiver has processed the request and returned a reply.
+
+
+### Client/Server
+
+
+# CH - we don;t care
+
+---
 ## Clients
 **Networked User Interfaces** 
 Two ways client machines provide the means for users to interact with remote servers:
@@ -941,15 +1018,4 @@ n essence, each server is organized in the same way: it waits for an incoming re
 - **Stateless**: keeps no client state (or only soft state with expiry); easy recovery after crash; Web server example. State can be simulated (open/read/close per request) or offloaded to client (cookies). Soft state = server maintains state only for a limited time, then discards it (client must poll after expiry).
 - **Stateful**: keeps persistent client state (e.g., file lock tables); better performance but complex crash recovery (must restore full state). Session state is temporary per user; permanent state lives in databases.  
 
-## Code Migration
-Traditionally, distributed systems mainly focused on passing data. 
-In some cases, passing programs (even while executing) simplifies system design.
-
-**Reasons for Migrating Code** 
-- ***Performance***: Move processes from heavily loaded to lightly loaded machines. 
-	- Offload client tasks to servers to reduce network traffic.
-	- Run form-processing logic on clients to minimize server load.
-	- Mobile agents: small programs that move across sites to perform tasks in parallel.
-- ***Resource Optimization***: Migrate VMs to minimize active nodes in data centers. 
-- ***Data Proximity***: Execute code close to data sources (e.g., databases, mobile devices).
 
