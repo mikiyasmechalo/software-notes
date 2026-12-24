@@ -1223,4 +1223,42 @@ Decryption reverses the encryption process using the round keys in reverse order
 AES Encryption process:
 ![[Pasted image 20261223172342.png|562]]
 
+# CH 4: Asymmetric Encryption
+AKA public key algorithms.
+- It provides a solution to the weakness of symmetric encryption algorithms.
+
+Uses a **pair** of keys which are related mathematically.
+- A message encrypted with one can ONLY be decrypted by the other. 
+- `public key` - is shared with all users.
+- `private key` - is only known by the user.
+
+- The decryption key cannot be calculated from the encryption key and vice versa.
+- The usual key length for asymmetric algorithms ranges from 512 to 2048 bits.
+- Asymmetric algorithms are relatively slower, up to 1000x times slower than symmetric algorithms.
+
+- Asymmetric algorithms design is based on computational problems such as:
+1. Factoring extremely large numbers
+2. Computing discrete logarithms of extremely large numbers
+
+### Diffie-Hellman
+Whitefield Diffie and Martin Hellman developed this algorithm in the 1976, for the purpose of exchanging a secret key securely.
+Its security stems from the difficulty of calculating the discrete logarithms of huge numbers.
+- The protocol allows two users to exchange a secret key over an insecure medium without any prior secrets.
+
+The protocol has two system parameters, p and g.
+- Both are public and may be used by everybody.
+- `p` is a prime number
+- `g` (called a generator) is an integer that is smaller than `p` with the following property:
+	- For every number between `1` and `1-p` inclusive, there is a power `k` of `g` such that, $n=g^k \mod p$.
+
+**STEPS** 
+1. Both users agree on Global Public Elements, i.e. *p is a prime number* and *g primitive root of p*.
+2. `UserA` chooses a random number `A` and sends `UserB` public valued $A' = g^A \mod p$.
+3. `UserB` chooses a random number `B` and sends `UserA` public value $B' = g^B \mod p$.
+4. `UserA` computes $k=(B')^A \mod p$. 
+5. `UserB` computes $k'=(A')^B \mod p$.
+6. Both `k` and `k'` are equal to $g^{(AB)} \mod p$.
+
+- `UserA` and `UserB` now have a shared key `(k = k')` 
+	- An untrusted third-party listening in on the untrusted channel wouldn't be able to figure out the shared secret key because, computing a discrete logarithm of `A'` or `B'` is practically unfeasible).
 
