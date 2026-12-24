@@ -965,6 +965,85 @@ Is invented to provide common services and protocols that can be used by many ap
 
 
 ### Client/Server
+Client/Server computing is generally based on a model of transient synchronous communication: 
+- Client and server have to be active at the time of communication
+- Client issues request and blocks until it receives reply
+- Server essentially waits only for incoming requests, and subsequently processes them
+
+**Messaging** 
+Message-oriented middleware 
+Aims at high-level persistent asynchronous communication: 
+- Processes send each other messages, which are queued 
+- Sender need not wait for immediate reply, but can do other things
+- Middleware often ensures fault tolerance
+
+#### Remote Procedure Call (RPC)
+Communication between caller & callee can be hidden by using procedure-call mechanism.
+
+Operation
+1. Client procedure calls client stub. 
+2. Stub builds message; calls local OS. 
+3. OS sends message to remote OS. 
+4. Remote OS gives message to stub. 
+5. Stub unpacks parameters; calls server. 
+6. Server does local call; returns result to stub. 
+7. Stub builds message; calls OS.
+8. OS sends message to client’s OS.
+9. Client’s OS gives message to stub. 
+10. Client stub unpacks result; returns to client.
+
+Client and server need to properly interpret messages, transforming them into
+machine-dependent representations.
+
+Some assumptions
+- Copy in/copy out semantics: while procedure is executed, nothing can be assumed about parameter values.
+- All data that is to be operated on is passed by parameters. Excludes passing references to (global) data.
+
+#### Message - oriented communication
+**Sockets** 
+
+| Operation | Description                                                                            |
+| :-------- | :------------------------------------------------------------------------------------- |
+| `socket`  | Create a new communication end point                                                   |
+| `bind`    | Attach a local address to a socket                                                     |
+| `listen`  | Tell operating system what the maximum number of pending connection requests should be |
+| `accept`  | Block caller until a connection request arrives                                        |
+| `connect` | Actively attempt to establish a connection                                             |
+| `send`    | Send some data over the connection                                                     |
+| `receive` | Receive some data over the connection                                                  |
+| `close`   | Release the connection                                                                 |
+
+**ZeroMQ** 
+Provides a higher level of expression by pairing sockets: one for sending messages at process P and a corresponding one at process Q for receiving messages. All communication is asynchronous.
+Three patterns
+- Request-reply
+- Publish-subscribe
+- Pipeline
+
+**Message-oriented middleware** 
+Asynchronous persistent communication through support of middleware-level queues. Queues correspond to buffers at communication servers.
+
+| Operation | Description |
+| :-------- | :------------------------------------------------------------------------------------- |
+| PUT | Append a message to a specified queue |
+| GET | Block until the specified queue is nonempty, and remove the first message |
+| POLL | Check a specified queue for messages, and remove the first. Never block |
+| NOTIFY | Install a handler to be called when a message is put into the specified queue |
+
+**Message broker** 
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # CH - we don;t care
