@@ -2,30 +2,6 @@
 title: Distributed Systems
 teacher: Felix Edisa
 ---
-
-
-
-
-
-# You should maybe read the Slides
-fyi: I have been using an outdated ppt and some of the content, specifically the order of chapters is not fully right. ch4 is supposed to be communication 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # CH 01: Introduction
 
  The organization of a (a) centralized, (b) decentralized, and ( c) distributeed system, according to various popular sources.
@@ -38,6 +14,7 @@ There are roughly two views:-
 - **Integrative view**: connecting existing networked computer systems into a larger a system.
 	- when services running on a system need to be made available to users and applications that were not thought of before.
 	- e.g. integrating financial services with project management services in a single organization.
+
 - **Expansive view**: an existing networked computer systems is extended with additional computers.
 	- most often related to the field of distributed systems.
 	-  It entails expanding a system with computers to hold resources close to where those resources are needed.
@@ -95,7 +72,7 @@ Six(the last two added in later books) important goals that should be met to mak
 ### 1. Resource sharing
  - Efficient use of distributed hardware and software resources.
 - Resources can be virtually anything, but typical examples include peripherals, storage facilities, data, files, services, and networks.
-- Many reasons to want this: - Economics, easier to collaborate and exchange information.
+- Many reasons to want this:- Economics, easier to collaborate and exchange information.
 - Resource sharing in distributed systems is also illustrated by the success of file-sharing peer-to-peer networks like BitTorrent.
 - Seamless integration of resource-sharing facilities in a networked environment is also now commonplace. e.g. shared folders over LAN
 
@@ -119,7 +96,7 @@ Six(the last two added in later books) important goals that should be met to mak
 - A general approach is to define services through interfaces using an Interface Definition Language (IDL).
 - *Interoperability* - how well components made by different manufacturers can co-exist by merely relying on each other's services as specified in the common standard.
 - *Portability* - the extent an application developed for a distributed system A can be executed without modification on another system B that implements the same interfaces.
-- an open distributed system should also be *extensible*. (easy to add/replace components.)
+- an open distributed system should also be *extensible*. (easy to add/replace components).
 
 **Policies versus Mechanisms** 
 Policies 
@@ -142,9 +119,9 @@ Mechanisms
 		- a system that goes down for one millisecond every hour has high availability (99.999) but is unreliable.
 		- a system that never crashes but is shut down for 2 specific weeks in august has a 96% availability but is highly reliable.
 	- *Safety*: when a system fails to operate correctly, no catastrophic events happen.
-	- e.g. control systems for a nuclear power plant are required to provide a high degree of safety, since a small failure could be disastrous.
+		- e.g. control systems for a nuclear power plant are required to provide a high degree of safety, since a small failure could be disastrous.
 	- *Maintainability*: how easy a failed system can be repaired. 
-	- a highly maintainable system may also show a high degree of availability, especially maintenance is automatic (easier said than done).
+		- a highly maintainable system may also show a high degree of availability, especially maintenance is automatic (easier said than done).
 
 Traditionally Fault-tolerance has been related to the following 3 metrics:
 1. ***Mean Time To Failure (MTTF)***: The average time until a component fails.
@@ -205,7 +182,6 @@ The key will need to be kept secret by all parties that are authorized to encryp
 
 In an ***asymmetric cryptosystem***, the keys used for encryption and decryption are different. 
 In particular, there is a *public key* PK that can be used by anyone, and a *secret key* SK that is, as its name suggests, to be kept secret. Asymmetric cryptosystems are also called *public-key systems*.
-
 
 **2 Ways to Use Asymmetric Cryptosystems** 
 Encryption and decryption in public-key systems can be used in two, fundamentally different ways:
