@@ -2,7 +2,6 @@
 teacher: Dr. Melak
 Split: MSc
 ---
-
 # Chapter 1: Introduction to Algorithms & Problem Solving
 
 ### 1.1 Fundamentals of Problem Solving

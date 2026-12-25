@@ -1262,3 +1262,169 @@ The protocol has two system parameters, p and g.
 - `UserA` and `UserB` now have a shared key `(k = k')` 
 	- An untrusted third-party listening in on the untrusted channel wouldn't be able to figure out the shared secret key because, computing a discrete logarithm of `A'` or `B'` is practically unfeasible).
 
+**Example**
+Assume `UserA` and `UserB` want to share their key over an insecure TCP/IP medium. They agree on $p = 353$ and $g = 3$.
+1. $p = 353$ and $g = 3$.
+2. `UserA` generates a random number $A = 210$, computes $Pub_A = 3^{210} \mod 353 = 152$, and sends it to `UserB`.
+3. `UserB` generates a random number $B = 86$, computes $Pub_B = 3^{86} \mod 353 = 113$, and sends it to `UserA`.
+4. `UserA` computes $K = (113)^{210} \mod 353 = 111$.
+5. `UserB` computes $K' = (152)^{86} \mod 353 = 111$.
+
+### Rivest, Shamir, Adelman (RSA)
+Invented in 1977.
+Compared to other algorithms it is the easiest to understand and implement.
+- It is a **block cipher** in which the plaintext and ciphertext are integers between 0 and n-1 for some n.
+
+Steps to generate Public and Private keys:
+1. Select two large prime numbers `p` and `q`.
+2. Compute $n = p \times q$.
+3. Compute $\phi(n) = (p-1)\times (q-1)$.
+4. Choose an integer $e$, with the constraints that $1 < e < \phi(n)$ and $\gcd(\phi(n), e) = 1$ ($\phi$ and $e$ are co-primes).
+5. Calculate the private key exponent $d$ as the modular inverse of $e \bmod \phi(n)$, i.e., $e \cdot d \equiv 1 \pmod{\phi(n)}$, or equivalently $d = \frac{1 + K\phi(n)}{e}$ for some integer $K$ that makes $d$ a whole number.
+
+- Both users must know the values of `n` and `e`, and only the receiver knows `d`.
+- The public key in here is `Pub={e, n}` and the private key is `Pvt={d,n}`.
+
+- Encryption and decryption has the `ff` form, for some plaintext `P` and ciphertext block `C`:
+	- $C = P^e \mod n$  - for encryption
+	- $P = C^d \mod n$  - for decryption
+
+**Example**
+Suppose in an RSA cryptosystem, `UserA` uses two prime numbers $p = 13$ and $q = 17$ to generate the public and private keys. If the public key exponent of `UserA` is $e = 35$, what would be the private key set?
+1. $p = 13$ and $q = 17$.
+2. $n = p \times q = 13 \times 17 = 221$, so the public key is $\{35, 221\}$.
+3. $\phi(n) = (p - 1)(q - 1) = 12 \times 16 = 192$.
+4. $35 \cdot d \equiv 1 \pmod{192} \implies d = \frac{1 + 2(192)}{35} = 11$, so the private key is $\{11, 221\}$.
+
+### Hashing Algorithm
+A mechanisms used for data integrity assurance.
+Based on a one -way mathematical function, that is relatively easy to compute but harder to reverse.
+**Hash function** 
+- A one way function that accepts *input data* and produces a **fixed-length** digest (fingerprint) of the **input data**. (Typo on the slides say "output data", which makes 0 sense, maybe "as the output data" makes sense since the fingerprint is the output)
+- The digest is *cryptographically strong*:
+	- It is impossible to recover input data from its digest. 
+	- If the input data changes just a little, the digest (fingerprint) changes substantially in what is called an **avalanche effect**.
+
+Hashing only prevents the message from being changed accidentally. 
+- That is, by a communication error!
+- They cannot ensure that data was not deliberately changed.
+
+Well known Hash Functions:
+- Message Digest 5 (MD5)
+- Secure Hash Algorithm (SHA -> SHA1 - 160bit, SHA2 -> SHA256, 384, 512, SHA3)
+- Hash-Based Message Authentication Code (HMAC) 
+- Whirlpool
+
+Three basic characteristics of Hash functions:
+1. Secure - non-reversible function
+2. Fixed size hash-value
+3. Unique hash-value
+
+##### Applications of Hashing Algorithms
+- Data Integrity - to verify the integrating of data by comparing hash values before or after transmission or storage.
+- Digital Signatures - hash functions are used to generate a hash, which is then signed with a private key.
+- Password Hashing - to store passwords securely. (Even if a user finds the hash, hard to reverse)
+- Blockchain  - linking blocks together and ensuring the integrity of the entire chain.
+- Data deduplication - to identify and eliminate duplicate data(same hash) in storage.
+
+#### Secure Hash Algorithm
+Developed by NSIT in 1994, first version was SHA-1.
+- It takes a message of less than $2^{64}$ and produces a 160-bit message digest(hash).
+- Designed similarly to MD5 but is slower than MD5.
+
+| Parameter               | SHA-1      | SHA-224    | SHA-256    | SHA-384     | SHA-512     | SHA-512/224 | SHA-512/256 |
+| :---------------------- | :--------- | :--------- | :--------- | :---------- | :---------- | :---------- | :---------- |
+| **Message Size**        | $< 2^{64}$ | $< 2^{64}$ | $< 2^{64}$ | $< 2^{128}$ | $< 2^{128}$ | $< 2^{128}$ | $< 2^{128}$ |
+| **Word Size**           | 32         | 32         | 32         | 64          | 64          | 64          | 64          |
+| **Block Size**          | 512        | 512        | 512        | 1024        | 1024        | 1024        | 1024        |
+| **Message Digest Size** | 160        | 224        | 256        | 384         | 512         | 224         | 256         |
+| **Number of Steps**     | 80         | 64         | 64         | 80          | 80          | 80          | 80          |
+| **Security**            | 80         | 112        | 128        | 192         | 256         | 112         | 128         |
+
+#### SSL and TLS
+Netscape originally developed Secure Socket Layer (SSL) - and was accepted by the WWW as the standard for authenticated and encrypted communications between clients and servers.
+- SSL is application/protocol independent.
+- It negotiates encryption keys and authenticate the server before data is exchanged by the higher-level application.
+
+The SSL Handshake Protocol consists of two phases: 
+1. **Server authentication**: The client and server agree on the protocol version and cipher suite, and the server sends its digital certificate so the client can verify the server's identity and establish a shared session key.
+2. **Optional client authentication**: If requested by the server, the client sends its own digital certificate and proves ownership of its private key so the server can verify the client's identity before exchanging encrypted data.
+
+#### Digital Signature
+Uses an advanced mathematical technique to check the authenticity and integrity of digital messages and documents.
+Two goals:
+1. Assure the message truly came from the claimed sender (non-repudiation)
+2. Assure the recipient that the message was not altered in transit.
+
+Commonly used for: 
+- Financial transactions
+- E-mail service providers
+- Software distribution
+
+#### Public Key infrastructure (PKI)
+Can be used as a framework for security services such as encryption, authentication and non-repudiation.
+- When public key are exchanged, their authentication must be guaranteed.
+- Since a potential attacker could intercept the communication and replace the PK with his own.
+	- A mechanism is needed to verify relation between PK and the person using that key.
+	- It is important to securely obtain the public key.
+
+There are two non-scalable solutions to this problem:
+1. Exchanging the public keys out-of-band or over a secure channel
+	- Telephone or regular mail, or over a secure and already protected channel.
+2. Exchanging the public keys over an insecure channel
+	- The received keys have to be verified out-of-band.
+	- By reading the key back over the telephone to the sending party.
+
+- Both approaches are rather cumbersome in practice and do not scale.
+
+Another problem is that public-key exchanges must be made between any two communicating parties. 
+- If $n$ number of parties need to communicate with each other, the number of PK exchanges increases as $n\times(n-1)$.
+
+**Pretty Good Privacy (PGP)** - one solution to the above problem.
+- Based on public-key cryptography and uses digital signing of public keys.
+- PGP was designed to provide all 4: Privacy, Integrity, Authentication and non-repudiation.
+
+***PGP Encryption***
+1. The message is hashed using a hashing function to create a *digest*.
+2. The digest is encrypted (signed) using the **sender's private key** to form a signed digest, which is then appended to the original message.
+3. The original message and signed digest are encrypted using a one-time **secret (session) key** created by the sender.
+4. The secret key is encrypted using the **receiver's public key**.
+5. Both the encrypted secret key and the encrypted combination of message and signed digest are sent together.
+
+***PGP Drawbacks*** 
+- Administrative difficulty
+- Compatibility issues: parties may use distinct PGP
+- Complexity
+
+*Solution*? -> use a trusted **third-party cryptographic protocol**. (Better scaling and management)
+The PKI relies on the concept of a trusted third-party.
+Trusted third party and the associated enrollment protocol combine to form a method that enables scalability.
+The use of a trusted third-party protocol is based on the digital signing of PKs.
+1. One central authority signs all the PKs, and everybody trusts it.
+2. The authority’s PK is distributed among the users, who can use it to verify the signatures on public keys of other users.
+
+How to make sure the trust is mutual? 
+- All end users enroll with the CA; that is, they submit their names and public keys to the CA.
+
+**Phase 1**: Displays a network in which each entity has a pair of asymmetric cryptographic keys, a public and a private key.
+1. Both the Sender (**S**) and Receiver (**R**) get the CA's public key so they can verify certificates signed by the CA.
+2. Both **S** and **R** send their own public keys to the CA to be certified.
+
+**Phase 2**: the CA verifies the submit information, & if it is verified to be correct:
+1. The CA signs the submitted public keys with its private key.
+2. The signed documents (their names, and Pks together with the CA's signature) are sent back to the end users.
+
+**Phase 3**: the users can establish point -to- point link by exchanging their signed Pks.
+1. S & R can mutually exchange keys over an untrusted network
+2. They use the CA's digital signature as the protection mechanism in the exchange.
+
+**PKI Toplologies of Trust** 
+1. Single root CA
+	- Simple but has single point of failure
+	- Not suitable for large-scale deployments.
+2. Hierarchical CA
+	- CAs can issue certificates to both end users and subordinate CAs. 
+	- Subordinate CAs can in turn, issue certificates to end users and other CAs.
+	- More scalable and managable.
+	- But more difficult to find the certification path.
+
