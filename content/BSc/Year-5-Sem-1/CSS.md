@@ -468,74 +468,6 @@ Attacks in network are two
 		3. *Modiﬁcation*: a legitimate message is altered, delayed or reordered.
 		4. *DoS*: prevents or inhibits the normal use or management of communications facilities, or the disruption of an entire network.
 
-# CH 2 PT-2?: Authentication & Access Control (G) (AI Summary)
-### Core Fundamentals and Terminology
-Access control is the process of granting or denying resources or services on a computer system or network.
-
-* **Access Control Process Steps**
-	* **Identification:** User claims an identity (e.g., entering a username).
-	* **Authentication:** System validates the credential to verify identity (e.g., checking a password).
-	* **Authorization:** System grants permission to take specific actions or log in.
-	* **Access:** Control is transferred, allowing the user to interact with specific permitted resources.
-
-* **Core Components**
-	* **Subject:** The entity requesting access (user, process).
-	* **Object:** The resource being protected (file, database, device).
-	* **Operation:** The specific action attempted (read, write, execute).
-
-* **Access Control Roles**
-	* **Owner:** Person responsible for data classification, determining security levels, and delegating administrative duties.
-	* **Custodian:** Administrator tasked with day-to-day security maintenance, assigning settings, and reviewing access records.
-	* **End User:** Person accessing data to perform job duties; must adhere to organizational policies.
-
-### Authentication Factors and Biometrics
-Authentication relies on three primary factors:
-* **Something you know:** Passwords, PINs.
-* **Something you have:** Smart cards, physical hardware tokens.
-* **Something you are:** Biometrics such as fingerprint, iris/retina scan, voice, or hand geometry.
-
-Biometric performance is measured using three key metrics:
-* **False Acceptance Rate (FAR):** Percentage of unauthorized users incorrectly granted access.
-* **False Rejection Rate (FRR):** Percentage of legitimate users incorrectly denied access.
-* **Crossover Error Rate (CER):** The point where FAR and FRR are equal; a lower CER indicates a more accurate biometric system.
-
-### Access Control Models
-##### 1. Mandatory Access Control (MAC)
-Access is enforced by a central authority using predefined system policies and security labels rather than individual owner preference. Subjects are assigned clearances and objects are assigned classifications (e.g., Unclassified < Confidential < Secret < Top Secret).
-* **Bell-LaPadula Model (Confidentiality):**
-	* *Simple Security Property:* No Read Up (a subject cannot read data at a higher classification).
-	* *Property (Star Property):* No Write Down (a subject cannot write data to a lower classification, preventing high-clearance data leaks).
-* **Biba Model (Integrity):**
-	* *Simple Integrity Property:* No Read Down (prevents reading lower-integrity data that could corrupt high-integrity processing).
-	* *Integrity Property:* No Write Up (prevents low-integrity subjects from modifying higher-integrity objects).
-* **Chinese Wall Model:** Prevents conflicts of interest by dynamically isolating access across competing domains.
-* **Lattice-Based Access Control (LBAC):** Uses mathematical lattice structures to handle complex combinations of labels and compartments.
-* **Real-world implementation:** SELinux uses labels and contexts to enforce MAC policies.
-##### 2. Discretionary Access Control (DAC)
-The owner of the resource has full discretion to grant, deny, or delegate access privileges.
-* **Mechanisms:** Uses Access Control Lists (ACLs) to map users/groups to specific privileges (e.g., Windows NTFS, Linux `chmod`/`chown`, Google Drive file sharing).
-* **Vulnerabilities:** Susceptible to Trojan horses (malicious software inheriting user permissions), privilege creep, excessive permission propagation, and lack of centralized governance.
-
-##### 3. Role-Based Access Control (RBAC)
-Permissions are bound directly to job functions (roles), and users are assigned to roles.
-* **NIST RBAC Reference Model:**
-* *Core RBAC:* Foundational mappings between users, roles, permissions, and active sessions.
-* *Hierarchical RBAC:* Adds role inheritance (e.g., Senior Analyst automatically inherits permissions of Junior Analyst).
-* *Constrained RBAC:* Implements Separation of Duties (SoD)—both Static (mutually exclusive role assignments) and Dynamic (cannot activate both roles simultaneously in one session).
-* *Symmetric RBAC:* Enables bidirectional inheritance between users and roles.
-
-##### 4. Rule-Based (RuBAC) and Attribute-Based (ABAC) Access Control
-* **RuBAC:** System-wide rules determine access based on conditions set by administrators (e.g., restricting logins strictly between 08:00 and 18:00).
-* **ABAC:** Evaluates granular attributes across four dimensions: **Subject** (user department, clearance), **Resource** (file type, sensitivity), **Action** (read, modify), and **Environment** (time of day, network subnet, device health).
-
-### Best Practices for Access Control
-* **Principle of Least Privilege (PoLP):** Grant users the bare minimum access rights required to execute their job duties, paired with regular permission audits and just-in-time access.
-* **Separation of Duties (SoD):** Split critical operations across multiple individuals (e.g., one person requests payment, another approves it) to reduce fraud and administrative overreach.
-* **Job Rotation:** Move individuals through different roles periodically to uncover unauthorized behavior and eliminate single points of failure.
-* **Implicit Deny:** Any access attempt that is not explicitly permitted is automatically denied.
-* **Zero Trust Architecture (ZTA):** Assumes breach; enforces continuous identity verification, device validation, and strict micro-segmentation.
-* **Network Segmentation & ACLs:** Use firewalls, VLANs, and ACLs to isolate critical systems (e.g., blocking direct web-server connections to core database layers).
-
 # CH 3: Cryptography
 **Cryptography** - is the science of writing or reading a coded message.
 - it is the basic building block on which security principles such as the **CIA** are built on.
@@ -1223,7 +1155,7 @@ Decryption reverses the encryption process using the round keys in reverse order
 AES Encryption process:
 ![[Pasted image 20261223172342.png|562]]
 
-# CH 4: Asymmetric Encryption
+# CH 5: Asymmetric Encryption
 AKA public key algorithms.
 - It provides a solution to the weakness of symmetric encryption algorithms.
 
@@ -1418,13 +1350,51 @@ How to make sure the trust is mutual?
 1. S & R can mutually exchange keys over an untrusted network
 2. They use the CA's digital signature as the protection mechanism in the exchange.
 
-**PKI Toplologies of Trust** 
+**PKI Topologies of Trust** 
 1. Single root CA
 	- Simple but has single point of failure
 	- Not suitable for large-scale deployments.
 2. Hierarchical CA
 	- CAs can issue certificates to both end users and subordinate CAs. 
 	- Subordinate CAs can in turn, issue certificates to end users and other CAs.
-	- More scalable and managable.
+	- More scalable and manageable.
 	- But more difficult to find the certification path.
+
+
+
+# CH 6: Authentication & Access Control
+Access control is the process of granting or denying resources or services on a computer system or network.
+
+**Access Control Steps** 
+- **Identification** - A priori process of identifying the availability of entity. (e.g. Entering a username) -> considered "Public" info
+- **Authentication** - The process of verifying the identity of the subject by comparing one or more factors against the database of valid identities. - Considered "Private" info
+	- Identification and authentication are always together as a single two-step process.
+- **Authorization:** System grants permission to take specific actions or log in.
+* **Access:** Control is transferred, allowing the user to interact with specific permitted resources.
+
+For authentication to take place, the user must be first registered. STEPS:
+1. The applicant applies for RA(registration authority) to become subscriber of the CSP (credential service provider)
+2. CSP engages in exchanging electronic credentials and tokens.
+	- Token - encrypted password or keys or other
+	- Credential - DS(data structure) that binds identity info and other attributes to a token possessed by a subscriber.
+3. Registration confirmation is carried out.
+
+After registration -> Authentication -> Authorization.
+- The party to be authenticated is called a **Claimant**. 
+- The party verifying that identity is called a **Verifier**.
+
+Authentication Process Steps:
+1. Claimant demonstrates possession and control of a token to the verifier.
+2. Verifier verifies the claimant is the subscriber named in the corresponding credential,
+	- The verifier passes on an assertion about the identity of the subscriber to the RP (relaying party), the assertion includes information about a subscriber.
+3. The RP uses the authenticated information provided by the verifier to make access control and authorization decisions.
+
+![[Pasted image 20261230091015.png|637]]
+Fig: E-Authentication Architectural model
+
+Authentication relies on three primary factors:
+* **Something you know:** Passwords, PINs.
+* **Something you have:** Smart cards, physical hardware tokens.
+* **Something you are:** Static Biometrics such as fingerprint, iris/retina scan, or hand geometry.
+* **Something only you can do**: voice pattern, hand
 
