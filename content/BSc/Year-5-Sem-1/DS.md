@@ -1007,6 +1007,160 @@ Asynchronous persistent communication through support of middleware-level queues
 | NOTIFY | Install a handler to be called when a message is put into the specified queue |
 
 **Message broker** 
+Message queuing systems assume a common messaging protocol. That all apps agree on a message format.
+Broker handles app heterogeneity in an MQ system:
+- Transforms incoming messages to target format
+- Often acts as an app gateway
+- May provide subject-based routing capabilities (i.e. Pub-sub capabilities)
+e.g. AQMP(advanced message -queuing Protocol)
+
+**Application level multicasting** 
+- Organizes nodes of a distributed system into an overlay network and use that network to disseminate data.
+	- Often a tree, leading to unique paths
+	- Alternatively, a mesh network, requiring a form of routing
+
+*Basic approach to building a multicast distribution tree* 
+1. Initiator generates a multicast identified `mid`.
+2. Lookup `succ(mid)`, the node responsible for `mid`.
+3. Request is routed to `succ(mid)`, which will become the root.
+4. If `P` wants to join, it sends a `join` request to the root.
+5. When request arrives at `Q`:
+	- `Q` has not seen a join request before(not on the tree yet) -> it becomes a forwarder; `P` becomes a child of `Q`, join requests continue to be forwarded. (Q joins the tree purely to relay messages)
+	- `Q` knows about the tree ->`P` becomes child of `Q`, no need to forward join request any more.
+
+Metrics:
+![[Pasted image 20261230151113.png]]
+- Link Stress - how often does an ALM message cross the same physical link? Example: message from A to D needs to cross ⟨Ra, Rb⟩ twice(see the ALM cost calculation below).
+- **Stretch** measures how much **longer (slower)** it is to send a message through the **overlay (ALM) path** compared to sending it directly over the **underlying physical network** (the shortest path through the routers).
+$$\text{Stretch} = \frac{\text{Delay of ALM-level path}}{\text{Delay of network-level path}}$$
+An ideal stretch is $1$ (meaning the overlay adds zero extra delay).
+
+Example (from $B$ to $C$)
+1. **Network-level path (direct shortest path through routers):**
+   If $B$ sends directly to $C$ over the Internet, the shortest route is:
+   $$B \to R_b \to R_d \to R_c \to C$$
+   $\text{Delay} = 1 + 40 + 5 + 1 = 47$ 
+2. **ALM-level path (following the thick black overlay lines):** In the overlay tree, $B$ is not directly connected to $C$. The message must follow the overlay hops $B \to E \to D \to C$, where each overlay hop still has to travel over the physical routers underneath:
+	- **$B \to E$:** $B \to R_b \to R_a \to R_e \to E = 1 + 7 + 30 + 1 = 39$
+	- **$E \to D$:** $E \to R_e \to R_c \to R_d \to D = 1 + 20 + 5 + 1 = 27$
+	- **$D \to C$:** $D \to R_d \to R_c \to C = 1 + 5 + 1 = 7$ $$\text{Total ALM delay} = 39 + 27 + 7 = 73$$
+3. **Result:** 
+   $\text{Stretch} = \frac{73}{47} \approx 1.55$ 
+   This means sending from $B$ to $C$ via the ALM overlay takes about $1.55\times$ as long as sending it directly over the physical network.
+
+**Flooding** 
+- `P` simply sends a message `m` to each of its neighbors and each neighbor will then will forward that message, except to `P` & only if it had not seen `m` before.
+- A variation: Let `Q` forward a message with a certain probability `pflood` , possibly even dependent on its own number of neighbors (i.e., node degree) or the degree of its neighbors.
+
+**Epidemic Protocols** 
+Assume there are no write - write conflicts:
+- Update operations are performed by a single server.
+- A replica passes updated state to only a few neighbors.
+- Update propagation is lazy, i.e. not immediate
+- Eventually, each update should reach every replica
+
+*Two forms of epidemics* 
+- **Anti-entropy** - each replica regularly chooses another replica at random and exchanges state differences, leading to identical states afterwards.
+	- Principle operations: A node P selects another node Q from the system at random.
+		- **Pull** - P only pulls in new updates from Q
+		- **Push** - P only pushes its own updates to Q
+		- **Push-Pull** - P and Q send updates to each other. (takes O(log N)) rounds to disseminate updates to all N nodes. 
+- **Rumor spreading** - a replica which has just been updated (`S`) (i.e., has been contaminated), tells several other replicas about its update (contaminating them as well)
+	 - If a server is contacted to which the update has already propagated, `S` stops contacting other servers with probability $p_{stop}$.
+
+**A lot of equations here for anti entropy and rumor that I don't think will come up in tests so I am skipping them, page 43-46** 
+
+**Deleting Values** 
+Problem - we cannot remove an old value from a server and expect the removal to propagate instead, mere removal will be undone in due time using epidemic algorithms.
+
+Solution - Removal has to be registered as a special update by inserting a *data certificate*.
+- When to remove the death certificate? 2 Methods:
+	1. Run a global algorithm to detect weather the removal is known everywhere and then collect the certificates.
+	2. Assume death certificates propagate in finite time, and associated a maximum lifetime for a certificate (risks it not reaching all servers)
+
+# CH 5 - Coordination
+### Physical Clocks
+Problem: sometimes we need the exact time not just an ordering.
+Solution: universal coordinated time (UTC)
+- Based on the number of transitions per second of the cesium 133 atom.
+
+**Precision($\pi$)** - the deviation between two clocks on any two machines.
+$$\forall t, \forall p, q : |C_p(t) - C_q(t)| \leq \pi$$
+with $C_p(t)$ - the computed clock time of machine $p$ at UTC time $t$.
+
+**Accuracy** In the case of accuracy, we aim to keep the clock bound to a value $\alpha$:
+$$\forall t, \forall p : |C_p(t) - t| \leq \alpha$$
+
+**Synchronization**:
+- *Internal synchronization*: keep clocks precise 
+- *External synchronization*: keep clocks accurate
+
+**Clock Drift** 
+- A clock comes specified with its maximum clock drift rate $\rho$. - Clock specification.
+- $F(t)$ denotes oscillator frequency of the hardware clock time $t$.
+- $F$ is the clocks ideal (constant) frequency - up to spec.
+	- $\forall t:(1-\rho)\leq \frac{F(t)}{F}\leq(1+\rho)$ 
+
+By using hardware interrupts we couple a software clock to the hardware clock, and thus also its clock drift rate:
+- $\forall:1-\rho \leq \frac{dC_p(t)}{dt}\leq1+\rho$ 
+
+**Detecting and adjusting incorrect times (NTP):**
+- **Getting time from a timeserver ($S$):** Client ($C$) sends a request at $T_1$; $S$ receives it at $T_2$, replies at $T_3$, and $C$ receives the reply at $T_4$.
+- **Assumption (symmetric delay):** Request and response take roughly the same time: $\delta T_{req} = T_2 - T_1 \approx T_4 - T_3 = \delta T_{res}$.
+- **Relative clock offset ($\theta$):** How much $C$ needs to adjust its clock to match $S$:
+$$\theta = T_3 + \frac{(T_2 - T_1) + (T_4 - T_3)}{2} - T_4 = \frac{(T_2 - T_1) + (T_3 - T_4)}{2}$$
+- **Estimated one-way delay ($\delta$):** Half the round-trip time excluding server processing:
+$$\delta = \frac{(T_4 - T_1) - (T_3 - T_2)}{2}$$
+- **NTP selection:** Collect multiple $(\theta, \delta)$ pairs and pick the $\theta$ with the **minimal** delay $\delta$ (lowest network congestion/asymmetry gives the most accurate offset).
+
+Skipped: Reference broadcast synchronization
+
+**The Happened-before relationship** 
+Issue: usually what really matters is that processes agree on the order in which events occur.
+- If a and b are two events of the same process and a comes before b, then $a \rightarrow b$ 
+- If a is the sending of the message and b is the receipt, then $a \rightarrow b$ 
+- If $a \rightarrow b$ and $b \rightarrow c$, then $a \rightarrow c$ 
+
+This introduces a partial ordering of events in a system with concurrent processes.
+
+**Logical clocks** 
+Problem: how do we maintain a global view of the system's behavior that is consistent with the happened- before relation?
+Solution: attach a timestamp $C(e)$ to each event $e$, satisfying the following properties:
+- P1 - if $a$ and $b$ are two events in the same process and $a \rightarrow b$, then we demand that $C(a)\lt C(b)$.
+- P2 - If $a$ corresponds to sending a message $m$, and $b$ is the receipt of that message, then also $C(a) \lt C(b)$.
+
+**Lamport(scalar) clocks** (type of logical clocks)
+How to attach a timestamp to an event when there’s no global clock? -> maintain a consistent set of logical clocks, one per process. 
+
+Each process $P_i$ maintains a local counter $C_i$ and adjusts it as follows:
+1. For each new event that takes place within $P_i$, $C_i$ is incremented by $1$.
+2. Each time a message $m$ is sent by process $P_i$, the message receives a timestamp $ts(m) = C_i$.
+3. Whenever a message $m$ is received by a process $P_j$, $P_j$ adjusts its local counter $C_j$ to $\max\{C_j, ts(m)\}$, and then executes step 1 (increments $C_j$ by $1$) before passing $m$ to the application.
+
+- Property P1 is satisfied by (1); Property P2 by (2) and (3). 
+- It can still occur that two events happen at the same time. We can avoid this by breaking ties through process IDs.
+
+Consider three processes with event counters operating at different rates, (larger overrides smaller ones)
+![[Pasted image 20261230165353.png|425]]
+
+Logical clocks can be implemented in a middleware between the network and application layer.
+
+**Example: Totally Ordered Multicast**
+- **Problem:** All replicas must apply concurrent updates in the **exact same order**, otherwise they diverge.
+	- e.g., Initial balance = $\$1000$. $P_1$ adds $\$100$, $P_2$ adds $1\%$.
+	- Order $(P_1, P_2) \to (1000 + 100) \times 1.01 = \$1111$.
+	- Order $(P_2, P_1) \to (1000 \times 1.01) + 100 = \$1110$.
+- **Solution (using Lamport clocks):** *(Assumes reliable, FIFO communication, with ties broken by process IDs)* 
+  1. **Send & Sort:** When $P_i$ sends a timestamped message $m_i$ to all processes (including itself), each receiver places $m_i$ into its local queue, **sorted by timestamp**.
+  2. **Acknowledge:** Upon receiving $m_i$, a process broadcasts an acknowledgment (ACK) to everyone else.
+  3. **Deliver when safe:** A process $P_j$ only delivers $m_i$ to the application when:
+     - $m_i$ is at the **head** (lowest timestamp) of its queue, **AND** 
+     - It has received a message (or ACK) with a **larger timestamp** from **every other process** $P_k$.
+- **Why this works:** Because communication is FIFO, once $P_j$ sees a newer timestamp from every process, it knows no older message (with timestamp $< ts(m_i)$) can still arrive later. Everyone therefore delivers messages in the exact same timestamp order.
+
+**Vector Clocks** (type of logical clocks)
+Lamport’s clocks do not guarantee that if $C(a) \lt C(b)$ that a *causally preceded* b.
+con
 
 
 
@@ -1072,5 +1226,4 @@ n essence, each server is organized in the same way: it waits for an incoming re
 **Stateless vs. stateful servers** 
 - **Stateless**: keeps no client state (or only soft state with expiry); easy recovery after crash; Web server example. State can be simulated (open/read/close per request) or offloaded to client (cookies). Soft state = server maintains state only for a limited time, then discards it (client must poll after expiry).
 - **Stateful**: keeps persistent client state (e.g., file lock tables); better performance but complex crash recovery (must restore full state). Session state is temporary per user; permanent state lives in databases.  
-
 

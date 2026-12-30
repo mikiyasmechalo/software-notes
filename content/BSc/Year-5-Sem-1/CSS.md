@@ -1361,7 +1361,6 @@ How to make sure the trust is mutual?
 	- But more difficult to find the certification path.
 
 
-
 # CH 6: Authentication & Access Control
 Access control is the process of granting or denying resources or services on a computer system or network.
 
@@ -1395,6 +1394,249 @@ Fig: E-Authentication Architectural model
 Authentication relies on three primary factors:
 * **Something you know:** Passwords, PINs.
 * **Something you have:** Smart cards, physical hardware tokens.
-* **Something you are:** Static Biometrics such as fingerprint, iris/retina scan, or hand geometry.
-* **Something only you can do**: voice pattern, hand
+* **Something you are:** *Static Biometrics* such as fingerprint, iris/retina scan, or hand geometry.
+* **Something you can do**: *Dynamic Biometrics* like voice pattern, handwriting and typing rhythm.
+
+Biometric performance is measured using three key metrics:
+* **False Acceptance Rate (FAR):** Percentage of unauthorized users incorrectly granted access.
+* **False Rejection Rate (FRR):** Percentage of legitimate users incorrectly denied access.
+* **Crossover Error Rate (CER):** The point where FAR and FRR are equal; a lower CER indicates a more accurate biometric system.
+
+### Ways of Authentication
+##### 1. Password based authentication
+- Every system requires `UserID` + `password`.
+- The Password serves to authenticate the ID of the individual logging in.
+- `UserID` provides security by determining whether the user is authorized is authorized to gain access to a system, by determining the privileges of the user.
+- The ID is used in what is referred to as "discretionary access control".
+
+**Hashed password and Salt value** 
+To load a new password into a system, the user selects a password.
+- Then the password is combined with a fixed length salt value.
+- Salt can be
+	1. Related to the time at which the password is assigned to the user - older impl.
+	2. Use a Pseudorandom number - modern implementations
+- The `password + salt` serves as input to a hash algorithm to produce a fixed length hash code/password.
+- The hash is then stored together with a plaintext copy of the salt in the password file for the `UserID`.
+- For authentication we use the `UserID` to find the salt and hashed password and compare the `input password + salt` hash value to the stored hash value.
+##### 2. Token-Based authentication
+Token - an object that a user possesses for the purpose of user authentication. e.g. electronic keycards, memory cards, smart cards, physical keys.
+
+The most commonly used:
+**Memory card** - can store but not process data. e.g. a bank card with a magnetic stripe.
+- The magnetic stripe can only store a simple security code, which can be read with a reader.
+- Memory card + Other security mechanism like a PIN provides a greater security than just a password.
+- Issues: requires special reader, token loss(physical), user dissatisfaction(inconvenient).
+
+**Smart card** - contains within it an entire microprocessor.
+`μP = processor + memory + I/O port` 
+Modern Smartcard incorporate special circuit for cryptographic operation. such as:
+1. To speed the task of encoding and decoding messages. 
+2. Generating digital signatures to validate the information transferred.
+
+Includes Three kind of memories. 
+1. Read-only memory (ROM): the card number and the cardholder’s name 
+2. Electrically erasable programmable ROM (EEPROM): holds application data and programs 
+3. Random access memory (RAM): holds temporary data generated when applications are executed.
+##### 3. Biometrics-Based Authentication
+Attempts to authenticate an individual based on his or her unique characteristics.
+- Fingerprints, geometry of hand, facial characteristics, retinal pattern - static X-stics
+- Voiceprint, signature, body movement, - dynamic X-stics
+
+- Biometrics is both more complex and expensive compared to passwords.
+- User identification using biometrics includes:
+	- Verification - analogous to logging in using memory card or smart card with a pin.
+	- Identification - the individual uses the biometric sensor but presents no additional information.
+		- The system then compares the presented template with the set of stored templates.
+
+### Access Control
+Is any hardware, software, or organizational administrative policy or procedure that grants or restricts access, monitors and records attempts to access, identifies users attempting to access, and determines whether access is authorized.
+Access control is not only about users access. it also governs programs, processes, and other active **subjects** accessing files, data, and passive **objects**.
+
+##### Types of AC
+Note: the same security control can belong to multiple categories at once depending on what aspect of it you're looking at.
+"Violation" = unwanted or unauthorized activity
+1. **Preventative AC** - to stop unwanted or unauthorized activity from occurring. e.g. locks, alarm systems, security cameras
+2. **Deterrent AC** - to discourage the violation of security policies. - Exact consequences in the event of an attempted or successful violation. e.g. Login warning banners, Visible security cameras, "no trespassing signs", Security guards
+3. **Detective AC** - to discover a Violation after the fact. e.g. reviewing security camera footage, violation reports, incident investigations.
+4. **Corrective AC** - deployed to restore systems to normal after Violation. Usually simple like terminating access or rebooting. e.g. IDS, antiviruses, business continuity planning etc.
+5. **Recovery AC** - deployed to repair or restore resources, functionality after a Violation. More advanced than corrective. e.g. backups, failover/redundant systems, disaster recovery plans, database shadowing.
+6. **Administrative AC** - policies defined by an Org to implement and enforce overall AC, e.g. security policies, separation of duties, background checks, security awareness training.
+7. **Logical and technical AC** - hardware and software mechanisms to manage AC and provide protection for those resources and systems. e.g. firewalls, encryption, passwords, biometrics, access control lists (ACLs), IDS/IPS.
+8. **Physical access control** - physical barriers deployed to prevent direct contact with systems. e.g. fences, locks, mantraps, security guards, badge readers, locked server rooms.
+
+##### Access control policies
+Can be embedded in an authorization database, dictate what types of access are permitted under what circumstances, and by whom. 4 Groups:
+1. **Discretionary access control (DAC)** - Based on the identity of the requestor and on access rules stating what requestors are (or are not) allowed to do. e.g. google drive
+2. **Mandatory access control (MAC)** - Based on comparing *security labels* (which indicate how sensitive or critical system resources are) with *security clearances* (which indicate which system entities are eligible to access certain resources). (e.g., Unclassified < Confidential < Secret < Top Secret).
+3. **Role-based access control (RBAC)** - based on the roles that users have within the system and on rules stating what accesses are allowed to users in given roles.
+4. **Attribute-based access control (ABAC)** - based on attributes of the user, the resource to be accessed, and current environmental conditions. 
+	- Evaluates granular attributes across four dimensions: **Subject** (user department, clearance), **Resource** (file type, sensitivity), **Action** (read, modify), and **Environment** (time of day, network subnet, device health).
+
+**Subject, Object and Access rights** 
+Basic ACL(Access Control List) systems define three classes of subject, with different access rights for each class:
+- **Owner**: The createor of the file. 
+- **Group**: In addition to the privileges assigned to an owner, a named group of users may also be granted access rights, 
+- **World**: The least amount of access is that granted to users who are able to access the system but are not included in the categories owner and group for this resource.
+
+An access right describes the way in which a subject may access an object.
+An access right could be:
+- **Read**: Access includes the ability to copy or print.
+- **Write**: User may add, modify, or delete data in a system resource.
+- **Execute**: User may execute specified programs.
+- **Delete**: User may delete certain system resources, such as files or records.
+- **Create**: User may create new files, records, or fields.
+- **Search**: User may list the files in a directory or otherwise search the directory.
+
+**UNIX File Access Control**
+- Every file is assigned an **owner** (user ID) and a **group** (initially the creator's primary group or the parent directory's group).
+- Each file has **12 protection bits**, where **9 bits** define read (`r`), write (`w`), and execute (`x`) permissions for **Owner**, **Group**, and **Others (World)** (e.g., `d rwx r-x ---`).
+- For **directories**, `r` allows listing contents, and `w` allows creating, renaming, or deleting files inside the directory.
+
+# CH 7: Firewalls and Intrusion Detection
+A gateway/ access server are designated buffer between any connected public and private network. - A device that separates a trusted from untrusted network.
+It can be a router or a PC running a specialized software.
+
+Firewalls are primarily designed to address network threats by permitting access to only valid traffic.
+How to identify valid traffic? Being aware of intrusion techniques and attacks. Common attacks:
+- **TCP SYN flood attacks**: A DoS attack randomly opens a number of TCP ports to slow CPU.
+- **E-mail attacks**: A DoS attack that sends a random number of emails to a host. - makes it so that it can not send or receive legitimate emails.
+- **CPU-intensive attacks**: A DoS attack that ties up system resources by using programs like Trojan Horses.
+- **Teardrop**: Exploits an overlapping IP fragment implementation bug in various OS's.
+- DNS poisoning: exploits the DNS server, causing server to return faulty IP addresses for queries.
+- **UDP bomb**: causes the kernel of the host OS to crash by sending a field of illegal length in the packet header.
+- **Man-in-the-middle attack**: an intruder intercepts traffic in transit.
+- **Smurf attack**: Sends ICMP echo requests with a spoofed victim IP to a broadcast address so all hosts reply and flood the victim.
+- **Spoof attack**: Forges a source address or identity in packets to impersonate a trusted host or hide the attacker's origin.
+- **DDoS**: Distributed Denial of Service, where many compromised systems (a botnet) simultaneously flood a target to overwhelm it.
+- **`Chargen` attack**: Exploits the Character Generator service (port 19) to generate and amplify traffic that floods a target's bandwidth or CPU.
+- **Out of band attack**: Sends malformed or unexpected out-of-band (urgent) TCP data (e.g., `WinNuke`) to crash or hang vulnerable systems.
+
+**Capabilities within the scope of a firewall:**
+1. **Security monitoring:** Acts as a central point for logging and monitoring security-related events.
+2. **VPN platform:** Can run `IPSec` to implement Virtual Private Networks (VPNs).
+3. **Non-security Internet functions:** Serves as a convenient place for Network Address Translation (NAT) and network management tools that audit or log Internet usage.
+
+### Types of firewall
+3 types:
+- Packet filtering/stateless filtering
+- Stateful firewall
+- DPI firewalls
+##### Packet Filtering
+AKA stateless filtering.
+Applies a set of rules to each incoming or outgoing IP packet and then forwards or discards it.
+Stateless packet filtering is easy to break because it only checks header info (source/destination IP and ports) one packet at a time, without tracking connection state or looking inside the actual data payload.
+
+Because of this, attackers can bypass it by:
+- IP spoofing: Faking a trusted source IP address in the packet header.
+- Port abuse: Sending malicious traffic through an allowed port (e.g., port 80 or 443).
+- Packet fragmentation / malformed packets: Splitting or crafting packets so header-only rules miss the attack.
+
+This is easy to break, so **proxy servers** introduced.
+- A proxy server is a server that sits between a client application and a real server.
+	- It intercepts all requests to the real server to see if it can fulfill the request itself.
+	- If not it forwards the request to the real server. - stops simple header-spoofing and payload tricks
+	- Proxy servers are application based, slow and difficult to manage in large IP networks.
+
+- A stateless firewall was introduced to add more flexibility and scalability to a network configuration.
+	- It inspects network information based on source and destination address.
+	- Inspection depth goes up to layer 3(network) of OSI model.
+	- Filtering rules are based on information in a network packet:
+		- Source IP
+		- Destination IP
+		- Source and Destination port
+		- Protocols
+		- Interface - Which interface of the firewall the packet came from or for which interface of the firewall the packet is destined.
+
+Drawbacks:
+- Complex to configure
+- Prevent application-layer attacks.
+- Susceptible to certain types of TCP/IP protocol attacks. 
+- Do not support user authentication of connections.
+
+##### Stateful firewall
+Limits network information from a source to a destination based on the:
+1. Destination and source IP addresses, and
+2. Source and destination TCP/UDP ports.
+
+Stateful firewalls tracks connection state (like TCP handshakes, sequence numbers, and open sessions) using IP addresses, ports, and transport headers to check for protocol anomalies. 
+- Works better to stop a DoS attack than a proxy/packet filter.
+- Packets are inspected up to layer 4(transport) of the OSI model.
+
+Downsides:
+- Complexity and cost of implementation - main
+- Any other downsides are mostly related with its complexity.
+
+##### Deep Packet layer Inspection(DPI)
+- DPI evaluates the data part (payload) as well as the header of a packet.
+- All 7 layers of OSI.
+- Tries weeding out any non-compliance to protocol, spam, viruses, intrusions, and any other defined criteria to block the packet from passing through the inspection point.
+- The firewall inspects network information from a source to a destination based on the: 
+	1. Destination and source IP addresses,
+	2. Source and destination TCP/UDP ports.
+
+This type of inspection also ensures that: 
+1. The packets conform to the protocol 
+2. The packets conform to specifications 
+3. The packets are not application attacks 
+4. The integrity of the data flow between any TCP/IP devices.
+
+ASIC-based network firewalls 
+- Use hardware circuits specifically built to perform security enforcement. 
+- much faster than their software-only counterparts.
+
+#### Hardware Vs. Software firewalls
+**Hardware Firewalls** 
+- Uses a PC-like appliance to run software that blocks unwanted outside traffic.
+- The admin puts various rules into the appliance:
+	- To block all incoming traffic from particular top level domains (e.g. Country codes like .et)
+	- To run Microsoft RDC to assist users on another network.
+
+Advantages:
+- Updating with new rules to prevent evolving threats
+- Hacks and malware is straightforward
+- Delivered with additional security features
+
+**Software Firewall** 
+- Uses a combination of port filtering, stateful packet inspection and application level filtering.
+- Know what application is attempting to make a connection with the Internet or the protocols that should be used.
+
+**Factors to consider (HW vs. SW)** 
+1. HW firewalls are more costly - usually sold based on user count.
+2. Web servers should be protected by a firewall installed on other device rather than the server itself. More likely to stop an attack before it reaches the server.
+3. Administration: SW firewall installed on each user should be configured according to the needs of each user and this can be time-consuming and complicated.
+
+### Intrusion Detection Systems
+Passive solutions to protect a system like Firewalls, VPNs and encryption techniques aren't enough.
+Enter the Proactive method IDS:
+- **Intrusion** is when someone tries to break into, mis, or exploit a system.
+- Two types of potential intruders:
+	1. Inside Intruder
+	2. Outside Intruder - aka Crackers
+
+IDS, is used to detect whether someone is trying to exploit a system. It has 2 main components:
+1. IDS sensors - SW and HW used to collect and analyze network traffic. 2 Types:
+	- A Network IDS - can be embedded in a networking device, as standalone or as a module.
+	- A host IDS - a server specific agent that runs on a server with a minimum of overhead to monitor the OS and applications residing on the server, such as HTTP, SMTP and FTP.
+2. IDS management - acts as the collection point for alerts and performs network configuration and deployment services.
+	- Purpose an ID - to trigger alarms when suspicious activity that violates the security policy happens.
+
+A critical aspect when configuring an IDS is to minimize False Negatives(FN) and False Positives (FP).
+A **signature** can be best described as a set of events and patterns that is recognized from a protocol-decoded packet.
+- It is the way define an alarm-firing condition when offending traffic is seen.
+
+What are the main reasons for FN to occur? 
+1. The sensor lacking the latest signatures. 
+2. A software defect in the sensor
+
+The process of updating the IDS configuration is a continuous activity.
+- *Is it possible to have an algorithm that completely eliminates FN and FP?* (No, reducing one usually increases the other, so there is always a trade-off.)
+
+IDSs may be:
+1. **Signature-Based IDSs**: Monitors network traffic and sends an alarm if a known malicious event is happening by comparing the data flow against a database of known attack patterns.
+	- Types of signature-based IDSs:
+		1. Simple and stateful pattern matching
+		2. Protocol decode-based analysis
+		3. Heuristic-based analysis
+2. **Policy-Based IDSs**: Monitors traffic against a predefined set of security policies (rules specifying allowed or forbidden behavior) and triggers an alarm whenever a policy is violated.
+3. **Anomaly-Based IDSs**: Establishes a baseline of normal network or user behavior and triggers an alarm when activity deviates significantly from that baseline, enabling detection of unknown or zero-day attacks (though often with higher false positives).
 
