@@ -1123,13 +1123,14 @@ Issue: usually what really matters is that processes agree on the order in which
 
 This introduces a partial ordering of events in a system with concurrent processes.
 
-**Logical clocks** 
+### Logical clocks
 Problem: how do we maintain a global view of the system's behavior that is consistent with the happened- before relation?
 Solution: attach a timestamp $C(e)$ to each event $e$, satisfying the following properties:
 - P1 - if $a$ and $b$ are two events in the same process and $a \rightarrow b$, then we demand that $C(a)\lt C(b)$.
 - P2 - If $a$ corresponds to sending a message $m$, and $b$ is the receipt of that message, then also $C(a) \lt C(b)$.
 
-**Lamport(scalar) clocks** (type of logical clocks)
+##### Lamport(scalar) clocks
+(type of logical clocks)
 How to attach a timestamp to an event when there’s no global clock? -> maintain a consistent set of logical clocks, one per process. 
 
 Each process $P_i$ maintains a local counter $C_i$ and adjusts it as follows:
@@ -1158,9 +1159,211 @@ Logical clocks can be implemented in a middleware between the network and applic
      - It has received a message (or ACK) with a **larger timestamp** from **every other process** $P_k$.
 - **Why this works:** Because communication is FIFO, once $P_j$ sees a newer timestamp from every process, it knows no older message (with timestamp $< ts(m_i)$) can still arrive later. Everyone therefore delivers messages in the exact same timestamp order.
 
-**Vector Clocks** (type of logical clocks)
+##### Vector Clocks
+(type of logical clocks)
 Lamport’s clocks do not guarantee that if $C(a) \lt C(b)$ that a *causally preceded* b.
-con
+We say that $b$ may causally depend on $a$ if $ts(a) < ts(b)$, meaning: $k$ - index
+- $\forall k: ts(a)[k] \leq ts(b)[k]$, and
+- $\exists k': ts(a)[k'] < ts(b)[k']$.
+
+Precedence vs. dependency 
+- We say that a causally precedes b. 
+- b **may** causally depend on a, as there may be information from a that is propagated into b.
+
+**Solution:** Each process $P_i$ maintains a vector $VC_i$:
+- $VC_i[i]$ is the local logical clock at process $P_i$.
+- If $VC_i[j] = k$, then $P_i$ knows that $k$ events have occurred at $P_j$.
+
+**Maintaining vector clocks:**
+1. Before executing an event, $P_i$ executes $VC_i[i] \leftarrow VC_i[i] + 1$.
+2. When process $P_i$ sends a message $m$ to $P_j$, it sets $m$'s (vector) timestamp $ts(m) = VC_i$ after executing step 1.
+3. Upon receiving message $m$, process $P_j$ sets $VC_j[k] \leftarrow \max\{VC_j[k], ts(m)[k]\}$ for each $k$, executes step 1 ($VC_j[j] \leftarrow VC_j[j] + 1$), and then delivers the message to the application.
+
+Example:
+![[Pasted image 20261230173237.png|558]]
+
+Explanation(AI):
+This example shows how process $P_3$ uses **vector timestamps** to tell whether two messages it receives ($m_2$ from $P_1$, and $m_4$ from $P_2$) are **causally related** or **concurrent (potentially conflicting)**.
+
+All three processes start at $(0, 0, 0)$.
+- Situation (a): $m_2$ happens before $m_4$ (Causal order)
+	1. $P_2$ sends $m_1$ to $P_1$ $\to ts(m_1) = (0, 1, 0)$.
+	2. $P_1$ receives $m_1$ $\to (1, 1, 0)$, then sends $m_2$ to $P_3$ $\to ts(m_2) = (2, 1, 0)$.
+	3. $P_1$ does a local event $\to (3, 1, 0)$, then sends $m_3$ to $P_2$ $\to ts(m_3) = (4, 1, 0)$.
+	4. $P_2$ receives $m_3$ $\to (4, 2, 0)$, then sends $m_4$ to $P_3$ $\to ts(m_4) = (4, 3, 0)$.
+
+**Comparison at $P_3$:**
+- $ts(m_2) = (2, 1, 0)$
+- $ts(m_4) = (4, 3, 0)$
+
+Every element in $ts(m_2)$ is $\leq$ the corresponding element in $ts(m_4)$ ($2 \leq 4$, $1 \leq 3$, $0 \leq 0$), and at least one is strictly smaller.
+- Therefore, **$ts(m_2) < ts(m_4)$**.
+- **Conclusion:** $m_2$ **may causally precede** $m_4$ (in fact, $P_1$ sent $m_2$ before sending $m_3$, which reached $P_2$ before $P_2$ sent $m_4$). $P_3$ knows $m_2$ came first.
+
+- Situation (b): $m_2$ and $m_4$ are concurrent (Potential conflict)
+	1. $P_2$ sends $m_1$ to $P_1$ $\to (0, 1, 0)$; $P_1$ receives it $\to (1, 1, 0)$.
+	2. $P_1$ sends $m_3$ to $P_2$ first $\to ts(m_3) = (2, 1, 0)$.
+	3. $P_2$ receives $m_3$ $\to (2, 2, 0)$, then sends $m_4$ to $P_3$ $\to ts(m_4) = (2, 3, 0)$.
+	4. Meanwhile, $P_1$ does a local event $\to (3, 1, 0)$, then sends $m_2$ to $P_3$ $\to ts(m_2) = (4, 1, 0)$.
+
+**Comparison at $P_3$:**
+- $ts(m_2) = (4, 1, 0)$
+- $ts(m_4) = (2, 3, 0)$
+
+Compare element-by-element:
+- Position 1: $4 > 2$
+- Position 2: $1 < 3$
+
+Neither vector is $\leq$ the other in all positions, so **neither $ts(m_2) < ts(m_4)$ nor $ts(m_2) > ts(m_4)$** holds.
+- **Conclusion:** $m_2$ and $m_4$ are **concurrent** (neither caused the other), so they **may conflict** (for example, if both are trying to update the same record independently).
+
+##### Causally ordered multicasting
+We can now ensure that a message is delivered only if all causally preceding messages have already been delivered.
+
+**Adjustment:**
+- $P_i$ increments $VC_i[i]$ **only** when sending a message, and $P_j$ only "adjusts" $VC_j$ when receiving a message (i.e., it does not increment $VC_j[j]$).
+
+**Delivery condition:** $P_j$ postpones delivery of $m$ (sent by $P_i$) until:
+1. $ts(m)[i] = VC_j[i] + 1$
+2. $ts(m)[k] \leq VC_j[k]$ for all $k \neq i$
+
+Example 1:
+![[Pasted image 20261230174316.png|351]]
+
+Example 2: Take $VC_3 = [0, 2, 2]$, $ts(m) = [1, 3, 0]$ from $P_1$. What information does $P_3$ have, and what will it do when receiving $m$ (from $P_1$)?
+1. What information $P_3$ has ($VC_3 = [0, 2, 2]$)
+	- $VC_3[1] = 0$: $P_3$ has delivered **$0$ messages** from $P_1$.
+	- $VC_3[2] = 2$: $P_3$ has delivered **$2$ messages** from $P_2$.
+	- $VC_3[3] = 2$: $P_3$ itself has sent **$2$ messages**.
+
+2. Checking the delivery conditions for $m$ ($ts(m) = [1, 3, 0]$ from $P_1$)
+	- $P_3$ checks the two conditions for delivering a message from $P_1$ ($i = 1, j = 3$):
+	1. **$ts(m)[1] = VC_3[1] + 1$?**
+		 - $1 = 0 + 1$ $\to$ **Yes** (this is the next expected message from $P_1$).
+	2. **$ts(m)[k] \leq VC_3[k]$ for all $k \neq 1$?**
+	   - For $k = 2$: $ts(m)[2] \leq VC_3[2] \implies 3 \leq 2$ $\to$ **No!**
+	   - For $k = 3$: $ts(m)[3] \leq VC_3[3] \implies 0 \leq 2$ $\to$ Yes.
+
+3. What $P_3$ will do
+	- $P_3$ will **postpone (buffer) the delivery of $m$** to its application.
+	- **Why:** $ts(m)[2] = 3$ tells $P_3$ that $P_1$ had already delivered a **3rd message from $P_2$** before sending $m$, whereas $P_3$ has only delivered $2$ messages from $P_2$ ($VC_3[2] = 2$). $P_3$ will wait until that missing 3rd message from $P_2$ arrives and is delivered (bringing $VC_3[2]$ to $3$), and only then deliver $m$.
+
+### Mutual exclusion
+**Problem:** Several processes in a distributed system want exclusive access to some resource.
+
+**Basic solutions:**
+- **Permission-based:** A process wanting to enter its critical region, or access a resource, needs permission from other processes.
+	- A *centralized* solution could be using a coordinator node that gives out permissions.
+- **Token-based:** A token is passed between processes. The one who has the token may proceed in its critical region, or pass it on when not interested.
+	- One way you implement this is Token ring algorithm, a token is passed in the logical ring.
+
+##### Ricart & Agrawala (Distributed Mutual Exclusion)
+A permission-based algorithm using Lamport timestamps (with process IDs to break ties) and reliable, totally ordered broadcast, without separate `ACK` messages:
+
+1. **Requesting entry:** When process $P_i$ wants to enter the critical region, it builds a request containing `(resource, process_id, timestamp)` and sends it to all $N - 1$ other processes, then waits until it receives `OK` from **every** process.
+2. **Receiving a request:** When process $P_j$ receives a request from $P_i$, it checks its own state:
+	- **Not interested** (neither in the critical region nor waiting for it): immediately send `OK` to $P_i$
+	- **Already in the critical region:** do **not** reply; defer (queue) $P_i$'s request.
+	- **Also waiting to enter:** compare timestamps. If $P_i$'s request has an **earlier** timestamp (or equal timestamp with lower process ID), send `OK` to $P_i$; otherwise defer $P_i$'s request.
+3. **Exiting:** When $P_j$ leaves the critical region, it sends `OK` to all processes whose requests it deferred, and clears its queue.
+
+- **Cost & Trade-off:** Requires $2(N - 1)$ messages per entry ($N - 1$ requests + $N - 1$ `OK`s). Eliminates the single coordinator from permission based, but is still vulnerable to crashes: if **any** single process crashes and stops replying, all other processes block forever.
+
+##### Decentralized mutual exclusion
+**Principle:**
+- Assume every resource is replicated $N$ times, with each replica having its own coordinator $\implies$ access requires a majority vote from $m > N/2$ coordinators. A coordinator always responds immediately to a request.
+
+**Assumption:**
+- When a coordinator crashes, it will recover quickly, but will have forgotten about permissions it had granted.
+
+**How robust is this system?**
+- Let $p = \Delta t / T$ be the probability that a coordinator resets during a time interval $\Delta t$, while having a lifetime of $T$.
+- The probability $P[k]$ that $k$ out of $m$ coordinators reset during the same interval is:
+$$P[k] = \binom{m}{k} p^k (1 - p)^{m - k}$$
+- If $f$ coordinators reset $\implies$ correctness is violated when there is only a minority of nonfaulty coordinators: when $N - (m - f) \geq m$, or $f \geq 2m - N$.
+- The probability of a violation is:
+$$\sum_{k=2m-N}^{m} P[k]$$
+
+**Implications & Conclusions:**
+- **Bare majority ($m = N/2 + 1$) is not safe enough:** Even with large $N$ ($16$ or $32$), if $m$ is only $N/2 + 1$, just $2$ coordinator resets ($f \geq 2m - N = 2$) violate correctness, giving high violation probabilities (e.g., up to $\sim 10^{-2}$ at $30\text{ sec/hour}$).
+- **Raise $m$ well above $N/2$ for robustness:** Increasing $m$ (e.g., to $\frac{3}{4}N$, like $12/16$ or $24/32$) drops the violation probability dramatically ($< 10^{-21}$ to $< 10^{-43}$), at the cost of lower availability (harder to gather $m$ votes, leading to more retries $k$).
+
+##### Mutual Exclusion: Algorithm Comparison
+| Algorithm     | Messages per entry/exit                    | Delay before entry (message times) | Key Trade-off                                                                       |
+| ------------- | ------------------------------------------ | ---------------------------------- | ----------------------------------------------------------------------------------- |
+| Centralized   | $3$                                        | $2$                                | Fastest and fewest messages, but single point of failure                            |
+| Distributed   | $2(N - 1)$                                 | $2(N - 1)$                         | No single coordinator, but high message cost and sensitive to node crashes          |
+| Token ring    | $1, \dots, \infty$                         | $0, \dots, N - 1$                  | Low entry delay, but wastes bandwidth passing an idle token forever                 |
+| Decentralized | $2kN + (k - 1)N/2 + N$ ($k = 1, 2, \dots$) | $2kN + (k - 1)N/2$                 | Fault-tolerant (no single point of failure), but expensive when retries ($k$) occur |
+
+##### Example: Simple Locking with ZooKeeper
+- **Basics:** Centralized coordination server with **nonblocking** client-server communication (clients get immediate responses). Maintains a tree-based namespace (like a filesystem) where clients can create, delete, update, check existence, and subscribe to node change notifications.
+- **Locking protocol:**
+	- **Lock:** $C_1$ creates node `/lock`. If $C_2$ tries to acquire it and is told `/lock` already exists, $C_2$ subscribes to notifications on `/lock` and waits.
+	- **Unlock:** $C_1$ deletes `/lock`, and all subscribed clients are notified.
+- **Race condition:** If $C_1$ deletes `/lock` *after* $C_2$ is told it exists, but *before* $C_2$ subscribes to notifications, $C_2$ misses the deletion and blocks forever.
+- **Solution (Versioning):** Attach version numbers to nodes so updates/watches only succeed if the version has not changed:
+	- $R(n) \to R(n, k)a$: read value $a$ of node $n$ along with its current version $k$.
+	- $W(n, k)a$: write $a$ to node $n$ **only if** its current version is still $k$.
+
+### Election algorithm
+An algorithm requires that some process acts as a coordinator. The question is how to select this special process dynamically.
+In many systems, the coordinator is chosen manually (e.g., file servers). This leads to centralized solutions $\implies$ single point of failure.
+
+**Teasers** 
+1. If a coordinator is chosen dynamically, to what extent can we speak about a centralized or distributed solution?
+2. Is a fully distributed solution, i.e. one without a coordinator, always more robust than any centralized/coordinated solution?
+
+**Basic assumptions** 
+- All processes have unique id’s
+- All processes know id’s of all processes in the system (but not if they are up or down)
+- Election means identifying the process with the highest id that is up
+
+##### Election by Bullying
+Consider $N$ processes $\{P_0, \dots, P_{N-1}\}$ where $\text{id}(P_k) = k$. When a process $P_k$ notices that the coordinator is no longer responding to requests, it initiates an election:
+1. $P_k$ sends an `ELECTION` message to all processes with higher identifiers: $P_{k+1}, P_{k+2}, \dots, P_{N-1}$.
+2. If no one responds, $P_k$ wins the election and becomes coordinator.
+3. If one of the higher-ups answers, it takes over the election and $P_k$'s job is done. (The higher up continues the election process)
+
+##### Election in a ring
+Process priority is obtained by organizing processes into a (logical) ring. The process with the highest priority should be elected as coordinator.
+- Any process can start an election by sending an election message to its successor. If a successor is down, the message is passed on to the next successor.
+- If a message is passed on, the sender adds itself to the list. When it gets back to the initiator, everyone had a chance to make its presence known. 
+- The initiator sends a coordinator message around the ring containing a list of all living processes. The one with the highest priority is elected as coordinator.
+
+##### Elections by proof of work
+- Consider a potentially large group of processes, Each process is required to solve a computational puzzle.
+- When a process solves the puzzle, it broadcasts its victory to the group.
+- We assume there is a conflict resolution procedure when more than one process claims victory.
+
+Solving a computational puzzle - makes use of a secure hashing function `H(m)`.
+- Finding a function $H^{-1}$ such that $m=H^{-1}$ is computationally extremely difficult. (Trial and error)
+- Assume a globally known secure hash function $H^*$. Let $H_i$ be the hash function used by $P_i$.
+	- **Task:** Given a bit string $h = H_i(m)$, find a bit string $\tilde{h}$ such that: $$h^* = H^*\big(H_i(\tilde{h} \odot h)\big)$$	where:
+		- $h^*$ is a bit string with $K$ leading zeroes.
+		- $\tilde{h} \odot h$ denotes some predetermined bitwise operation on $\tilde{h}$ and $h$.
+
+By controlling $K$, we control the difficulty of finding $\tilde{h}$ . If $p$ is the probability that a random guess for $\tilde{h}$ will suffice: $p = (1/2)^K$.
+
+e.g., in many $PoW$-based blockchain systems, $K=64$. About 10 minutes on a super computer to find $\tilde{h}$.
+
+##### Election by proof of stake
+We assume a blockchain system in which $N$ secure tokens are used:
+- Each token has 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
