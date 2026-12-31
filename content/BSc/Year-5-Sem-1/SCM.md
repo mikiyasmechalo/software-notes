@@ -290,9 +290,10 @@ Audit - sees the product integrity -> What is delivered
 3. ***Corrective Actions*** - Details tasks for issue resolution
 
 **Types of Audits** - preview (more on chapter 10)
-1. *Functional Audit* - Does it meet requirements?
+1. *Functional Audit* - Does it meet requirements? functionality and performance.
+	- Roles: lead auditor, developer, QA staff, SCM rep., PM
 2. *Physical Audit* - Does it match documentation?
-3. *Baseline Audit* - Is the baseline complete and consistent?
+3. *Baseline Audit* - Is the baseline complete and consistent? -happens before the 2 above
 
 #### Status Reporting
 - Structured communication of project state.
@@ -1086,3 +1087,285 @@ CSA records and reports the status of configuration items.
 - Overcoming resistance to documentation
 - Balancing detail with usability
 
+**Sources of Status Information** 
+- Version control systems (e.g., Git, SVN) 
+- Change request and issue trackers 
+- Project management tools 
+- Test management systems (TestRail) 
+- Manual records and documentation
+
+Tasks for Collecting Configuration Data
+- Identify key configuration items (CIs)
+- Establish data collection procedures
+- Use automated tools for efficiency
+- Verify accuracy of captured information
+- Update records regularly
+
+##### Status Accounting Database
+Central repository for all CI evolution data during the SDLC. It must be secure, integrated and automated.
+Stores: CI IDs, dates, CR(change requests)
+Provides traceability:
+- Upward (requirement -> unit)
+- Downward (unit -> requirements)
+
+**Information Flow in CSA** 
+Status information moves from collection -> reporting
+- Status info is collected -> aggregated -> reviewed for accuracy and completeness -> shared with stakeholders -> supports ongoing decision-making
+
+##### Status accounting reports
+A report usually includes:
+- Change Log - records approved, pending and rejected changes.
+- Progress report - project advancement and milestones
+- CI status report - indicates the lifecycle of items
+- Transaction log - tracks operations and activities of items
+
+**Purpose of CSA reports** 
+- Communicate status
+- Support decisions
+- Evidence of compliance
+- Identify risks early
+- Track progress
+
+**Periodic vs. On-Demand Reporting** 
+*Periodic reports* -  Issued at regular intervals (weekly/monthly) 
+- Progress Reports often periodic, showing milestones and schedule health 
+
+*On-demand reports* - Provides flexibility and responsiveness to immediate inquiries or concerns. 
+- Transaction Logs usually generated on-demand for detailed analysis.
+
+Change Logs & CI Status Reports may be considered as both.
+
+**CSA Metrics in Reporting**
+Metrics are used to transform raw data into actionable insights.
+- Change Log metrics: number of open, approved, or rejected changes - shown as bar charts
+- Progress metrics: % of milestones achieved, schedule variance - Gantt charts
+- CI Status metrics: items in draft, approved, baselined, or retired states - Pie chart
+- Transaction Log metrics: frequency and volume of updates/activities - activity heatmap or trend graph
+
+Metrics provide quantitative assessment of progress, they help to monitor effectiveness of CM, identify trends and patterns in changes, support in decision-making.
+
+Key CSA metrics - number of requests submitted and approved, average time to process a CR, number of active vs. closed defects, rework rate ...
+
+Metrics can be either Quantitative(number of defects) or Qualitative(stakeholder satisfaction)
+
+**Pitfalls in metrics collection** 
+- Collecting too many irrelevant metrics
+- Misinterpreting data without context
+- Focusing on numbers over insights
+- Poor data quality or inconsistency
+
+**Baselines & CSA** 
+The relationship
+- CSA records baseline creation and approval
+- Tracks changes against baseline versions
+- Provides reports on baseline status
+- Ensures traceability of modifications
+- Supports audits and compliance reviews
+
+# CH 4-L9: Software Configuration Control
+Configuration control is the formal process for managing changes to baselined configuration items.
+- Operates after change approval, ensuring only authorized modifications.
+- Maintains configuration integrity, aligns implementation with approval records
+- Connects governance with technical discipline
+
+**CC vs SCM** 
+SCM covers planning, identification, control, status accounting and auditing.
+CC focuses on managing approved changes after baselines are established.
+
+**Problems with uncontrolled change** 
+- Loss of configuration integrity, 
+- Conflicting versions of the same item, 
+- deleted or outdated documentation
+
+**Why CC is needed** 
+- It prevents divergence from approved design
+- Ensures accountability and traceability
+- Protects baseline integrity
+- Reduces risk of unauthorized changes
+
+**Scope of CC** 
+- Starts after change approval
+- Covers all controlled items
+- Extends across lifecycle phases
+- Interacts with other SCM functions
+
+**CC principles** 
+- Authorization before modification
+- Verification after modification
+- Traceability of every action
+- Reproducibility of configurations
+- Auditability of activities
+
+##### Control Policies and Enforcement
+Control policies define what can and cannot be changed
+- Assign control rights to authorized personnel
+- Require approval signatures before updates
+- Implement role-based access controls
+- Maintain automated audit trails
+
+**The Configuration Control Process** 
+Change initiation -> Change classification -> Change evaluation or change analysis -> Change disposition -> Change implementation -> Change verification -> Baseline change control
+- Applies to all baselined configuration items
+- Ends with updated baselines and records
+
+##### Role of the Configuration Control Board (CCB)
+CCB is a formal authority responsible for configuration decisions.
+
+Responsibilities are: 
+- Review change requests and evaluation reports, making sure adherence to control policies
+- Approve, reject, or defer proposed changes 
+- Reviews post-approval implementation
+- Authorize baseline modifications and releases 
+- Ensure consistency across all configuration items 
+- Maintain official change control records
+- Oversees deviation and waiver tracking
+
+The decision-making process: 
+- Review documentation before meetings 
+- Discuss impact and technical feasibility
+- Vote or reach consensus on disposition 
+- Record decisions with rationale 
+- Communicate outcomes to all stakeholders 
+
+**Tool for Configuration Control** - VC systems, CI pipelines, CM DBs, access management tools, audit and reporting utilities.
+
+**Configuration Control Records** 
+- Document approvals and timestamps
+- Record revision identifiers
+- Maintain deviation and waiver logs
+- Store audit outcomes
+- Link to test and verification results
+
+**Configuration Integrity Verification** 
+Verification is comparison of approved and implemented states:
+- Validate version identifiers and dependencies
+- Detect unauthorized or missing components
+- Confirm alignment with documentation
+- Report verification outcomes to control authority
+
+**Auditing in Configuration Control** 
+During configuration control:
+- Conduct planned and surprise audits
+- Review documentation completeness
+- Verify authorization of changes
+- Evaluate deviation and waiver records
+- Recommend process improvements
+
+**Integration with Quality Assurance** 
+To:
+- Coordinate QA with control activities
+- Verify controlled builds in testing
+- Use control data in defect analysis
+- Maintain traceability between QA and SCM
+- Report inconsistencies for corrective action
+
+**Configuration Control in Release Management** 
+CC helps to:
+- Verify all components before release
+- Approve final build for deployment
+- Tag and lock release versions
+- Maintain rollback configurations
+- Conduct post-result audits
+
+
+**Challenges in Configuration Control** 
+- Unauthorized access or editing
+- Incomplete control documentation
+- Tool integration issues
+- Resistance to procedural discipline
+- Limited automation capabilities
+
+**Best Practices for Effective Control** 
+- Enforce repository access policies
+- Conduct regular configuration audits
+- Automate logging and reporting
+- Integrate SCM tools with QA systems
+- Provide continuous training
+
+**Configuration Control Vs Change Management** 
+Change Management -> decision-making and evaluation
+Configuration Control -> enforcement and documentation of approved changes
+- Change Management focuses on what to change
+- Configuration Control ensures how the change is applied
+
+# CH 5-L10: Software Configuration Auditing
+Too much repetition, I can't handle it. This chapter is mainly AI.
+**Configuration Audit (CA)** is a formal examination conducted before delivery or release to verify that a product package contains all required components, performs as promised, and conforms to approved baselines and compliance standards (Leon, 2015).
+
+- **Purpose:** Verify baseline conformance, ensure item completeness and correctness, detect discrepancies or unauthorized changes, maintain traceability and accountability, and support QA, acceptance, and certification readiness.
+- **Verification vs. Audit:** Verification comes first and checks implementation accuracy; audits confirm those verified results and ensure documentation consistency. Together they guarantee full configuration integrity.
+- **Scope:** Covers all baselined items through technical and administrative reviews before release milestones.
+
+### Types of Audit
+1. Functional Configuration Audit (FCA)
+2. Physical Configuration Audit (PCA)
+3. In-process Configuration Audit
+   - Baseline Audit
+   - Compliance Audit
+
+**Flow:** Development (Configuration Activities) -> Baseline Created (Functional / Product) -> In-Process / Baseline Audit -> Verification Stage (FCA functional check, PCA physical check) -> Compliance Audit -> Product Release
+
+##### Baseline Audit
+Conducted before FCA/PCA to confirm all approved items are included, detect missing or unauthorized elements, and validate readiness for detailed audits.
+- **Process:** Identify baselines -> compare records with repository data -> validate approvals and signatures -> record findings/discrepancies -> approve readiness for FCA/PCA.
+- **Importance:** Prevents unapproved changes, keeps documentation accurate, supports controlled version management, and builds confidence for QA, compliance, and subsequent audits.
+
+##### Functional Configuration Audit (FCA)*
+A formal review conducted after system verification and testing to confirm the product meets all approved functional and performance requirements ("Does the product do what it's supposed to do?").
+- **Scope:** All functional baseline items, modules/subsystems, test procedures and outcomes, interface/integration behavior, and performance limits.
+- **Process:** Plan and schedule -> review test/verification reports -> identify and record discrepancies -> inspect documentation -> approve results for certification.
+- **Checklist:** Approved requirements implemented, traceability matrix complete, all test cases passed, documentation accurate, corrective actions done.
+- **Roles:** Lead Auditor (directs), Developers (provide evidence), QA Staff (supply test data), SCM Rep (baseline control), Project Manager (approves results).
+- **Compliance & Reporting:** Validates contractual, functional, and standards compliance to support certification. Findings are classified by severity/type, paired with corrective actions and re-tests, summarized in a report, and archived in configuration records.
+
+##### Physical Configuration Audit (PCA)
+A formal review conducted after FCA to verify that the **as-built** product and its documentation exactly match the approved configuration **baseline**, certifying the final physical baseline.
+- **Purpose:** Validate build-to-design consistency, confirm inclusion of approved changes with no unauthorized deviations, and establish release readiness.
+- **Process:** Review CI documentation -> examine build and installation records -> inspect version and labeling details -> identify discrepancies and corrective actions -> approve the physical baseline for release.
+- **Documentation & Records:** As-built configuration docs, installation/user manuals, verified component/version lists, and traceability between docs and product.
+- **Roles:** Lead Auditor (manages execution), Developers (build/release evidence), QA Team (validates quality and records), SCM Rep (configuration control), Project Manager (approves completion).
+
+##### Compliance Audits
+Ensure adherence to standards, regulations, contractual requirements, and SCM policies by identifying gaps/deviations for correction and demonstrating organizational accountability.
+- **Relationship to Configuration Audits:** Compliance forms the foundation; baseline audits verify it, FCA/PCA validate implementation against standards, and noncompliance triggers corrective actions. Supports **certification** and accreditation readiness.
+- **Process:** Identify applicable standards/regulations -> develop checklist and criteria -> review artifacts and test evidence -> record gaps and findings -> report compliance status to CCB.
+- **Benefits:** Reinforces SCM/QA policy adherence, improves audit readiness and process maturity, builds stakeholder confidence, reduces nonconformance penalties, and drives continuous improvement.
+
+##### Conducting Configuration Audits
+- **Execution Steps:** Develop audit plan and scope -> assign team and roles -> collect documentation/evidence -> execute review and verification -> record findings and observations.
+- **Reporting Process:** Summarize findings/evidence, classify as major, minor, or observations, recommend corrective actions, present to CCB, and archive approved reports in the SCM repository.
+- **Post-Audit Activities:** Implement corrective actions and re-tests -> verify finding closure -> update baseline docs/records -> run follow-up audit if needed -> communicate results to stakeholders.
+- **Roles:** Auditor (independent assessment), QA Manager (quality compliance), SCM Lead (baseline and evidence records), Project Manager (logistics and resolution), CCB (approves outcomes and actions).
+- **Integrating FCA & PCA:** FCA ensures functional correctness while PCA ensures build and documentation consistency. 
+
+# CH 6-L11: Software Release Management and Delivery P1
+**Release** - distributing a software outside the development activity.
+- Goal: To make it available to its end users.
+- It includes deployment and version tracking.
+
+**Key activities** 
+- Identification, packaging and delivery of software. - including documentation, release notes and configuration data.
+- Timing of a release depends on problem severity, fault density and market factors.
+
+### Software Build
+- A compiled version of the source code. - For testing or release.
+- Managed through automated or manual build tools.
+- Involves:- compiling code, running automated tests, linking libraries, and packaging the final product to be distributed to users.
+
+**Types of Software Builds** 
+- Incremental builds - compiles only parts of the code that have changed since the last build.
+- Continuous builds - all files are compiled and tested automatically at regular intervals.
+- Full build - compiling all files in a project every time.
+- Automated builds - configured to run at certain times or locations.
+- Release builds - performed before an app is released to production.
+
+**Build management and Release Linkage** 
+BM ensures consistent output from source code.
+Version identifiers link builds to releases.
+
+***Build Automation*** 
+- Tools like Jenkins, Maven, or Gradle manage builds.
+- Enhances speed and consistency in delivery.
+- Supports CI/CD.
+
+*Benefits of Budd automation* 
