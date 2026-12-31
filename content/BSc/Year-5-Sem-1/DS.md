@@ -1349,14 +1349,134 @@ e.g., in many $PoW$-based blockchain systems, $K=64$. About 10 minutes on a supe
 
 ##### Election by proof of stake
 We assume a blockchain system in which $N$ secure tokens are used:
-- Each token has 
+- Each token has a unique owner
+- Each token has a uniquely associated index, $1\le K\le N$.
+
+Principle:
+- Draw a random number $k \in \{1, \dots, N\}$ 
+- Look up the process $P$ that owns the token with index $k$, $P$ is the next leader.
+
+The more tokens a process owns, the higher probability it will be selected as a leader.
+
+### Gossip-based coordination
+
+**Aggregation** 
+Typical applications:
+- **Data dissemination**: the most important
+- **Aggregation**: let every node $P_i$ maintain a variable $v_i$. When two nodes gossip, they each reset their variable to $v_i,v_j  \leftarrow (v_i+V_j)/2$, result: in the end each node will have the computed average $\bar v = \sum_i v_i/N$.
+
+**Peer sampling** 
+For many gossip-based applications, you need to select a peer uniformly at random from the entire network. In principle, this means you need to know all other peers. Impossible?
+- Each node maintains a list of $c$ references to other nodes.
+- Regularly, pick another node at random and exchanges roughly $c/2$ references.
+- When the application needs to select a node at random, it also picks a random one from its local list.
+
+Observation: selection of peer from the local list becomes indistinguishable from selecting uniformly at random peer from the entire network.
+
+**Gossip-based overlay construction** 
+*Essence*: maintain two local lists of neighbors, the lowest is used for providing a peer -sampling service. The highest list is used to carefully select application-dependent neighbors.
+
+**Secure gossiping** 
+*Dramatic attack* - consider when exchanging references, a set of colluding nodes systematically returns links only to each other -> hub attack.
+- On a network with 100,000 nodes, a local list size c = 30, and only 30 attackers. After less than 300 rounds, the attackers have full control.
+
+Solution: gathering statistics
+This is what measuring indegree distributions tells us: which fraction of nodes (y-axis) have how many other nodes pointing to them (x-axis)?
+
+*Basic approach*: When a benign node initiates an exchange, it may either use the result for gathering statistics, or for updating its local list. An attacker is in limbo: will its response be used for statistical purposes or for functional purposes? 
+*Observation*: When gathering statistics may reveal colluders, a colluding node will be forced to behave according to the protocol.
+
+### Distributed event matching
+A process specifies in which events it is interested (subscription `S`).
+When a process publishes a notification `N` we need to see whether `S` matches `N`.
+- The hard part is implementing the match function in a scalable manner.
+
+**General approach** 
+What is needed:
+- `sub2node(S)`: map a subscription `S` to a nonempty subset of **S** of servers.
+- `not2node(N)`: map a notification `N` to a nonempty subset of **N** of servers make sure that $S\cap N\not = \emptyset$ .
+
+*Observation*:
+- Centralized solution is simple $S=N=\{s\}$, i.e. a single server.
+- Topic-based publish-subscribe - also simple: each S and N is tagged with a single topic; each topic is handled by a single server(rendezvous node). 
+- Content-based publish-subscribe - to: a subscription takes the form (attribute, value) pair, e.g. `range: 1<x<10`, `containment:` $x \in \{red, blue\}$ , prefix: `url.startswith("https")`
+
+**Gossiping: Sub-2-Sub** 
+- **Goal:** To realize scalability, make sure that subscribers with the same interests form just a single group.
+- **Model:** There are $N$ attributes $a_1, \dots, a_N$. An attribute value is always (mappable to) a floating-point number.
+- **Subscription:** Takes forms such as $S = \langle a_1 \to 3.0, a_4 \to [0.0, 0.5) \rangle$:
+	- $a_1$ should be $3.0$;
+	- $a_4$ should lie in $[0.0, 0.5)$;
+	- other attribute values don't matter.
+
+A subscription $S_i$ specifies a subset in an N-dimensional space. We are interested only in notifications that fall into $S = \bigcup_i S_i$.
+
+**Secure publish-subscribe** 
+The dilemma:
+- *Referential coupling*: messages should be able to flow from a publisher to subscriber while guaranteeing anonymity. -> We can not set up a secure channel.
+- Also, not knowing where the message comes from imposes integrity problems.
+- A trusted broker may not always be possible, especially when dealing with sensitive info.
+
+Solution:
+- Allow for searching and matching on encrypted data, without the need for decryption.
+- PEKS: accompany encrypted messages with a collection of (encrypted) keywords and search for matches on keywords.
+
+**Public-Key Encryption with Keyword Search (PEKS)** 
+- Using a public key $PK$, a message $m$ and its $n$ keywords $KW_1, \dots, KW_n$ are stored at a server as the encrypted message $m^*$:  $$m^* = [PK(m) \mid PEKS(PK, KW_1) \mid PEKS(PK, KW_2) \mid \dots \mid PEKS(PK, KW_n)]$$
+- A subscriber gets the accompanying secret key.
+- For each keyword $KW_i$, a trapdoor $T_{KW_i}$ is generated: $T_W(m^*)$ returns `true` iff $W \in \{KW_1, \dots, KW_n\}$.
+
+$T_{KW_i}$ and $T_W$ are the **same thing**, just using $W$ as a general placeholder for any keyword:
+- $T_{KW_i}$ is the trapdoor for a specific keyword $KW_i$.
+- $T_W$ is the trapdoor for whatever keyword $W$ the subscriber is searching for.
 
 
+$KW^∗_i = PEKS(PK, KW_i )$ 
+**$KW^*_i$** is the **encrypted version of keyword $KW_i$** produced by the PEKS function using the public key $PK$:
+- $KW_i$: the plaintext keyword (e.g., `"network"`).
+- $PEKS(PK, KW_i)$: encrypting that keyword with the public key $PK$.
+- $KW^*_i$: the resulting encrypted keyword stored inside $m^*$, which the server can test against a subscriber's trapdoor $T_W$ without learning what $KW_i$ is.
+
+### Location Systems
+A node $P$ needs $d + 1$ landmarks to compute its own position in a $d$-dimensional space. 
+Consider two-dimensional case.
+P needs to solve three equations in two unknowns ($x_P,y_P$):
+$$d_i=\sqrt {(x_i-x_p)^2+(y_i-y_p)^2}$$
+
+##### Global Positioning System (GPS)
+- **Assumption:** Satellite clocks are accurate and synchronized.
+	- It takes time before a signal reaches the receiver.
+	- The receiver's clock is out of sync with the satellites.
+- **Basics:**
+	- $\Delta_r$: unknown deviation of the receiver's clock.
+	- $x_r, y_r, z_r$: unknown coordinates of the receiver.
+	- $T_i$: timestamp on a message from satellite $i$.
+	- $\Delta_i = (T_{now} - T_i) + \Delta_r$: measured delay of the message sent by satellite $i$.
+	- Measured distance to satellite $i$: $c \times \Delta_i$ ($c$ is the speed of light).
+	- Real distance:	$$d_i = c\Delta_i - c\Delta_r = \sqrt{(x_i - x_r)^2 + (y_i - y_r)^2 + (z_i - z_r)^2}$$
+- **Observation:** To find your position in 3D space, you normally have **3 unknowns** ($x_r, y_r, z_r$). However, your GPS receiver's clock is not synchronized with the satellites' atomic clocks, so there is a **4th unknown**: the receiver's clock error $\Delta_r$.
+
+- Each satellite $i$ gives you **1 equation**: $c\Delta_i - c\Delta_r = \sqrt{(x_i - x_r)^2 + (y_i - y_r)^2 + (z_i - z_r)^2}$ 
+	- where $(x_i, y_i, z_i)$ and $\Delta_i$ are known.
+
+- Because you have **4 unknowns** ($x_r, y_r, z_r, \Delta_r$), you need **4 equations** to solve for all of them, which means you must receive signals from at least **4 satellites** at the same time.
+
+***I've lost interest in the upcoming 2 topics: AI summarized.*** 
+##### WiFi-Based Location Services (When GPS is not an option)
+- **Basic idea:** Keep a database of known access points (APs) with their coordinates and estimate the distance to each. With $3$ detected APs, a device can compute its position.
+- **War driving (locating APs):** Move around with a WiFi + GPS device recording $N$ GPS locations $\{\vec{x}_1, \dots, \vec{x}_N\}$ where an AP is detected, then estimate the AP's position as the centroid:  $$\vec{x}_{AP} = \frac{\sum_{i=1}^{N} \vec{x}_i}{N}$$
+- **Problems:** Limited GPS accuracy at each sample $\vec{x}_i$, nonuniform AP transmission range, and too few sampled points $N$.
+
+##### Logical Positioning of Nodes (Latency-Based)
+- **Problem:** Measured network latencies to landmarks fluctuate, so computed distances are inconsistent (they may not even fit in geometric space).
+- **Solution (minimize errors):** 
+  1. $N$ landmark nodes $L_1, \dots, L_N$ measure their pairwise latencies $\tilde{d}(L_i, L_j)$.
+  2. A central node assigns each landmark coordinates in an $m$-dimensional space ($N > m$) by minimizing the error between the measured latencies $\tilde{d}(L_i, L_j)$ and the resulting geometric distances $\hat{d}(L_i, L_j)$.
+  3. Any node $P$ measures its latency to the $N$ landmarks and computes its own coordinates by minimizing its distance errors to them.
+- **Observation:** In practice, a small dimension $m$ (around $6$ or $7$) is enough to estimate latencies within a factor of $2$ of the actual value.
 
 
-
-
-
+# CH 6: 
 
 
 

@@ -526,3 +526,85 @@ Open Source Standardization combines these ideas by ensuring that standards are:
 - **OpenAI** - focuses on AI research/development in an open context; promotes open collaboration in AI and shares research findings.
 - **Mozilla Foundation** - ensures the internet remains a global public resource, open and accessible; advocates for user privacy, security, and open-source technologies.
 
+
+# CH 4: Software Licensing Models
+A Software license is a legal agreement between the developer (the licensor) and the user (the licensee) that defines the rights and restrictions for using the software.
+Licenses:
+- Protect Intellectual property
+- Clarifies liability
+- Sets the commercial terms
+
+Core rights covered:
+- Installation and use
+- Modification
+- Distribution
+- Liability and warranty
+
+A license agreement shown on a software installer is called an End User License Agreement (EULA). - A licensed software comes with support not found in illegally obtained software.
+
+### Types of Software licensing
+#### Proprietary (closed-source) licensing
+The developer retains full control and ownership of the source code. It is owned by an individual or a company.
+- Source code is not available for the public.
+- Done to 1. protect IP, 2. maintain control of the software, 3. generate revenue through sales or licensing fees.
+- The restrictive rights granted to the user are enforced primarily through the EULA.
+- The user (licensee) is only granted a non-exclusive, non-transferable right to use the software.
+
+##### Proprietary License grant models
+**1. Perpetual license** 
+- A single upfront(one-time) fee for the right to use the software indefinitely.
+- There may be an additional maintenance and support fees to receive updates, patches and technical support.
+
+**2. Subscriptions and SaaS** - the "access" model
+- A recurring fee (monthly/annually) for access to the software for a defined period.
+- Common model of the "As-a-Service" stack:
+	- **IaaS** - rent virtualized computing resources. E.g. AWS, EC2, Azure
+	- **PaaS** - rent a platform to build, deploy and manage applications. e.g. Heroku. App engine
+	- **SaaS** - rent a functional, ready-to-use app. e.g. Salesforce, Slack, Dropbox, Gmail
+
+*Characteristics* 
+- Access over ownership - no ownership, just access to a service
+- Centralized management - by the vendor for updates, security and infrastructure.
+- Recurring revenue
+- Multi-tenancy - a single software instance serves multiple customers with data segregation.
+
+*Impact* 
+For vendors - predictable recurring revenue (MRR, ARR), faster feedback and update cycles.
+For customers - lower upfront cost, reduced IT overhead, better scalability and flexibility.
+
+*Types* 
+1. Subscription-based licensing
+	- Recurring fee, often includes updates and support. e.g. M365, Adobe CC
+
+2. Freemium model
+	- Basic features offered for free, advanced features and additional services require payment. Helps to attract a large user base. e.g. Dropbox, Slack
+
+3. Pay-as-you-go model
+	- Users are charged based on usage, such as number of transactions, data storage or active users. This allows for flexibility and scalability. e.g. AWS, Twilio
+
+4. Tiered Pricing model
+	- Different pricing tiers based on features, limits or performance levels. e.g. HubSpot, Mailchimp
+
+5. User-Based licensing 
+	- Licenses are purchased on the number of users who will access the software. Common in enterprise applications. e.g. Salesforce, Zendesk
+
+6. Site licensing
+	- A single license allows unlimited access to a specific organization or location. e.g. Google workspace for Education, Microsoft Teams
+
+7. Enterprise Licensing
+	- Customized licensing for large organizations, often negotiated based on specific needs. e.g. SAP, Oracle Cloud
+
+**3. Concurrent & Floating Licenses** - the "Optimization" model
+- Allow multiple users to share a limited number of licenses for software. (We have many employees but only some use the software at a time)
+- This optimizes usage and cost.
+- A license Server (license manager) - hosts a pool of licenses that are shared (float) among users.
+
+#### Open Source Licensing
+Open source licenses grant the user the right to access, use, modify and share software source code under defined terms.
+The definitions are governed by the OSI(open source initiative)'s Open source definition.
+
+Two types of open source licenses:
+##### Permissive licenses
+Aka non-copyleft/ liberal licenses. 
+- They grant maximum freedom to the users with minimal restrictions on use, modification and redistribution.
+- Allow everything including using it in proper
