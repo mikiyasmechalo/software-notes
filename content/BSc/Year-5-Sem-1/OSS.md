@@ -607,4 +607,311 @@ Two types of open source licenses:
 ##### Permissive licenses
 Aka non-copyleft/ liberal licenses. 
 - They grant maximum freedom to the users with minimal restrictions on use, modification and redistribution.
-- Allow everything including using it in proper
+- Allow everything including using it in proprietary products.
+- Philosophy: "Do whatever you want, just give me credit and don't see me."
+- e.g. MIT, Apache 2.0, BSD
+
+**MIT License** - one of the most permissive licenses that grants users wide range of freedoms.
+- It is highly compatible with almost every other licenses.
+- Features:
+	- Permissive - minimal restrictions, including for commercial use
+	- Attribution - the only requirement is to include the original copyright notice and license text in any copies or modifications.
+	- No warranty - software is provided "as-is"
+- MIT is particularly suitable for libraries, tools and frameworks.
+- Limitation: it does not contain an explicit patent grant.
+- e.g. projects Ruby, jQuery, Node, Vue, Bootstrap, Django, Electron, Angular, Pillow, .NET core
+
+**Apache License** - balances between permissive use and copyright protection.
+- Has explicit patent protection.
+- Features:
+	- Permissive - same as MIT
+	- Patent grant - If you sue someone for patent infringement related to the software, the license holder can revoke your rights to use the software.
+	- Attribution - same as MIT + an additional NOTICE file if in the original.
+	- No warranty
+- e.g. almost everything Apache, Android, Docker, `ElasticSearch`, Kubernetes, OpenStack
+
+**BSD License** - (Berkeley Software Distribution) -> originated from BSD, a Unix like OS.
+- BSD is a family of permissive licenses.
+- Features: Permissive, asks Attribution,	No warranty, No patent protection
+
+**The 2-clause BSD license** - aka simplified BSD or FreeBSD.
+> Retain copyright notice in source distributions
+> Reproduce copyright notice and disclaimer in binary distributions
+
+**The 3-Clause BSD License** - aka *New BSD* or *Modified BSD*.
+- Same to 2-2-clause, but it adds a third clause to protect the names of the original contributors.
+	- Prohibits the use of the author's name to endorse or promote products derived from the software.
+
+**4-Clause BSD License** - aka *Original BSD* or *Old BSD*. 
+- In addition to the copyright notice and disclaimer, it requires attribution in advertising or promotion of the software. 
+- Due to the controversial nature of its fourth clause, the 4- Clause BSD License is not widely used for new projects today.
+
+e.g. Golang, Django, Flask, Nginx, PostgreSQL, Flutter, Flask, Dart, Chromium
+
+##### Copyleft Licenses
+Copyleft ensures software remains free and opensource for all subsequent users and developers.
+- It requires all derivative work to be licensed under the same or compatible terms.
+- Philosophy: freedom to use modify and distribute, but if you distribute you must also share your modifications under the same license.
+- It doesn't allow software to be incorporated into proprietary software, unless under special terms.
+
+**GNU General Public License (GPL)** 
+- Strong copyleft - The original code, your modifications, and any larger work that links to or combines with it when distributed.
+- GPLv2: The classic. Used by the Linux kernel. Simpler.
+- GPLv3: Modernized. Addresses Tivoization (the practice of using GPL code in locked-down hardware), provides explicit patent grants from contributors, and is compatible with the Apache 2.0 license.
+
+It also has provisions against using the software for digital rights management (DRM) restrictions. 
+
+**Affero General Public License (AGPL)** 
+Extends the copyleft requirement of GPL to software that interacts with the AGPL-licensed software through a network. - is also "Strong" copyleft.
+- Suitable for: Web applications and server-side software.
+- Extends the GPLv3. If you run a modified version of the program on a server and allow users to interact with it remotely (e.g., as a web application/SaaS), you are considered to be "distributing" the software and must make the complete corresponding source code of your modifications available to those users.
+
+**GNU Lesser General Public License (LGPL)** 
+More permissive than original GPL, allows software to be linked with proprietary software as long as the core library(LGPL-covered components) remains open-source.
+- Weak copyleft
+
+**The Mozilla Public License (MPL)** 
+- Weak copyleft license designed to balance the interest of both opensource and proprietary developers.
+- Permissive use - MPL grants liberal copyright and patent licenses.
+- No trademark rights - MPL doesn't grant the licensee to any rights to the contributor's trademarks.
+
+**Considerations to use Copyleft Licenses** 
+- Compatibility - some licenses are incompatible with other licenses. To combine software.
+- Commercial use
+- Large-scale projects - Copyleft licenses are often used for large-scale projects where you want to ensure that the software remains open- source and community-driven.
+- Protecting user freedom
+
+e.g. Audacity, VLC, WordPress - GPLv2 with some components v3, Linux, Blender, OpenJDK-GPLv2, LibreOffice - MPLv2, GIMP, Emacs,  Moodle - GPL v3
+
+##### Public Domain
+Is not a license, it is the absence of copyright restrictions.
+The software is Owned by the Public, not an individual or an organization.
+- 0 obligations on the user.
+- e.g. SQLite
+
+**Creative commons** - primary used for non-software works like content, art, with various levels of permissions.
+
+# CH 5: Types of OSS for small businesses and enterprises
+##### Open-source Operating Systems
+**Linux Kernel** - not a full OS. It manages CPU, memory and devices.
+- Monolithic kernel - but with loadable kernel modules.
+
+**GNU/Linux** - an OS built around the Linux kernel.
+- Includes -> the kernel, Package managers, GNU tools and libraries, a GUI.
+- Its lightweight kernel makes it ideal for containerization and server environments.
+
+**FreeBSD** - an OSS OS derived from BSD. Known for its performance, advanced networking and security features. - Used for servers, networking appliances and desktops.
+**OpenBSD** - a security-focused derivative of BSD. Emphasizes code correctness, security and simplicity. - Used for firewalls, security applications and servers.
+**NetBSD** - Portability focused port of BSD. Works on wide range of hardware. - Embedded systems.
+**ReactOS** - OSS OS designed to be binary-compatible with Windows. - free alternative to windows.
+**Chromium OS** - for web-centric devices. Lightweight and fast. - used for cloud computing and lightweight desktops.
+
+##### Open Source Web servers and databases
+**Apache HTTP server** - most widely used web server. Wide range of modules and features. Ideal for complex websites and apps.
+**Nginix** - high performance and efficiency. Often used as a reverse proxy or load balancer.
+- Excellent for high traffic and static content.
+
+**Apache Tomcat** - Java-based web server and servlet container. Used for deploying java web apps. Good for enterprise level apps.
+**OpenLiteSpeed** - opensource version of LightSpeed web server, fast and efficient. It includes features like caching. For high traffic sites and fast performance.
+
+##### Open Source SQL databases
+**MySQL** - supports a variety of storage engines (`InnoDB`, `MyISAM`). Good for small to medium sized databases.
+**PostgresSQL** - powerful and feature rich, with advanced data types and object-relational capabilities. Suitable for complex apps and large-scale deployments.
+**MariaDB** - an open source RDBMS, fork of MySQL. Created by the same creators of MySQL over concerns of Oracle's acquisition of MySQL.
+
+##### Open Source NO-SQL databases
+**MongoDB** - uses a document-oriented data model. Designed for scalability and flexibility for a wide range of apps.
+**Redis** - a powerful, in-memory data structure store that functions as a database, cache and message-broker.
+**Apache Cassandra** - designed to handle large amounts of data across many commodity servers, providing high availability with no single point of failure.
+**Neo4j** - graph database management system that is designed to handle highly connected data with ease.
+
+##### Open Source Mobile Development Frameworks
+**Cross platform frameworks** 
+- React native - by Facebook, uses JS, for Android and IOS.
+- Flutter - by google, uses Dart, Android and IOS. 
+- Iconic - uses web tech (html/css/JS).
+- .NET MAUI - mobile and desktop apps using C# and XAML.
+
+**Platform-specific** 
+- Android SDK, Jetpack compose, Android NDK
+- `SwiftUI` - apple platforms with Swift language.
+##### Open source Web development Frameworks
+**Frontend Frameworks** 
+- React 
+- Vue.js 
+- Angular - by google
+
+**Bakcend Frameworks** 
+- Node.js - technically a runtime environment, it allows developers to build server-side apps using JS. Frameworks like Express.js are built on top of it. Uses the V8 JS engine.
+- Express.js - a minimal and flexible Node.js web application framework. 
+- Django - high level Python web framework. It includes an ORM and comes with built in admin-interfaces. - follows model-to-template (MTV) pattern.
+- Spring boot - Java based framework that simplifies the development of new Spring apps.
+- ASP.NET Core
+- Laravel - PHP based, lightweight with power full templating, comes with Artisan CLI for automation.
+- Ruby on rails - full-stack web apps with Ruby. Follows MVC pattern.
+
+##### Big data tools
+Big Data Refers to Large, Complex Datasets typically involving High Velocity Data Collection And Storage.
+Big data analytics is the process of collecting, analyzing, and extracting insights from massive, complex datasets.
+
+The 5 V's of Big Data: 
+- Volume: The sheer scale of data (Terabytes, Petabytes, Exabytes). 
+- Velocity: The speed at which data is generated and processed (real- time streams). 
+- Variety: The different types of data (structured, semi-structured, unstructured). 
+- Veracity: The quality and trustworthiness of the data. 
+- Value: The ultimate goal extracting meaningful insights.
+
+**Hadoop** 
+- A framework that allows for the processing of large data sets across clusters of computers.
+- Includes HDFS(Hadoop distributed file system) for storage and MapReduce for processing.
+
+*Key Components* 
+- HDFS: Reliable, scalable storage. 
+- YARN (Yet Another Resource Negotiator): The cluster resource manager. 
+- MapReduce: Batch processing engine
+
+Tools: Hadoop, spark, Kafka, Cassandra, Flank, Hive, Airflow, Storm, Beam all by Apache and MongoDB
+
+##### Open Source Office Suites
+**LibreOffice** - forked from `OpenOffice.org` in 2010. - has a vibrant community.
+**Apache OpenOffice** - descendent of IBM's and Sun Microsystems's `StarOffice`. Donated to Apache in 2011.
+**`Calligra` Suite** - office and graphics suite by KDE. - less popular
+
+Open Document Format - an international format, XML based, open and royalty free.
+- `.odt`, `.ods`, `.odp` for text, spreadsheets and presentations respectively.
+
+##### CMS and ERP systems
+**CMS** 
+CMS is a software application that helps users with little to no coding experience to create, edit, manage, and publish content on a website.
+It separates content (text, images) from presentation (design, code).
+
+Key benefits
+- User-friendly interface
+- Collaboration
+- Scalability
+- Extensibility
+- Organization
+
+**How does a CMS work?** 
+1. Creating and Organizing digital content
+	- WYSIWYG editor
+	- Media library
+	- Organization via categories, tags, and folders
+2. Managing content lifecycle
+	- User roles and permissions
+	- Scheduling
+	- Version control
+	- Editorial workflows
+3. Look and feel
+	- Themes and templates
+	- Responsive design
+	- Monolithic CMS - manages design and content together. e.g. WordPress, Drupal, Joomla
+	- Headless CMS - manages only content design is handled by a frontend app. e.g. `stripi`, sanity
+
+**ERP** - Enterprise Resource Planning System
+- helps an organization manage its core business processes in real-time.
+- It uses a common central database for all data.
+
+*Traditional (Proprietary) ERP* 
+- High Licensing Fees
+- Implementation Costs
+- Vendor Lock-in
+- Closed Ecosystem 
+
+e.g. SAP, Oracle Net suit, Microsoft Dynamics
+
+OSS 
+- No license fees 
+- Transparency 
+- Community
+
+Democratizes advanced business tools for Small and Medium-sized Enterprises (SMEs).
+
+**Open source ERP** 
+`Odoo` - all-in-one business software, it uses the freemium model, with an opensource core.
+- Licensed under LGPLv3
+- Very modular.
+
+`ERPNext` - truly opensource ERP under GPLv3. generates revenue from paid hosting, support.
+- Completely free to download to self-host.
+
+others
+- `Dolibarr` Very lightweight, perfect for small service companies or freelancers. 
+- `Apache OFBiz` A powerful, developer-oriented toolkit for building custom ERPs. Less of a ready-to-use product. 
+- `Tryton` A fork of TinyERP (Odoo's predecessor), known for its stability and modularity.
+
+##### Opensource AI
+AI whose key components are publicly available for anyone to use, study, modify, and distribute. 
+
+It's an ecosystem: 
+- Models: The pre-trained "brains" (e.g., Llama, Mistral). 
+- Frameworks: The tools to build and train (e.g., PyTorch, TensorFlow). 
+- Data: The datasets used for training (e.g., The Stack, C4). 
+- Tools & Libraries: For fine-tuning, deployment, and evaluation.
+
+Components
+- Open Data - public data sets e.g. LAION for mage
+- Open-source frameworks and libraries e.g. `PyTorch`, TensorFlow
+- Open weights and models - Llama, Mistral, deepseek models
+- Open tools and ecosystem - `vLLM` (high-throughput serving), `LoRA` (fine-tuning method), `LangChain` (application development). 
+
+# CH 6: Open source Software Development
+two distinct models of development have become popular:
+- **The Cathedral model** - one or two "master builders" define the basic structure of what will be built. e.g. BSD UNIX and the GNU project are typical. 
+- **The Bazaar model** - free running; there is no central control or basic building plan. Different programmers, like vendors at a bazaar, offer up different approaches to different problems. This approach has been the core of Linux development.
+
+| Feature | Cathedral | Bazaar |
+| :--- | :--- | :--- |
+| Development | Centralized, private | Public, open |
+| Releases | Rare, large | Frequent, small |
+| Governance | Top-down | Community-driven |
+| Example | MS Office | Linux, Python |
+
+**The Contribution Workflow** 
+Overview of the Git Workflow 
+1. Fork 
+2. Clone 
+3. Create a branch 
+4. Commit changes 
+5. Push to your fork 
+6. Open Pull Request 
+7. Get reviewed and merged
+
+Issue Tracking Systems 
+Purpose 
+- Manage bugs & features 
+- Assign tasks 
+- Track progress
+
+Tools 
+- GitHub Issues 
+- Jira (for larger OSS)
+
+**Good Issue** 
+```
+### Description 
+Login fails on mobile. 
+### Steps to Reproduce 
+1. Open site 
+2. Click Login
+### Expected 
+Opens modal 
+### Actual 
+No response
+```
+
+**Continuous Integration (CI/CD)** 
+Automation ensures quality: 
+- Tests run on every PR
+- Linting & formatting enforced
+- Build must pass before merging 
+
+Tools: GitHub Actions, Jenkins, Travis CI
+
+**Types of Contributions** 
+- Code improvements 
+- Documentation updates 
+- Testing and QA 
+- Translation and accessibility 
+- Community support
+

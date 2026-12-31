@@ -1034,3 +1034,55 @@ Configuration status accounting (CSA)
 - Promotes quality, consistency, and accountability
 
 
+# CH 3-L8: Software Configuration Status and Accounting
+CSA records and reports the status of configuration items.
+- Tracks changes, versions, and approvals
+- Provides visibility of project progress, supports decision-making.
+
+**Objectives of CSA** 
+- Ensure transparency of project artifacts
+- Support monitoring of changes and versions
+- Enable traceability of software evolution
+- Improve decision-making by providing accurate reports to stakeholders.
+
+**Importance of CSA in SCM** 
+- Ensures reliable project documentation & Facilitates audits and quality checks
+- Reduces risks of miscommunication & Strengthens accountability
+- Enhances control over software evolution
+
+**Status** - represents the current condition of configuration items.
+- Version, approval, change details.
+- Historical and current project view,
+- Is the basis for reporting and decision making
+
+**CSA activities** 
+- Data collection about items, recording version histories and changes
+- Maintaining approval and authorization records
+- Reporting current and past status
+
+**Role of CSA in change management** 
+- Tracks status of change requests.
+- Records progress, ensures changes align with baseline.
+- Provide visibility of approved and pending changes
+
+**Stakeholders of CSA** 
+- Project managers and team leads
+- Developers and testers
+- Configuration managers
+- QA and auditors
+- Customers and end-users
+
+**Benefits of CSA in large projects** 
+- Increases project transparency and control
+- Reduces confusion in large teams
+- Supports risk management and decision making
+- Improves traceability of changes
+- Enhances QA and compliance
+
+**Challenges of CSA** 
+- Managing large volume of data
+- Ensuring accuracy and timeliness
+- Integrating with diverse tools and systems
+- Overcoming resistance to documentation
+- Balancing detail with usability
+
