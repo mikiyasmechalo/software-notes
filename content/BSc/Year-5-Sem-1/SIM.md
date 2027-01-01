@@ -885,4 +885,14 @@ Example of a GPSS Block Diagram
 
 #### Characteristics of GPSS
 1. **Discrete-Event Simulation** - designed to handle DESs. Changes occur at distinct points in time.
-2. 
+2. **Block-Oriented Structure** - each blocks represent system components and serve a specific function. It is intuitive.
+3. **Process-based Simulation** - it simulates the processes that transactions(entities)  undergo during the system's operation.
+4. **Event Scheduling** - GPSS uses a simulation clock to track time and schedule events.
+	- Events are scheduled by various blocks(GENERATE, ADVANCE). The system moves from one event to another, going forward in time.
+5. **Resource Management** - GPSS includes *facility management* capabilities.(SIEZE, RELEASE)
+6. **Queue Management** - GPSS has built-in queueing mechanisms to handle waiting transactions. (QUEUE, DEPART).
+7. **Built-in Statistical Analysis** - GPSS automatically collects statistical data during simulation. e.g. waiting times, queue lengths, resource utilization. - Easier analysis.
+8. **Simulation Control** - GPSS has control statements to define how simulations behave e.g. number of transactions or simulation runtime. (TERMINATE) 
+9. **Modularity and Reusability** - GPSS allows for reuse of blocks and models. Easier to extend and modify existing models for different scenarios.
+10. **Ease of use** - intuitive and easy to learn, without programming experience. More accessible.
+
