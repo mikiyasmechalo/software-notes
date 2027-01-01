@@ -648,3 +648,193 @@ $$\text{Chi-square: }X^2=\sum\frac{(O_i-E_i)^2}{E_i}$$
 4. **Compare to critical Value**: use the Chi-square distribution table to determine if the statistic exceeds a critical value, indicating a deviation from uniformity.
 
 # CH 4: Input Modeling and Output Analysis Methods
+
+### Input Modeling
+Creating a mathematical or statistical representation of the input processes for a simulation or system analysis.
+- critical in ensuring the realism and accuracy of simulation studies.
+
+##### Key methods of Input Modeling
+1. **Data collection and analysis** - gather empirical data from the domain of interest and analyze the data to identify underlying patterns, distributions and relationships.
+2. **Distribution Fitting** - fit the collected data to a probability distribution like normal, exponential or Poisson. Using tools like MLE(maximum likelihood estimation) or the method of moments.
+3. **Goodness-of-Fit Tests** - apply statistical tests like Kolmogorov-Smirnov, Chi-square, Anderson-Darling, to evaluate how well the chosen distribution matches the data.
+4. **Sensitivity analysis** - assess how changes in the input model parameters impact the simulation outputs.
+5. **Bootstraping and Resampling** - used to estimate the variability of input parameters, especially when data is scarce.
+	- "bootstrapping" - Instead of collecting new data or assuming a theoretical distribution, you treat your small dataset as a stand-in for the whole population and repeatedly draw new samples from it with replacement (each new sample is the same size as the original).
+6. **Input dependency modeling** - model dependencies between input variables using copulas or joint distributions if inputs are not independent.
+
+### Output Analysis
+The process of interpreting and validating the results of a simulation to derive meaningful conclusions.
+##### Key Methods: 
+1. **Descriptive statistics** - summarizes the output using measures like mean, variance, standard deviation and confidence intervals.
+2. **Performance Metrics** - Evaluate system performance based on predefined criteria like throughput, waiting time, resource utilization.
+3. **Confidence Interval Estimation** - Calculate CIs to account for variability in the simulation.
+	- Because a simulation uses random inputs, a single estimate (like an average wait time of $\bar{x} = 5.2\text{ min}$) will bounce around between runs. A confidence interval gives a range around that estimate instead of a single number, showing how precise the estimate is.
+4. **Variance Reduction Techniques** - enhance precision of output analysis using techniques like antithetic variates, control variates or common random numbers.
+5. **Steady-State Analysis** - analyze output trends overtime to see if the system has reached a steady state and discard the transient period to focus on the steady state behavior.
+6. **Hypothesis-testing** - Compare outputs under different scenarios or configurations using statistical hypothesis tests like t-tests, ANOVA.
+7. **Replication Analysis** - conduct multiple independent replications of the simulation to ensure robustness and reduce variability in the output.
+8. **Time-Series Analysis** - examining output values collected in order over time ($Y_1, Y_2, Y_3, \dots, Y_t$) to spot patterns such as:
+	- Trends (e.g., queue length steadily growing over the day)
+	- Seasonality / cycles (e.g., repeating rush-hour peaks)
+	- Autocorrelation (consecutive outputs are not independent, for instance if customer $i$ waits a long time, customer $i+1$ probably will too)
+9. **Validation and verification** - ensure the outputs are realistic and consistent with real world systems or theoretical expectations. 
+
+### Data collection and identifying the distribution within the data
+Gathering relevant data and determining the statistical distribution that best represents it.
+Critical step in modeling input processes for simulations or analytical studies.
+
+**Key steps:** 
+##### 1. Data Collections
+Lays the foundation for accurate distribution identification. Key aspects include:
+1. Defining objectives - purpose of the data collection
+2. Source identification - historical records, sensors, databases or observational studies.
+3. Ensure Data Quality - validate data for accuracy, completeness and relevance.
+	- Handle missing or incomplete data using techniques like imputation(summary statistics or patterns) or interpolation(estimates using the known neighboring values).
+4. Sampling - collect representative data to ensure it reflects the population. Avoid biases.
+5. Data segmentation - into relevant categories if necessary, to analyze different scenarios. e.g. peak vs off peak hours
+6. Data recording - with appropriate tools, record data in structured formats for easy analysis.
+
+##### 2. Identifying the distribution
+.. That best fits the data. Steps:
+1. **Visualization** - Plot the data to observe its characteristics:
+	- Histograms - for frequency distribution
+	- Boxplots - to identify outliers and data spread
+	- Q-Q Plots - to compare the data with a theoretical distribution.
+
+2. **Preliminary analysis** - see mean, median, SD, to understand the data's central tendency and spread.
+3. **Hypothesis of possible distributions** - based on the nature of the data, hypothesize possible distributions:
+	- **Exponential Distribution:** For time between events (e.g., interarrival times).
+	- **Normal Distribution:** For symmetric data around a mean (e.g., measurement errors).
+	- **Poisson Distribution:** For count data (e.g., arrivals per unit time).
+	- **Uniform Distribution:** For evenly distributed values.
+
+4. **Parameter Estimation** - of the hypothesized distributions using methods like MLE, and method of moments.
+5. **Goodness-of-fit Tests** - 
+	- **Kolmogorov-Smirnov Test:** Measures the largest difference between the empirical and theoretical Cumulative Distribution Functions(CDFs).
+	- **Chi-Square Test:** Compares observed and expected frequencies.
+	- **Anderson-Darling Test:** Focuses on the tails of the distribution.
+
+6. **Akaike Information Criterion (AIC) or Bayesian Information Criterion (BIC)** - Used to compare multiple fitted distributions and select the best one based on the lowest score.
+7. **Cross-Validation** - validate the chosen distribution by testing it on a separate dataset or using bootstrapping techniques.
+
+
+##### Tools for Analysis
+- **Software:** R, Python (libraries like `scipy.stats`, `statsmodels`), MATLAB, or specialized statistical software (e.g., SPSS, Minitab).
+- **Visualization Tools:** Excel, Tableau, or programming libraries like Matplotlib/Seaborn in Python.
+
+##### Steps in Identifying the Distribution (Bank Arrival Example)
+1. **Data Collection:** Record customer arrival times over a week (e.g., `2, 5, 8, 9, 12, 15, ...` min past the hour).
+2. **Visualization:** Plot a **histogram** (to check skewness/clustering of interarrival times) and a **Q-Q plot** (to compare against theoretical distributions like exponential or normal).
+3. **Preliminary Analysis:** Compute summary stats for interarrival times (e.g., mean $= 5\text{ min}$, median $= 4\text{ min}$, SD $= 3\text{ min}$).
+4. **Hypothesize Distributions:** Suggest candidates such as **exponential** (common for Poisson arrivals in queuing) or **uniform** (if evenly spaced).
+5. **Parameter Estimation:** Estimate distribution parameters from the data; for exponential, rate $\lambda = \frac{1}{\text{mean}} = \frac{1}{5} = 0.2\text{ arrivals/min}$.
+6. **Goodness-of-Fit Tests:** Run **Kolmogorov-Smirnov (K-S)** ($p > 0.05$ fails to reject $H_0$: data is exponential) and **Chi-Square** (compare observed vs. expected bin frequencies).
+7. **Model Validation:** Use cross-validation (fit on one split, validate on the other) to confirm the chosen distribution predicts well.
+
+> [!note] **Remark**
+> In this example, the exponential distribution was identified as the best fit for the customer interarrival times.
+> This insight could be used to design efficient staffing schedules, predict peak hours, or analyze waiting times in the queue.
+
+
+##### Goodness-of-Fit Test Example: Shapiro-Wilk Normality Test
+- **Objective:** Check whether web application response times (in ms) follow a normal distribution.
+- **Hypotheses:**
+	- $H_0$: Response times follow a normal distribution.
+	- $H_1$: Response times do not follow a normal distribution.
+- **Method:** Run `scipy.stats.shapiro(response_times)` in Python to get the test statistic and $p$-value (optionally visualize with a histogram + KDE).
+- **Decision Rule ($\alpha = 0.05$):**
+	- If $p > \alpha$: fail to reject $H_0$ (consistent with normality).
+	- If $p \le \alpha$: reject $H_0$ (not normal).
+- **Example Result:** `Statistic = 0.947`, $p = 0.095 > 0.05$ -> fail to reject $H_0$ (insufficient evidence against normality).
+
+# 58 number
+
+# CH 5: Simulation Languages
+Are specialized programming languages designed to model and analyze real world systems through simulation.
+They provide tools and constructs to imitate the behavior of systems over time, ideal for studying complex processes and predicting outcomes without physical experimentation.
+
+They are tailored for tasks like:
+- Representing ***discrete events, continuous systems, or hybrid systems***.
+- Facilitating the creation of models with minimal coding effort.
+- Providing ***built-in libraries or features*** for time management, event handling, and statistical analysis.
+
+Widely used in manufacturing, telecommunications, logistics and healthcare, to test scenarios, optimize performance and support decision-making.
+Examples of simulation languages: GPSS, SIMSCRIPT, ARENA and AnyLogic.
+
+### General purpose languages vs. Simulation languages
+**GPLs** 
+GPLs are designed to solve a wide variety of problems across different domains. 
+- They are versatile and can be used for software development, data processing, simulation, and web development.
+- e.g. C++, Python, Java, and C#
+
+They are:
+- Flexible - used for various applications, - simulation, data analysis and systems programming.
+- Extensible - support for libraries, frameworks and tools.
+- Portable - most are cross-platform.
+
+In the context of simulation, GPLs are often used because they provide powerful tools and libraries for building simulation models while remaining adaptable to other programming needs.
+
+**Simulation Languages** 
+Are specifically designed to mode, analyze and imitate the behavior of real-world systems.
+- They provide built in tools and constructs tailored for simulation tasks, such as event handling, time progression, and system dynamics.
+- They simplify the development of models for complex systems.
+
+Features:
+- **Built-in Time Management**: Tools to simulate time-based events and processes.
+- **Event Handling**: Predefined mechanisms to model discrete or continuous events.
+- **Statistical Analysis**: Support for generating and analyzing random variables and results.
+- **Ease of Modeling**: High-level constructs to reduce coding effort for simulation models.
+
+*Examples of Simulation Languages*:
+- GPSS (General Purpose Simulation System)
+- SIMSCRIPT
+- Arena
+- AnyLogic
+
+### GPSS (General Purpose Simulation System) 
+Is a high-level, block-structured simulation language designed for discrete-event system modeling. By IBM in the 1960s.
+Discrete-event systems include manufacturing processes, queuing systems, and service systems.
+
+**Key Features:** 
+- **Discrete-Event Focus**: GPSS models systems where changes occur at discrete time points.
+- **Block Diagram Approach**: Simulations are built using predefined blocks that represent processes, resources, or events.
+- **Ease of Use**: Requires minimal coding effort; users focus on system logic rather than programming details.
+- **Built-in Statistics**: GPSS automatically collects and generates statistical data for analysis.
+
+**Applications of GPSS:** 
+- **Queueing Systems**: Simulating customer flow in banks, shops, or service centers.
+- **Manufacturing Systems**: Modeling production lines and assembly processes.
+- **Communication Networks**: Simulating data traffic and server performance.
+##### Basics in GPSS
+GPSS uses a block-oriented approach to model discrete-event systems. A system is represented using a series of **blocks** where each block performs a specific function, such as processing entities, managing queues, or generating events.
+
+**Key Concepts:** 
+1. **Transactions** - dynamic entities(e.g. Customers, jobs) that move through the system.
+	- A transaction passes through various blocks during simulation.
+2. **Blocks** - used to represent operations or events. e.g. 
+	- **GENERATE**: Creates transactions at specified intervals.
+	- **QUEUE**: Represents a waiting line where transactions wait for resources.
+	- **ADVANCE**: Simulates a delay or processing time.
+	- **DEPART**: Removes a transaction from a queue.
+	- **SEIZE**: Allocates a resource to a transaction (e.g., a server or machine).
+	- **RELEASE**: Frees a resource for other transactions to use.
+	- **TERMINATE**: Ends a transaction. 
+3. **Facilities** - resources like machines or servers that transactions use during simulation. They can be used by only one transaction at a time.
+4. **Storages**: represent resources that multiple transactions can use simultaneously.
+5. **Simulation Clock:** tracks progression of time as events occur in GPSS.
+
+##### Basic GPSS Structure 
+A typical GPSS model includes: 
+1. **Defining Transactions**: Using the **GENERATE** block to create entities.
+2. **Processing Transactions**: Passing transactions through various blocks like **SEIZE**, **QUEUE**, and **RELEASE**.
+3. **Ending Transactions**: Using the **TERMINATE** block to complete the process.
+
+```c title:"Example GPSS code"
+GENERATE 5       //Creates a transaction every 5 time units.
+SEIZE Machine    //Allocates the resource “Machine” to the transaction.
+DEPART Queue1    //Removes the transaction from the queue “Queue1.”
+ADVANCE 10       //Simulates processing time of 10 units.
+RELEASE Machine  //Frees the resource “Machine.”
+TERMINATE 1      //Ends the transaction.
+```
+
