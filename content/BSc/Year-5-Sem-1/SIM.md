@@ -811,7 +811,7 @@ GPSS uses a block-oriented approach to model discrete-event systems. A system is
 **Key Concepts:** 
 1. **Transactions** - dynamic entities(e.g. Customers, jobs) that move through the system.
 	- A transaction passes through various blocks during simulation.
-2. **Blocks** - used to represent operations or events. e.g. 
+2. **Blocks** - used to represent operations or events. e.g.  ^bdafca
 	- **GENERATE**: Creates transactions at specified intervals.
 	- **QUEUE**: Represents a waiting line where transactions wait for resources.
 	- **ADVANCE**: Simulates a delay or processing time.
@@ -823,7 +823,7 @@ GPSS uses a block-oriented approach to model discrete-event systems. A system is
 4. **Storages**: represent resources that multiple transactions can use simultaneously.
 5. **Simulation Clock:** tracks progression of time as events occur in GPSS.
 
-##### Basic GPSS Structure 
+#### Basic GPSS Structure 
 A typical GPSS model includes: 
 1. **Defining Transactions**: Using the **GENERATE** block to create entities.
 2. **Processing Transactions**: Passing transactions through various blocks like **SEIZE**, **QUEUE**, and **RELEASE**.
@@ -838,3 +838,51 @@ RELEASE Machine  //Frees the resource “Machine.”
 TERMINATE 1      //Ends the transaction.
 ```
 
+> The **basics of GPSS** revolve around transactions moving through **blocks** while interacting with resources like facilities and queues.
+
+##### GPSS Block Diagrams
+A block diagram represents the flow of transactions (entities) through a simulation model.
+Connecting blocks creates a visual representation of the simulation logic, making it easier to design and understand complex systems.
+[[#^bdafca|Blocks]]: GENERATE, QUEUE, SIEZE, ADVANCE, RELEASE, DEPART, TERMINATE
+
+Example of a GPSS Block Diagram
+```cs
+            +------------------+  
+            |   GENERATE 5     |  <-- Transactions created every 5 TUs  
+            +------------------+  
+                     |  
+                     v  
+            +------------------+  
+            |    QUEUE Queue1  |  <-- Transactions join the queue  
+            +------------------+  
+                     |  
+                     v  
+            +------------------+  
+            |   SEIZE Server   |  <-- Server (facility) is allocated  
+            +------------------+  
+                     |  
+                     v  
+            +------------------+  
+            |   ADVANCE 10     |  <-- Processing time of 10 time units  
+            +------------------+  
+                     |  
+                     v  
+            +------------------+  
+            |  RELEASE Server  |  <-- Server is released  
+            +------------------+  
+                     |  
+                     v  
+            +------------------+  
+            |  TERMINATE 1     |  <-- Transaction exits the system  
+            +------------------+
+```
+
+**Why GPSS Block Diagrams?** 
+- Provides a **visual representation** of the system being simulated.
+- Simplifies the understanding of the **logic flow**.
+- Helps in **debugging** and identifying bottlenecks in the system.
+- Enhances communication between designers, analysts, and stakeholders.
+
+#### Characteristics of GPSS
+1. **Discrete-Event Simulation** - designed to handle DESs. Changes occur at distinct points in time.
+2. 
