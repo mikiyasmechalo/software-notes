@@ -1072,26 +1072,40 @@ A **graph** is a non-linear data structure used to represent relationships and c
 
 $G = (V, E)$ 
 - V - vertices
-- E - edges
+- E - edges, For each $e \in E$, $e = \{u, v\}$ where $u, v \in V$.
 
-Degree of a Vertex:
-- In an undirected graph: The number of edges incident to the vertex.
-- In a directed graph: Split into In-degree (number of incoming edges) and Out-degree (number of outgoing edges).
-
-**Path**: A sequence of alternating vertices and edges connecting a source vertex to a destination vertex.
-**Cycle**: A closed path where the starting and ending vertex are the same, with no other vertices repeated.
+**Graph Terminology** 
+- **Path**: A sequence of alternating vertices and edges connecting a source vertex to a destination vertex. The number of edges in a path is called the *length of the path*.
+	- If there is a path $p$ from $u$ to $v$, we say $v$ is **reachable** from $u$ via $p$.
+	- A path is **simple** if all vertices in the path are distinct.
+- **Cycle**: A closed path where the starting and ending vertex are the same, with no other vertices repeated.
+- **Adjacency**: Two vertices $u$ and $v$ in an undirected graph $G$ are called **adjacent** (or neighbors) in $G$ if $\{u, v\}$ is an edge in $G$.
+- **incident**: If $e = {u, v}$, the edge $e$ is called **incident** with the vertices $u$ and $v$. The edge $e$ is also said to **connect** $u$ and $v$.
+- **Endpoints**: The vertices $u$ and $v$ are called ***endpoints*** of the edge $\{u, v\}$.
 
 **Common Types of Graphs** 
-* **Undirected vs. Directed (Digraph):**
+* **Undirected vs. Directed (Digraph):** 
 	* *Undirected:* Edges are bidirectional; $(u, v)$ is identical to $(v, u)$ (e.g., two-way streets, mutual friends).
-	* *Directed:* Edges have a specific direction from a source to a target; $(u, v) \ne (v, u)$ (e.g., Twitter followers, web hyperlinks).
+	* *Directed:* Edges have a specific direction from a source to a target; $(u, v) \ne (v, u)$ (e.g., Twitter followers, web hyperlinks).  $e$ is a loop if $e = (u, u)$ for some $u\in V$.
+		* If $(u,v)$ is an edge, $u$ and $v$ are both said to be adjacent to each other. $u$ - initial vertex, $v$ - terminal vertex.
 
 * **Weighted vs. Unweighted:**
 	* *Weighted:* Each edge carries a numerical cost, weight, or distance (e.g., road lengths, transit costs).
 	* *Unweighted:* All edges are considered equal in cost.
 
 * **Connected vs. Disconnected:** A graph is connected if there is at least one path between every pair of vertices; otherwise, it is disconnected.
+	* A directed graph is **strongly connected** if every two vertices are reachable from each other.
+	* A graph can have more than one connected components. 
+	* An undirected graph is connected if it has exactly one connected component.
 * **Cyclic vs. Acyclic (DAG):** A Directed Acyclic Graph (DAG) contains directed edges and no cycles, widely used to model dependencies, build pipelines, and task schedules.
+
+**Degree of a Vertex:** $deg(v)$ 
+- In an *undirected graph*: The number of edges **incident** to the vertex. Except that a loop at a vertex contributes **twice** to the degree of that vertex.
+- In a *directed graph*: Split into **In-degree** ($deg^-(v)$)(number of incoming edges) and **Out-degree** ($deg^+(v)$)(number of outgoing edges). 
+	- A loop increases both the in-degree and the out-degree by one.
+- A vertex of degree $0$ is called **isolated**, since it is not *adjacent* to any vertex.
+	- A vertex with a loop at it has at least degree 2 and, by definition, is **not isolated**, even if it is not adjacent to any other vertex.
+- A vertex of degree 1 is called **pendant**. It is adjacent to exactly one other vertex.
 
 **Standard Representations** 
 1. **Adjacency Matrix:**
@@ -1110,14 +1124,16 @@ Degree of a Vertex:
 * **Breadth-First Search (BFS):** Explores vertices level-by-level using a **Queue** (FIFO). Ideal for finding the shortest path in unweighted graphs.
 * **Depth-First Search (DFS):** Explores as deep as possible along each branch before backtracking, implemented via a **Stack** (or recursion). Ideal for cycle detection, topological sorting, and finding connected components.
 
+### Topological sort and DAG
+DAG is a type of graph in which nodes are linked by a one way connections that do not form any cycles.
+- All rooted trees have a topological ordering since they do not contain any cycle.
 
-### Topological sort
 A topological sort of a DAG $G =(V, E)$ is a linear ordering of all its vertices such that if G contains an edge $(u,v)$ then $u$ appears before $v$ in the ordering. 
 - We can view a topological sort of a graph as an ordering of its vertices along a horizontal line so that all directed edges go from left to right. 
 - If a graph contains even a single cycle, a valid topological ordering is impossible because mutual dependencies cannot be linearized.
 - A DAG can have multiple valid topological orderings.
 
-TOPOLOGICAL -S ORT(G)
+TOPOLOGICAL - SORT(G)
 1. call DFS(G) to compute ﬁnishing times $v.f$ for each vertex $v$.
 2. as each vertex is ﬁnished, insert it onto the front of a linked list
 3. `return` the linked list of vertices
