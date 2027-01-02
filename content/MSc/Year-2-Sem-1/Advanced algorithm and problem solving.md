@@ -1125,24 +1125,32 @@ $G = (V, E)$
 * **Depth-First Search (DFS):** Explores as deep as possible along each branch before backtracking, implemented via a **Stack** (or recursion). Ideal for cycle detection, topological sorting, and finding connected components.
 
 ### Topological sort and DAG
-DAG is a type of graph in which nodes are linked by a one way connections that do not form any cycles.
-- All rooted trees have a topological ordering since they do not contain any cycle.
+#### Direct Acyclic Graph (DAG)
+**DAG** is a type of graph in which nodes are linked by a one way connections that do not form any cycles. Aka, A directed graph with no cycles. 
+- Because dependencies in a DAG always flow in one direction, its vertices can be arranged in a **topological ordering**.
 
-A topological sort of a DAG $G =(V, E)$ is a linear ordering of all its vertices such that if G contains an edge $(u,v)$ then $u$ appears before $v$ in the ordering. 
+- A topological ordering for a directed acyclic graph $G=(V,E)$ is:
+	- A linear ordering of all vertices such that for every directed edge $(u, v) \in E$, vertex $u$ appears **before** vertex $v$ in the order.
+
+**Properties of DAGs:** 
+- Every DAG must have at least one vertex with *in-degree* of $0$ (a *source vertex*) and at least one vertex with *out-degree* of $0$ (*a sink vertex*).
+- $G$ is a DAG if each vertex in $G$ is in its own strongly connected component.
+	- every SCC has size $1$: no two distinct vertices can reach each other.
+- A directed graph is a DAG if and only if it has a topological sort.
+
+#### Topological Sort 
+A **topological sort** of a DAG $G =(V, E)$ is a linear ordering of all its vertices such that if $G$ contains an edge $(u,v)$ then $u$ appears before $v$ in the ordering. 
 - We can view a topological sort of a graph as an ordering of its vertices along a horizontal line so that all directed edges go from left to right. 
 - If a graph contains even a single cycle, a valid topological ordering is impossible because mutual dependencies cannot be linearized.
-- A DAG can have multiple valid topological orderings.
+- A DAG can have multiple valid topological orderings. (A topological sort is not necessarily unique)
+	- In the induction proof, the key step says: "Such a graph must have at least one vertex $v_0$ with in-degree $0$.", Notice it says at least one, not exactly one. Any of those vertices can be our starting vertex.
 
-TOPOLOGICAL - SORT(G)
-1. call DFS(G) to compute ﬁnishing times $v.f$ for each vertex $v$.
-2. as each vertex is ﬁnished, insert it onto the front of a linked list
-3. `return` the linked list of vertices
-
-We can perform a topological sort in time $O(V+E)$, since depth-first search takes ‚$O(V+E)$ time and it takes $O(1)$ time to insert each of the $|V|$ vertices onto the front of the linked list.
-
-**Topological Sort** is a linear ordering of all vertices in a **Directed Acyclic Graph (DAG)** such that for every directed edge $(u, v)$, vertex $u$ appears before vertex $v$ in the sequence.
-
-If a graph contains even a single cycle, a valid topological ordering is impossible because mutual dependencies cannot be linearized. A DAG can have multiple valid topological orderings.
+> [!note] Theorem
+> A directed graph is a DAG if and only if it has a topological sort. 
+> We observe that there are two independent statements to prove: 
+> - A DAG has a topological sort - proved with contrapositive 
+> - If a directed graph has a topological sort, then it is a DAG - proved with induction 
+> - [[DAG and Topological Sort Proof|Full Proof]] 
 
 **Core Applications** 
 Topological sorting models scenarios governed by prerequisite or dependency constraints:
@@ -1151,21 +1159,185 @@ Topological sorting models scenarios governed by prerequisite or dependency cons
 * **Data Pipelines & CI/CD:** Ensuring upstream data transforms finish before downstream analytics run.
 * **Deadlock & Cycle Detection:** Verifying that resource allocation chains contain no loops.
 
-#### Standard Algorithms
+##### Standard Algorithms
+**TOPOLOGICAL-SORT(G)** Algorithm:
+The idea is that any vertex with in-degree 0 can be the first one in a topological sort.
+Each time that we output one of those in-degree 0 vertices, we remove it from the graph. 
+- That would in turn lead to creating additional vertices with in-degree 0, which we can now output. (Where the non-uniqueness comes up)
+
 Both standard approaches run in **$O(V + E)$** time and **$O(V)$** auxiliary space:
-##### 1. Kahn’s Algorithm (In-Degree / BFS Approach)
+###### **1. Kahn’s Algorithm (In-Degree / BFS Approach)** 
 Operates by iteratively stripping away nodes that have zero incoming dependencies.
+A typical implementation uses an array of in-degrees, and optionally a queue (for efficiency)
 1. **Compute In-Degrees:** Calculate the in-degree (number of incoming edges) for every vertex.
+	- An array `inDegree` size $|V|$ initialized to 0: $O(V)$.
+	- Then loop through every vertex $u \in V$, and for each outgoing neighbor $v$ in $u$'s adjacency list, do `inDegree[v]++`: $O(E)$.
+	- Total time: $O(V + E)$.
 2. **Initialize Queue:** Enqueue all vertices with an in-degree of $0$.
-3. **Process Vertices:**
+3. **Process Vertices:** 
 	* Dequeue a node $u$ and append it to the topological order list.
 	* For each outgoing edge $(u, v)$, decrement the in-degree of neighbor $v$.
 	* If the in-degree of $v$ drops to $0$, add $v$ to the queue.
 4. **Cycle Detection Check:** If the final topological list contains fewer than $\vert{}V\vert{}$ vertices, the graph contains a cycle.
+The total running time is $O(V + E)$.
 
-##### 2. DFS Post-Order Approach
+###### **2. DFS Post-Order Approach** 
 Leverages standard depth-first traversal and the property of completion order.
-1. Maintain a visited tracker (often with three states: *unvisited*, *visiting/in-progress*, and *visited* to detect back-edges/cycles).
+1. Maintain a visited tracker (often with theree states: *unvisited*, *visiting/in-progress*, and *visited* to detect back-edges/cycles).
 2. For each unvisited vertex, run DFS recursively until a node with no unvisited outgoing edges is reached.
 3. Once all descendants of a node $u$ have finished processing, push $u$ onto a **Stack** (or prepend it to the ordering).
 4. After traversing all nodes, popping all elements off the stack produces the valid topological order.
+
+**Pseudocode (CLRS):** 
+1. call `DFS(G)` to compute finishing times $v.f$ for each vertex $v$.
+2. as each vertex is finished, insert it onto the front of a linked list.
+3. `return` the linked list of vertices.
+
+We can perform a DFS-based topological sort in time $O(V+E)$, since depth-first search takes $O(V+E)$ time and it takes $O(1)$ time to insert each of the $\vert V \vert$ vertices onto the front of the linked list.
+
+
+### Shortest Path Algorithms
+Given a weighted graph and two vertices $u$ and $v$, we want to find a path of minimum total weight between $u$ and $v$.
+- **Length of a path/cost** is the sum of the weights of its edges.
+
+Applications: - internet packet routing, flight reservation, driving routes
+
+**Properties of Shortest Path** 
+1. A sub path of a shortest path is itself a shortest path
+2. There is a tree of shortest paths from a start vertex to all the other verices
+
+**Variants of Shortest Path**
+- **Single-source shortest paths**
+	- $G = (V, E) \Rightarrow$ find a shortest path from a given source vertex $s$ to each vertex $v \in V$
+- **Single-destination shortest paths**
+	- Find a shortest path to a given destination vertex $t$ from each vertex $v$
+	- Reversing the direction of each edge $\Rightarrow$ single-source
+- **Single-pair shortest path**
+	- Find a shortest path from $u$ to $v$ for given vertices $u$ and $v$
+- **All-pairs shortest-paths**
+	- Find a shortest path from $u$ to $v$ for every pair of vertices $u$ and $v$
+
+We are mainly concerned with the *Single-source shortest path*.
+
+#### Dijkstra's Algorithm
+Algorithm for the Single-source shortest path problem - finding shortest paths form a source vertex $v$ to all other vertices in the graph.
+
+**Dijkstra** - 1930-2002, received the Turing Award in 1972, made strong case against GOTO statements.
+
+**Dijkstra's algorithm** 
+Works on both directed and undirected graphs. However, all edges must have nonnegative weights.
+- *Approach* - Greedy.
+- *Input* - weighted graph $G=\{E, V\}$ and source vertex $v\in V$, such that all edge weights are nonnegative.
+- *Output* - Lengths of shortest paths (or the shortest path themselves) from the given source vertex $v$ to all other vertices.
+
+```c title=Pseudocode
+dist[s] ← 0                               // distance to source is 0
+for all v ∈ V - {s}
+  do dist[v] ← ∞                          // other distances to ∞
+S ← ∅                                     // visited set (empty)
+Q ← V                                     // queue with all vertices
+while Q ≠ ∅                               // while Q not empty
+  do u ← min_distance(Q, dist)            // min dist in Q
+    S ← S ∪ {u}                           // mark u as visited
+    for all v ∈ neighbors[u]
+      do if dist[v] > dist[u] + w(u, v)   // shorter path found
+        then dist[v] ← dist[u] + w(u, v)  // update dist[v]
+          // (if desired, add traceback code)
+return dist
+```
+
+Total running time can vary depending on how the priority queue $Q$ is implemented (assuming an adjacency list): (not in PPT)
+
+| Implementation of $Q$ | Extract-Min | Decrease-Key | Total Time |
+| :--- | :---: | :---: | :---: |
+| **Unsorted array / list** | $O(V)$ | $O(1)$ | $O(V^2)$ |
+| **Binary min-heap** | $O(\log V)$ | $O(\log V)$ | $O((V + E) \log V)$ |
+| **Fibonacci heap** | $O(\log V)$ amortized | $O(1)$ amortized | $O(E + V \log V)$ |
+- **Dense graphs** ($\vert E \vert \approx \vert V \vert^2$): array version $O(V^2)$ is simpler and competitive.
+- **Sparse graphs** ($\vert E \vert \ll \vert V \vert^2$): binary min-heap $O((V + E) \log V)$ is much faster.
+
+**Example (source $A$):**
+```text
+           10          2
+       .------> (B) -------> (D)
+      /        | ^       ^ | | ^
+    (A)      1 | | 4  8/   7 | | 9
+      \        v |   /     v | |
+       '------> (C) -------> (E)
+           3           2
+```
+- **Edges:** $A \to B\ (10)$, $A \to C\ (3)$, $B \to C\ (1)$, $C \to B\ (4)$, $B \to D\ (2)$, $C \to D\ (8)$, $C \to E\ (2)$, $D \to E\ (7)$, $E \to D\ (9)$.
+
+| Picked ($u$) |  $A$  |   $B$    |   $C$    |   $D$    |   $E$    |
+| :----------- | :---: | :------: | :------: | :------: | :------: |
+| Init         | **0** | $\infty$ | $\infty$ | $\infty$ | $\infty$ |
+| $A\ (0)$     |   -   |   $10$   |  **3**   | $\infty$ | $\infty$ |
+| $C\ (3)$     |   -   |   $7$    |    -     |   $11$   |  **5**   |
+| $E\ (5)$     |   -   |  **7**   |    -     |   $11$   |    -     |
+| $B\ (7)$     |   -   |    -     |    -     |  **9**   |    -     |
+
+- **Visited order:** $S = \{A, C, E, B, D\}$
+- **Final distances:** $A=0,\ B=7,\ C=3,\ D=9,\ E=5$
+
+**Why not Negative-Weight Edges?** 
+- Dijkstra's greedy step assumes that once a vertex $u$ is popped from $Q$ and added to $S$, its distance is **final**, because any path going through remaining vertices can only add non-negative weight (never get shorter).
+- A negative-weight edge breaks this assumption: a path through a later vertex can reduce the distance to a vertex that was already finalized, so Dijkstra returns the wrong answer.
+- **Counterexample (source $A$):** $A \to B\ (2)$, $A \to C\ (5)$, $C \to B\ (-4)$.
+	- Dijkstra picks $B\ (2)$ first and locks it in, missing the shorter path $A \to C \to B$ of length $5 + (-4) = 1$.
+- *(For graphs with negative-weight edges, we use **Bellman-Ford** instead.)* 
+
+#### Bellman-Ford Algorithm
+Works for graphs with negative-weight edges. But there must be no negative-weight cycles (must assume directed edges).
+
+**How BF works** 
+Start with `dist[s] = 0` and `dist[v] = ∞` for all other vertices.
+In each iteration, loop through every edge $(u, v)$ and relax it:
+$$\text{if } \text{dist}[u] + w(u, v) < \text{dist}[v], \quad \text{update } \text{dist}[v] \leftarrow \text{dist}[u] + w(u, v)$$
+- Iteration $i$ finds all shortest paths that use at most $i$ edges. - Core invariant of BF.
+	- **$i = 0$:** Knows `dist[s] = 0` ($0$ edges).
+	- **Iteration $1$:** Relaxing every edge finds shortest paths using at most $1$ edge.
+	- **Iteration $2$:** Extending $1$-edge paths by one edge finds shortest paths using at most $2$ edges.
+	- **General ($i$):** Any $i$-edge shortest path is an $(i-1)$-edge shortest path plus one edge $(u, v)$, so relaxing all edges in iteration $i$ finds it.
+- Running time $O(nm)$.
+
+```c title=Pseudocode
+BellmanFord(G, s)
+  for all v ∈ G.vertices()              // init distances
+    if v = s
+      setDistance(v, 0)                 // source distance is 0
+    else
+      setDistance(v, ∞)                 // other distances to ∞
+  for i ← 1 to n - 1 do                 // n - 1 passes
+    for each e ∈ G.edges()              // relax every edge
+      u ← G.origin(e)                   // start vertex of e
+      z ← G.opposite(u, e)              // end vertex of e
+      r ← getDistance(u) + weight(e)    // candidate distance
+      if r < getDistance(z)             // shorter path found
+        setDistance(z, r)               // update distance of z
+```
+
+**Example (source $S$, $n = 6$ vertices):** 
+```text
+           8      (S)      4
+        .--------  |  --------.
+       /           | -2        \
+      v            v            v
+     (L) <----7-- (M) --1----> (R)
+      |          / ^            |
+   -2 |      3 /    \9          | 5
+      v      v       \          v
+     (BL)----'         '------- (BR)
+```
+
+| Pass ($i$) | $S$ |   $L$    |   $M$    |   $R$    |      $BL$       |       $BR$        |
+| :--------- | :-: | :------: | :------: | :------: | :-------------: | :---------------: |
+| Init ($0$) | $0$ | $\infty$ | $\infty$ | $\infty$ |    $\infty$     |     $\infty$      |
+| $1$        | $0$ |   $8$    |   $-2$   |   $4$    |    $\infty$     |     $\infty$      |
+| $2$        | $0$ | $5$(7-2) |   $-2$   |   $-1$   | $1$ *(via $6$)* |        $9$        |
+| $3$        | $0$ |   $5$    |   $-2$   |   $-1$   |       $1$       |        $4$        |
+| $4, 5$     | $0$ |   $5$    |   $-2$   |   $-1$   |       $1$       | $4$ *(no change)* |
+
+- All shortest distances converge by pass $3$; passes $4$ and $5$ still run in the basic loop (since $n - 1 = 5$) but make no updates.
+
+It can be extended to detect a negative-weight cycle if it exists. - If you run an $n$-th iteration and any distance still gets smaller, the graph must contain a negative-weight cycle reachable from $s$.
+
